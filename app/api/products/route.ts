@@ -6,7 +6,7 @@ export async function GET() {
   try {
     const pool = await ensureDatabaseReady();
     const [rows] = await pool.query<RowDataPacket[]>(
-      "SELECT * FROM products ORDER BY created_at DESC"
+      "SELECT * FROM products ORDER BY featured DESC, (image LIKE '/storage/%') DESC, name ASC"
     );
     return NextResponse.json({ products: rows });
   } catch (err) {

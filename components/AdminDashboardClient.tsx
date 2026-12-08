@@ -16,11 +16,15 @@ import { CATEGORIES } from "@/data/products";
 type AdminTab =
   | "overview"
   | "products"
+  | "images"
   | "banners"
   | "partners"
+  | "divisions"
+  | "salts"
   | "orders"
   | "retailers"
   | "inquiries"
+  | "users"
   | "settings";
 
 interface OverviewStats {
@@ -72,6 +76,7 @@ interface DbPartner {
   id: number;
   name: string;
   logo_url: string | null;
+  bg_color?: string | null;
   is_active: number;
 }
 
@@ -81,8 +86,14 @@ interface DbOrder {
   shop_name: string;
   phone: string;
   address: string;
+  notes?: string | null;
+  subtotal?: number;
+  gst_total?: number;
   grand_total: number;
   status: string;
+  items_json?: unknown;
+  salesman_id?: number | null;
+  salesman_name?: string | null;
   created_at: string;
 }
 
@@ -106,6 +117,31 @@ interface DbInquiry {
   message: string;
   status: string;
   created_at: string;
+}
+
+interface DbUser {
+  id: number;
+  name: string;
+  email: string;
+  phone: string | null;
+  role: string;
+  company_name: string | null;
+  is_active: number;
+  created_at: string;
+}
+
+interface DbDivision {
+  id: number;
+  company_name: string | null;
+  name: string;
+  description: string | null;
+  is_active: number;
+}
+
+interface DbSalt {
+  id: number;
+  name: string;
+  description: string | null;
 }
 
 const ADMIN_SESSION_KEY = "cpa_admin_authenticated_v1";
@@ -167,10 +203,33 @@ export default function AdminDashboardClient() {
   const [orders, setOrders] = useState<DbOrder[]>([]);
   const [retailers, setRetailers] = useState<DbRetailer[]>([]);
   const [inquiries, setInquiries] = useState<DbInquiry[]>([]);
+  const [users, setUsers] = useState<DbUser[]>([]);
+  const [divisions, setDivisions] = useState<DbDivision[]>([]);
+  const [salts, setSalts] = useState<DbSalt[]>([]);
   const [siteSettings, setSiteSettings] = useState<Record<string, string>>({});
+
+  const [newDivisionName, setNewDivisionName] = useState("");
+  const [newDivisionCompany, setNewDivisionCompany] = useState("");
+  const [newDivisionDesc, setNewDivisionDesc] = useState("");
+  const [newSaltName, setNewSaltName] = useState("");
+  const [newSaltDesc, setNewSaltDesc] = useState("");
+  const [selectedOrderIds, setSelectedOrderIds] = useState<number[]>([]);
+  const [bulkOrderStatus, setBulkOrderStatus] = useState("Confirmed");
+  const [newUserForm, setNewUserForm] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    role: "salesman",
+    companyName: "",
+    password: "",
+  });
 
   const [productSearch, setProductSearch] = useState("");
   const [partnerSearch, setPartnerSearch] = useState("");
+  const [orderSearch, setOrderSearch] = useState("");
+  const [orderStatusFilter, setOrderStatusFilter] = useState<string>("All");
+  const [orderSalesmanFilter, setOrderSalesmanFilter] = useState<string>("All");
+  const [selectedOrder, setSelectedOrder] = useState<DbOrder | null>(null);
 
   // Product Add/Edit State
   const [showAddProduct, setShowAddProduct] = useState(false);
@@ -210,6 +269,7 @@ export default function AdminDashboardClient() {
   // Partner Add/Edit State
   const [newPartnerName, setNewPartnerName] = useState("");
   const [newPartnerLogo, setNewPartnerLogo] = useState("");
+  const [newPartnerBgColor, setNewPartnerBgColor] = useState("#ffffff");
   const [editingPartner, setEditingPartner] = useState<DbPartner | null>(null);
   const [uploadingPartnerId, setUploadingPartnerId] = useState<number | null>(null);
 
@@ -223,7 +283,7 @@ export default function AdminDashboardClient() {
   const loadAllData = useCallback(async () => {
     setDbError("");
     try {
-      const [ovRes, prodRes, banRes, partRes, ordRes, retRes, inqRes, setRes] =
+      const [ovRes, prodRes, banRes, partRes, ordRes, retRes, inqRes, setRes, usrRes, divRes, saltRes] =
         await Promise.all([
           fetch("/api/admin/overview"),
           fetch("/api/products"),
@@ -233,6 +293,9 @@ export default function AdminDashboardClient() {
           fetch("/api/retailers"),
           fetch("/api/inquiries"),
           fetch("/api/settings"),
+          fetch("/api/admin/users"),
+          fetch("/api/admin/divisions"),
+          fetch("/api/admin/salts"),
         ]);
 
       if (!ovRes.ok) {
@@ -258,6 +321,9 @@ export default function AdminDashboardClient() {
       const setData = (await setRes.json()) as {
         settings: Record<string, string>;
       };
+      const usrData = usrRes.ok ? ((await usrRes.json()) as { users: DbUser[] }) : { users: [] };
+      const divData = divRes.ok ? ((await divRes.json()) as { divisions: DbDivision[] }) : { divisions: [] };
+      const saltData = saltRes.ok ? ((await saltRes.json()) as { salts: DbSalt[] }) : { salts: [] };
 
       setStats(ovData.stats);
       setRecentOrders(ovData.recentOrders ?? []);
@@ -268,6 +334,9 @@ export default function AdminDashboardClient() {
       setRetailers(retData.retailers ?? []);
       setInquiries(inqData.inquiries ?? []);
       setSiteSettings(setData.settings ?? {});
+      setUsers(usrData.users ?? []);
+      setDivisions(divData.divisions ?? []);
+      setSalts(saltData.salts ?? []);
     } catch (err) {
       setDbError(
         err instanceof Error ? err.message : "Failed to load admin data."
@@ -289,9 +358,12 @@ export default function AdminDashboardClient() {
       fetch("/api/retailers"),
       fetch("/api/inquiries"),
       fetch("/api/settings"),
+      fetch("/api/admin/users"),
+      fetch("/api/admin/divisions"),
+      fetch("/api/admin/salts"),
     ])
       .then(
-        async ([ovRes, prodRes, banRes, partRes, ordRes, retRes, inqRes, setRes]) => {
+        async ([ovRes, prodRes, banRes, partRes, ordRes, retRes, inqRes, setRes, usrRes, divRes, saltRes]) => {
           if (!active) return;
           if (!ovRes.ok) {
             const errData = (await ovRes.json().catch(() => ({}))) as {
@@ -315,6 +387,9 @@ export default function AdminDashboardClient() {
           const setData = (await setRes.json()) as {
             settings: Record<string, string>;
           };
+          const usrData = usrRes.ok ? ((await usrRes.json()) as { users: DbUser[] }) : { users: [] };
+          const divData = divRes.ok ? ((await divRes.json()) as { divisions: DbDivision[] }) : { divisions: [] };
+          const saltData = saltRes.ok ? ((await saltRes.json()) as { salts: DbSalt[] }) : { salts: [] };
           if (!active) return;
           setStats(ovData.stats);
           setRecentOrders(ovData.recentOrders ?? []);
@@ -325,6 +400,9 @@ export default function AdminDashboardClient() {
           setRetailers(retData.retailers ?? []);
           setInquiries(inqData.inquiries ?? []);
           setSiteSettings(setData.settings ?? {});
+          setUsers(usrData.users ?? []);
+          setDivisions(divData.divisions ?? []);
+          setSalts(saltData.salts ?? []);
           try {
             const savedTab = sessionStorage.getItem("cpa_admin_tab") as AdminTab | null;
             if (savedTab) {
@@ -546,11 +624,13 @@ export default function AdminDashboardClient() {
       body: JSON.stringify({
         name: newPartnerName,
         logoUrl: newPartnerLogo,
+        bgColor: newPartnerBgColor,
       }),
     });
     if (res.ok) {
       setNewPartnerName("");
       setNewPartnerLogo("");
+      setNewPartnerBgColor("#ffffff");
       showToast("Partner added");
       await loadAllData();
     }
@@ -565,6 +645,7 @@ export default function AdminDashboardClient() {
       body: JSON.stringify({
         name: editingPartner.name,
         logoUrl: editingPartner.logo_url ?? "",
+        bgColor: editingPartner.bg_color ?? "#ffffff",
       }),
     });
     setEditingPartner(null);
@@ -627,6 +708,20 @@ export default function AdminDashboardClient() {
       body: JSON.stringify({ status }),
     });
     showToast("Order status updated");
+    await loadAllData();
+  };
+
+  const handleOrderSalesman = async (
+    id: number,
+    salesmanId: number | null,
+    salesmanName: string | null
+  ) => {
+    await fetch(`/api/orders/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ salesmanId, salesmanName }),
+    });
+    showToast(salesmanName ? `Assigned to ${salesmanName}` : "Salesman unassigned");
     await loadAllData();
   };
 
@@ -787,39 +882,47 @@ export default function AdminDashboardClient() {
     return !q || p.name.toLowerCase().includes(q);
   });
 
+  const missingImageProducts = products.filter(
+    (p) => !p.image || !p.image.startsWith("/storage/")
+  );
+
   const navGroups: {
     heading: string;
     items: {
       id: AdminTab;
       label: string;
       count?: number;
-      icon: "overview" | "products" | "banners" | "partners" | "orders" | "retailers" | "inquiries" | "settings";
+      icon: AdminTab;
     }[];
   }[] = [
       {
-        heading: "Main",
+        heading: "Overview",
         items: [{ id: "overview", label: "Dashboard Overview", icon: "overview" }],
-      },
-      {
-        heading: "Catalog & CMS",
-        items: [
-          { id: "products", label: "Products Catalog", count: products.length, icon: "products" },
-          { id: "banners", label: "Hero Banners", count: banners.length, icon: "banners" },
-          { id: "partners", label: "Pharma Partners", count: partners.length, icon: "partners" },
-        ],
       },
       {
         heading: "Sales & CRM",
         items: [
-          { id: "orders", label: "B2B Orders", count: orders.length, icon: "orders" },
+          { id: "orders", label: "Orders", count: orders.length, icon: "orders" },
           { id: "retailers", label: "Retailers KYC", count: retailers.length, icon: "retailers" },
-          { id: "inquiries", label: "Inquiries", count: inquiries.length, icon: "inquiries" },
+          { id: "inquiries", label: "Applications / Inquiries", count: inquiries.length, icon: "inquiries" },
+          { id: "users", label: "Users & Accounts", count: users.length, icon: "users" },
         ],
       },
       {
-        heading: "Configuration",
+        heading: "Catalogue & CMS",
         items: [
-          { id: "settings", label: "About & Site Settings", icon: "settings" },
+          { id: "products", label: "Products", count: products.length, icon: "products" },
+          { id: "images", label: "Image Fetcher", count: missingImageProducts.length, icon: "images" },
+          { id: "partners", label: "Companies / Partners", count: partners.length, icon: "partners" },
+          { id: "divisions", label: "Divisions", count: divisions.length, icon: "divisions" },
+          { id: "salts", label: "Salts", count: salts.length, icon: "salts" },
+          { id: "banners", label: "Hero Banners", count: banners.length, icon: "banners" },
+        ],
+      },
+      {
+        heading: "System",
+        items: [
+          { id: "settings", label: "Settings", icon: "settings" },
         ],
       },
     ];
@@ -828,9 +931,7 @@ export default function AdminDashboardClient() {
     navGroups.flatMap((g) => g.items).find((i) => i.id === activeTab)?.label ??
     "Overview";
 
-  const renderNavIcon = (
-    icon: "overview" | "products" | "banners" | "partners" | "orders" | "retailers" | "inquiries" | "settings"
-  ) => {
+  const renderNavIcon = (icon: AdminTab) => {
     const cls = "h-4 w-4 shrink-0";
     switch (icon) {
       case "overview":
@@ -873,6 +974,30 @@ export default function AdminDashboardClient() {
         return (
           <svg className={cls} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+          </svg>
+        );
+      case "images":
+        return (
+          <svg className={cls} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+        );
+      case "divisions":
+        return (
+          <svg className={cls} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h7" />
+          </svg>
+        );
+      case "salts":
+        return (
+          <svg className={cls} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M9 3h6m-5 0v6.2a2 2 0 01-.3 1L4.6 18a2 2 0 001.7 3h11.4a2 2 0 001.7-3l-5.1-7.8a2 2 0 01-.3-1V3" />
+          </svg>
+        );
+      case "users":
+        return (
+          <svg className={cls} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.4-1.9M17 20H7m10 0v-2c0-.7-.1-1.3-.4-1.9M7 20H2v-2a3 3 0 015.4-1.9M7 20v-2c0-.7.1-1.3.4-1.9m0 0a5 5 0 019.2 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
           </svg>
         );
       case "settings":
@@ -1291,13 +1416,43 @@ export default function AdminDashboardClient() {
                   placeholder="Search products in MySQL..."
                   className="w-full sm:w-72 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs focus:border-[#0D9488] focus:outline-none"
                 />
-                <button
-                  type="button"
-                  onClick={() => setShowAddProduct((p) => !p)}
-                  className="rounded-xl bg-[#0D9488] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F766E]"
-                >
-                  {showAddProduct ? "Cancel" : "+ Add Product"}
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <a
+                    href="/api/products/export"
+                    className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  >
+                    &#8595; Export CSV
+                  </a>
+                  <label className="cursor-pointer rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                    &#8593; Import CSV
+                    <input
+                      type="file"
+                      accept=".csv,text/csv"
+                      className="hidden"
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        e.target.value = "";
+                        if (!file) return;
+                        const fd = new FormData();
+                        fd.append("file", file);
+                        const res = await fetch("/api/products/import", {
+                          method: "POST",
+                          body: fd,
+                        });
+                        const data = (await res.json()) as { message?: string; error?: string };
+                        showToast(data.message || data.error || "Import complete");
+                        await loadAllData();
+                      }}
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => setShowAddProduct((p) => !p)}
+                    className="rounded-xl bg-[#0D9488] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F766E]"
+                  >
+                    {showAddProduct ? "Cancel" : "+ Add Product"}
+                  </button>
+                </div>
               </div>
 
               {showAddProduct && (
@@ -1879,7 +2034,7 @@ export default function AdminDashboardClient() {
                     className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-xs"
                   />
                 </div>
-                <div className="sm:col-span-6">
+                <div className="sm:col-span-5">
                   <AdminImageField
                     folder="partners"
                     label="Partner Logo (Upload or URL)"
@@ -1887,6 +2042,25 @@ export default function AdminDashboardClient() {
                     value={newPartnerLogo}
                     onChange={setNewPartnerLogo}
                   />
+                </div>
+                <div className="sm:col-span-1 space-y-1.5">
+                  <label
+                    htmlFor="new-partner-bg"
+                    className="block text-[11px] font-bold uppercase tracking-wide text-slate-500"
+                    title="Background Color (Hex)"
+                  >
+                    Logo BG
+                  </label>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      id="new-partner-bg"
+                      type="color"
+                      value={newPartnerBgColor}
+                      onChange={(e) => setNewPartnerBgColor(e.target.value)}
+                      title="Pick a background color for the logo container"
+                      className="h-9 w-12 rounded cursor-pointer border border-slate-300 p-0.5 bg-white"
+                    />
+                  </div>
                 </div>
                 <div className="sm:col-span-2">
                   <button
@@ -1924,6 +2098,22 @@ export default function AdminDashboardClient() {
                     }
                     className="flex-1 min-w-64"
                   />
+                  <div className="flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-2.5 py-1">
+                    <span className="text-[11px] font-semibold text-slate-500">
+                      BG:
+                    </span>
+                    <input
+                      type="color"
+                      value={editingPartner.bg_color || "#ffffff"}
+                      onChange={(e) =>
+                        setEditingPartner((p) =>
+                          p ? { ...p, bg_color: e.target.value } : null
+                        )
+                      }
+                      title="Logo Background Color"
+                      className="h-7 w-9 rounded cursor-pointer border border-slate-200 p-0.5 bg-white"
+                    />
+                  </div>
                   <button
                     type="submit"
                     className="rounded-xl bg-[#0D9488] px-4 py-2 text-xs font-semibold text-white"
@@ -1977,7 +2167,8 @@ export default function AdminDashboardClient() {
                                     })
                                   }
                                   title="Click to preview logo"
-                                  className="shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-white p-1 cursor-zoom-in transition-transform hover:scale-105 hover:ring-2 hover:ring-[#0D9488]"
+                                  style={{ backgroundColor: p.bg_color || "#ffffff" }}
+                                  className="shrink-0 overflow-hidden rounded-lg border border-slate-200 p-1 cursor-zoom-in transition-transform hover:scale-105 hover:ring-2 hover:ring-[#0D9488]"
                                 >
                                   {/* eslint-disable-next-line @next/next/no-img-element */}
                                   <img
@@ -2055,65 +2246,321 @@ export default function AdminDashboardClient() {
           )}
 
           {/* ORDERS TAB */}
-          {activeTab === "orders" && (
-            <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-2xs">
-              {orders.length === 0 ? (
-                <p className="p-8 text-center text-sm text-slate-500">
-                  No orders in database yet.
-                </p>
-              ) : (
-                <table className="w-full text-left text-xs">
-                  <thead className="border-b border-slate-200 bg-slate-50 text-slate-500 uppercase">
-                    <tr>
-                      <th className="p-3.5">Order Ref</th>
-                      <th className="p-3.5">Chemist / Shop</th>
-                      <th className="p-3.5">Address</th>
-                      <th className="p-3.5">Total</th>
-                      <th className="p-3.5">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100">
-                    {orders.map((o) => (
-                      <tr key={o.id}>
-                        <td className="p-3.5 font-bold text-[#0B1528]">
-                          {o.order_ref}
-                        </td>
-                        <td className="p-3.5">
-                          <div className="font-semibold">{o.shop_name}</div>
-                          <div className="text-slate-500">{o.phone}</div>
-                        </td>
-                        <td className="p-3.5 max-w-xs truncate">{o.address}</td>
-                        <td className="p-3.5 font-bold text-[#0D9488]">
-                          &#8377;{Number(o.grand_total).toFixed(2)}
-                        </td>
-                        <td className="p-3.5">
-                          <select
-                            value={o.status}
-                            onChange={(e) =>
-                              void handleOrderStatus(o.id, e.target.value)
-                            }
-                            className="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold"
-                          >
-                            {[
-                              "Pending",
-                              "Confirmed",
-                              "Dispatched",
-                              "Delivered",
-                              "Cancelled",
-                            ].map((st) => (
-                              <option key={st} value={st}>
-                                {st}
-                              </option>
-                            ))}
-                          </select>
-                        </td>
-                      </tr>
+          {activeTab === "orders" && (() => {
+            const ORDER_STATUSES = ["Pending", "Confirmed", "Dispatched", "Delivered", "Cancelled"];
+            const salesmenUsers = users.filter((u) => u.is_active === 1);
+            const filteredOrders = orders.filter((o) => {
+              const matchesStatus =
+                orderStatusFilter === "All" || o.status === orderStatusFilter;
+              const matchesSalesman =
+                orderSalesmanFilter === "All" ||
+                (orderSalesmanFilter === "Direct"
+                  ? !o.salesman_name
+                  : (o.salesman_name || "") === orderSalesmanFilter);
+              const q = orderSearch.trim().toLowerCase();
+              const matchesSearch =
+                !q ||
+                o.order_ref.toLowerCase().includes(q) ||
+                o.shop_name.toLowerCase().includes(q) ||
+                o.phone.toLowerCase().includes(q) ||
+                (o.salesman_name || "").toLowerCase().includes(q);
+              return matchesStatus && matchesSalesman && matchesSearch;
+            });
+            const nonCancelledTotal = filteredOrders
+              .filter((o) => o.status !== "Cancelled")
+              .reduce((acc, o) => acc + Number(o.grand_total || 0), 0);
+
+            const exportCsv = () => {
+              const header = ["Order Ref", "Shop/Customer", "Phone", "Address", "Salesman", "Total", "Status", "Date"];
+              const rows = filteredOrders.map((o) => [
+                o.order_ref,
+                `"${String(o.shop_name).replace(/"/g, '""')}"`,
+                o.phone,
+                `"${String(o.address).replace(/"/g, '""')}"`,
+                o.salesman_name || "Direct",
+                Number(o.grand_total).toFixed(2),
+                o.status,
+                o.created_at,
+              ]);
+              const csv = [header.join(","), ...rows.map((r) => r.join(","))].join("\n");
+              const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement("a");
+              a.href = url;
+              a.download = "cpa-orders.csv";
+              a.click();
+              URL.revokeObjectURL(url);
+            };
+
+            return (
+              <div className="space-y-4">
+                {/* Summary & Export Header */}
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <p className="text-xs font-semibold text-slate-500">
+                    {filteredOrders.length} order(s) &middot; &#8377;
+                    {nonCancelledTotal.toFixed(2)} value (excl. cancelled)
+                  </p>
+                  <button
+                    type="button"
+                    onClick={exportCsv}
+                    className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"
+                  >
+                    &#8595; Export CSV
+                  </button>
+                </div>
+
+                {/* Status Filter Pills */}
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setOrderStatusFilter("All")}
+                    className={`rounded-full border px-3 py-1.5 text-xs font-bold transition ${
+                      orderStatusFilter === "All"
+                        ? "border-[#0B1528] bg-[#0B1528] text-white"
+                        : "border-slate-200 bg-white text-slate-600 hover:border-slate-400"
+                    }`}
+                  >
+                    All ({orders.length})
+                  </button>
+                  {ORDER_STATUSES.map((st) => {
+                    const cnt = orders.filter((o) => o.status === st).length;
+                    return (
+                      <button
+                        key={st}
+                        type="button"
+                        onClick={() => setOrderStatusFilter(st)}
+                        className={`rounded-full border px-3 py-1.5 text-xs font-bold transition ${
+                          orderStatusFilter === st
+                            ? "border-[#0B1528] bg-[#0B1528] text-white"
+                            : "border-slate-200 bg-white text-slate-600 hover:border-slate-400"
+                        }`}
+                      >
+                        {st} ({cnt})
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Search + Salesman Filter */}
+                <div className="grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs sm:grid-cols-12">
+                  <input
+                    type="search"
+                    value={orderSearch}
+                    onChange={(e) => setOrderSearch(e.target.value)}
+                    placeholder="Search Order Ref, Customer, Phone, Salesman..."
+                    className="sm:col-span-6 rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-xs focus:bg-white focus:outline-none"
+                  />
+                  <select
+                    value={orderSalesmanFilter}
+                    onChange={(e) => setOrderSalesmanFilter(e.target.value)}
+                    className="sm:col-span-4 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold focus:bg-white focus:outline-none"
+                  >
+                    <option value="All">-- All Salesmen --</option>
+                    <option value="Direct">Direct (Unassigned)</option>
+                    {salesmenUsers.map((sm) => (
+                      <option key={sm.id} value={sm.name}>
+                        {sm.name} ({sm.role})
+                      </option>
                     ))}
-                  </tbody>
-                </table>
-              )}
-            </div>
-          )}
+                  </select>
+                  {(orderSearch || orderStatusFilter !== "All" || orderSalesmanFilter !== "All") && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOrderSearch("");
+                        setOrderStatusFilter("All");
+                        setOrderSalesmanFilter("All");
+                      }}
+                      className="sm:col-span-2 rounded-xl border border-slate-200 bg-slate-100 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-200"
+                    >
+                      Reset
+                    </button>
+                  )}
+                </div>
+
+                {selectedOrderIds.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-3 rounded-xl bg-[#0B1528] px-4 py-2.5 text-xs text-white shadow-md">
+                    <span className="font-bold">{selectedOrderIds.length} selected</span>
+                    <select
+                      value={bulkOrderStatus}
+                      onChange={(e) => setBulkOrderStatus(e.target.value)}
+                      className="rounded-lg px-2.5 py-1 text-xs font-semibold text-slate-900"
+                    >
+                      {ORDER_STATUSES.map((st) => (
+                        <option key={st} value={st}>{st}</option>
+                      ))}
+                    </select>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        await fetch("/api/orders/bulk-status", {
+                          method: "POST",
+                          headers: { "Content-Type": "application/json" },
+                          body: JSON.stringify({ ids: selectedOrderIds, status: bulkOrderStatus }),
+                        });
+                        setSelectedOrderIds([]);
+                        showToast("Bulk status updated");
+                        await loadAllData();
+                      }}
+                      className="rounded-lg bg-amber-500 px-3 py-1 font-bold text-slate-950 hover:bg-amber-400"
+                    >
+                      Apply Status
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedOrderIds([])}
+                      className="ml-auto text-slate-300 hover:text-white"
+                    >
+                      Clear
+                    </button>
+                  </div>
+                )}
+
+                <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-2xs">
+                  {filteredOrders.length === 0 ? (
+                    <p className="p-8 text-center text-sm text-slate-500">
+                      No orders match your filters.
+                    </p>
+                  ) : (
+                    <table className="w-full text-left text-xs">
+                      <thead className="border-b border-slate-200 bg-slate-50 text-slate-500 uppercase">
+                        <tr>
+                          <th className="p-3.5 w-8">
+                            <input
+                              type="checkbox"
+                              checked={
+                                filteredOrders.length > 0 &&
+                                filteredOrders.every((o) => selectedOrderIds.includes(o.id))
+                              }
+                              onChange={(e) =>
+                                setSelectedOrderIds(
+                                  e.target.checked ? filteredOrders.map((o) => o.id) : []
+                                )
+                              }
+                            />
+                          </th>
+                          <th className="p-3.5">Order</th>
+                          <th className="p-3.5">Customer / Shop</th>
+                          <th className="p-3.5">Salesman</th>
+                          <th className="p-3.5">Total</th>
+                          <th className="p-3.5">Status</th>
+                          <th className="p-3.5">Date</th>
+                          <th className="p-3.5 text-right">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100">
+                        {filteredOrders.map((o) => (
+                          <tr key={o.id} className="hover:bg-slate-50/70">
+                            <td className="p-3.5">
+                              <input
+                                type="checkbox"
+                                checked={selectedOrderIds.includes(o.id)}
+                                onChange={(e) =>
+                                  setSelectedOrderIds((prev) =>
+                                    e.target.checked
+                                      ? [...prev, o.id]
+                                      : prev.filter((id) => id !== o.id)
+                                  )
+                                }
+                              />
+                            </td>
+                            <td className="p-3.5 font-bold text-[#0B1528]">
+                              <button
+                                type="button"
+                                onClick={() => setSelectedOrder(o)}
+                                className="hover:text-[#0D9488] hover:underline"
+                              >
+                                {o.order_ref}
+                              </button>
+                              {o.notes && (
+                                <span
+                                  title={o.notes}
+                                  className="mt-1 block w-fit rounded border border-amber-200 bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800"
+                                >
+                                  Note
+                                </span>
+                              )}
+                            </td>
+                            <td className="p-3.5">
+                              <div className="font-semibold text-[#0B1528]">{o.shop_name}</div>
+                              <div className="text-[11px] text-slate-500">{o.phone}</div>
+                            </td>
+                            <td className="p-3.5">
+                              <select
+                                value={o.salesman_name ?? ""}
+                                onChange={(e) => {
+                                  const name = e.target.value;
+                                  const matched = salesmenUsers.find((u) => u.name === name);
+                                  void handleOrderSalesman(
+                                    o.id,
+                                    matched ? matched.id : null,
+                                    name || null
+                                  );
+                                }}
+                                className={`rounded-lg border px-2.5 py-1 text-[11px] font-semibold ${
+                                  o.salesman_name
+                                    ? "border-amber-200 bg-amber-50 text-amber-900"
+                                    : "border-slate-200 bg-slate-50 text-slate-500"
+                                }`}
+                              >
+                                <option value="">Direct</option>
+                                {salesmenUsers.map((sm) => (
+                                  <option key={sm.id} value={sm.name}>
+                                    {sm.name} ({sm.role})
+                                  </option>
+                                ))}
+                              </select>
+                            </td>
+                            <td className="p-3.5 font-bold text-[#0D9488]">
+                              &#8377;{Number(o.grand_total).toFixed(2)}
+                            </td>
+                            <td className="p-3.5">
+                              <select
+                                value={o.status}
+                                onChange={(e) =>
+                                  void handleOrderStatus(o.id, e.target.value)
+                                }
+                                className="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold"
+                              >
+                                {ORDER_STATUSES.map((st) => (
+                                  <option key={st} value={st}>
+                                    {st}
+                                  </option>
+                                ))}
+                              </select>
+                            </td>
+                            <td className="p-3.5 whitespace-nowrap text-[11px] text-slate-500">
+                              {new Date(o.created_at).toLocaleDateString("en-IN", {
+                                day: "2-digit",
+                                month: "short",
+                                year: "numeric",
+                              })}
+                            </td>
+                            <td className="p-3.5 text-right whitespace-nowrap space-x-1.5">
+                              <button
+                                type="button"
+                                onClick={() => setSelectedOrder(o)}
+                                className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-[#0B1528] hover:bg-[#0B1528] hover:text-white"
+                              >
+                                View
+                              </button>
+                              <Link
+                                href={`/admin/orders/${o.id}/invoice`}
+                                target="_blank"
+                                className="inline-block rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:bg-slate-100"
+                              >
+                                Invoice
+                              </Link>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  )}
+                </div>
+              </div>
+            );
+          })()}
 
           {/* RETAILERS TAB */}
           {activeTab === "retailers" && (
@@ -2246,6 +2693,390 @@ export default function AdminDashboardClient() {
           )}
 
           {/* ABOUT & SITE SETTINGS TAB */}
+          {activeTab === "users" && (
+            <div className="space-y-4">
+              <form
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  const res = await fetch("/api/admin/users", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(newUserForm),
+                  });
+                  if (res.ok) {
+                    setNewUserForm({
+                      name: "",
+                      email: "",
+                      phone: "",
+                      role: "salesman",
+                      companyName: "",
+                      password: "",
+                    });
+                    showToast("User created");
+                    await loadAllData();
+                  }
+                }}
+                className="grid gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs sm:grid-cols-6 sm:items-end"
+              >
+                <input
+                  required
+                  placeholder="Full Name *"
+                  value={newUserForm.name}
+                  onChange={(e) => setNewUserForm((f) => ({ ...f, name: e.target.value }))}
+                  className="rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                />
+                <input
+                  required
+                  type="email"
+                  placeholder="Email *"
+                  value={newUserForm.email}
+                  onChange={(e) => setNewUserForm((f) => ({ ...f, email: e.target.value }))}
+                  className="rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                />
+                <input
+                  placeholder="Phone"
+                  value={newUserForm.phone}
+                  onChange={(e) => setNewUserForm((f) => ({ ...f, phone: e.target.value }))}
+                  className="rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                />
+                <select
+                  value={newUserForm.role}
+                  onChange={(e) => setNewUserForm((f) => ({ ...f, role: e.target.value }))}
+                  className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold"
+                >
+                  <option value="salesman">Salesman</option>
+                  <option value="retailer">Retailer</option>
+                  <option value="biller">Biller</option>
+                  <option value="mr">MR</option>
+                </select>
+                <input
+                  required
+                  type="password"
+                  minLength={6}
+                  placeholder="Password (min 6) *"
+                  value={newUserForm.password}
+                  onChange={(e) => setNewUserForm((f) => ({ ...f, password: e.target.value }))}
+                  className="rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                />
+                <button
+                  type="submit"
+                  className="rounded-lg bg-[#0D9488] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F766E]"
+                >
+                  + Add User
+                </button>
+              </form>
+
+              <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-2xs">
+              <table className="w-full text-left text-xs">
+                <thead className="border-b border-slate-200 bg-slate-50 text-slate-500 uppercase">
+                  <tr>
+                    <th className="p-3.5">Name</th>
+                    <th className="p-3.5">Email / Phone</th>
+                    <th className="p-3.5">Role</th>
+                    <th className="p-3.5">Company</th>
+                    <th className="p-3.5">Status</th>
+                    <th className="p-3.5 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {users.map((u) => (
+                    <tr key={u.id} className="hover:bg-slate-50/70">
+                      <td className="p-3.5 font-bold text-[#0B1528]">{u.name}</td>
+                      <td className="p-3.5">
+                        <div className="font-medium text-slate-700">{u.email}</div>
+                        <div className="text-[11px] text-slate-400">{u.phone || "—"}</div>
+                      </td>
+                      <td className="p-3.5">
+                        <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-bold uppercase text-slate-700">
+                          {u.role}
+                        </span>
+                      </td>
+                      <td className="p-3.5 text-slate-600">{u.company_name || "—"}</td>
+                      <td className="p-3.5">
+                        <span
+                          className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                            u.is_active === 1
+                              ? "bg-emerald-50 text-emerald-700"
+                              : "bg-rose-50 text-rose-700"
+                          }`}
+                        >
+                          {u.is_active === 1 ? "Active" : "Disabled"}
+                        </span>
+                      </td>
+                      <td className="p-3.5 text-right">
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            await fetch("/api/admin/users", {
+                              method: "PATCH",
+                              headers: { "Content-Type": "application/json" },
+                              body: JSON.stringify({
+                                id: u.id,
+                                isActive: u.is_active !== 1,
+                              }),
+                            });
+                            showToast("User status updated");
+                            await loadAllData();
+                          }}
+                          className="rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100"
+                        >
+                          {u.is_active === 1 ? "Disable" : "Activate"}
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                  {users.length === 0 && (
+                    <tr>
+                      <td colSpan={6} className="p-8 text-center text-slate-500">
+                        No users found.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+              </div>
+            </div>
+          )}
+
+          {activeTab === "images" && (
+            <div className="space-y-4">
+              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
+                <h2 className="text-sm font-bold text-[#0B1528]">
+                  Product Image Fetcher / Missing Storage Images ({missingImageProducts.length})
+                </h2>
+                <p className="mt-1 text-xs text-slate-500">
+                  Products currently using category fallback images instead of dedicated `/storage/products/...` photos. Click Edit to upload a product image.
+                </p>
+              </div>
+              <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-2xs">
+                <table className="w-full text-left text-xs">
+                  <thead className="border-b border-slate-200 bg-slate-50 text-slate-500 uppercase">
+                    <tr>
+                      <th className="p-3.5">Product</th>
+                      <th className="p-3.5">Company</th>
+                      <th className="p-3.5">Current Image</th>
+                      <th className="p-3.5 text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {missingImageProducts.slice(0, 50).map((p) => (
+                      <tr key={p.id} className="hover:bg-slate-50/70">
+                        <td className="p-3.5 font-bold text-[#0B1528]">{p.name}</td>
+                        <td className="p-3.5 text-slate-600">{p.manufacturer}</td>
+                        <td className="p-3.5 text-[11px] text-slate-400">{p.image}</td>
+                        <td className="p-3.5 text-right">
+                          <Link
+                            href={`/admin/products/${p.id}`}
+                            className="rounded-lg bg-[#0D9488] px-3 py-1 text-[11px] font-semibold text-white hover:bg-[#0F766E]"
+                          >
+                            Upload Image
+                          </Link>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+          {activeTab === "divisions" && (
+            <div className="space-y-4">
+              <form
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  if (!newDivisionName.trim()) return;
+                  const res = await fetch("/api/admin/divisions", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                      name: newDivisionName,
+                      companyName: newDivisionCompany,
+                      description: newDivisionDesc,
+                    }),
+                  });
+                  if (res.ok) {
+                    setNewDivisionName("");
+                    setNewDivisionCompany("");
+                    setNewDivisionDesc("");
+                    showToast("Division added");
+                    await loadAllData();
+                  }
+                }}
+                className="grid gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs sm:grid-cols-12 sm:items-end"
+              >
+                <div className="sm:col-span-3 space-y-1">
+                  <label className="block text-[11px] font-bold uppercase text-slate-500">
+                    Division Name *
+                  </label>
+                  <input
+                    required
+                    value={newDivisionName}
+                    onChange={(e) => setNewDivisionName(e.target.value)}
+                    placeholder="e.g. Cipla Respiratory"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                  />
+                </div>
+                <div className="sm:col-span-3 space-y-1">
+                  <label className="block text-[11px] font-bold uppercase text-slate-500">
+                    Company
+                  </label>
+                  <input
+                    value={newDivisionCompany}
+                    onChange={(e) => setNewDivisionCompany(e.target.value)}
+                    placeholder="e.g. Cipla"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                  />
+                </div>
+                <div className="sm:col-span-4 space-y-1">
+                  <label className="block text-[11px] font-bold uppercase text-slate-500">
+                    Description
+                  </label>
+                  <input
+                    value={newDivisionDesc}
+                    onChange={(e) => setNewDivisionDesc(e.target.value)}
+                    placeholder="Therapeutic focus..."
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <button
+                    type="submit"
+                    className="w-full rounded-lg bg-[#0D9488] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F766E]"
+                  >
+                    + Add Division
+                  </button>
+                </div>
+              </form>
+
+              <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-2xs">
+                <table className="w-full text-left text-xs">
+                  <thead className="border-b border-slate-200 bg-slate-50 text-slate-500 uppercase">
+                    <tr>
+                      <th className="p-3.5">Division</th>
+                      <th className="p-3.5">Company</th>
+                      <th className="p-3.5">Description</th>
+                      <th className="p-3.5 text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {divisions.map((d) => (
+                      <tr key={d.id} className="hover:bg-slate-50/70">
+                        <td className="p-3.5 font-bold text-[#0B1528]">{d.name}</td>
+                        <td className="p-3.5 text-slate-700">{d.company_name || "—"}</td>
+                        <td className="p-3.5 text-slate-500">{d.description || "—"}</td>
+                        <td className="p-3.5 text-right">
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              await fetch(`/api/admin/divisions?id=${d.id}`, { method: "DELETE" });
+                              showToast("Division deleted");
+                              await loadAllData();
+                            }}
+                            className="text-xs font-semibold text-rose-600 hover:underline"
+                          >
+                            Delete
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+          {activeTab === "salts" && (
+            <div className="space-y-4">
+              <form
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  if (!newSaltName.trim()) return;
+                  const res = await fetch("/api/admin/salts", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                      name: newSaltName,
+                      description: newSaltDesc,
+                    }),
+                  });
+                  if (res.ok) {
+                    setNewSaltName("");
+                    setNewSaltDesc("");
+                    showToast("Salt added");
+                    await loadAllData();
+                  }
+                }}
+                className="grid gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs sm:grid-cols-12 sm:items-end"
+              >
+                <div className="sm:col-span-4 space-y-1">
+                  <label className="block text-[11px] font-bold uppercase text-slate-500">
+                    Salt Name *
+                  </label>
+                  <input
+                    required
+                    value={newSaltName}
+                    onChange={(e) => setNewSaltName(e.target.value)}
+                    placeholder="e.g. Paracetamol"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                  />
+                </div>
+                <div className="sm:col-span-6 space-y-1">
+                  <label className="block text-[11px] font-bold uppercase text-slate-500">
+                    Description
+                  </label>
+                  <input
+                    value={newSaltDesc}
+                    onChange={(e) => setNewSaltDesc(e.target.value)}
+                    placeholder="Clinical description..."
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <button
+                    type="submit"
+                    className="w-full rounded-lg bg-[#0D9488] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F766E]"
+                  >
+                    + Add Salt
+                  </button>
+                </div>
+              </form>
+
+              <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-2xs">
+                <table className="w-full text-left text-xs">
+                  <thead className="border-b border-slate-200 bg-slate-50 text-slate-500 uppercase">
+                    <tr>
+                      <th className="p-3.5">Salt Name</th>
+                      <th className="p-3.5">Description</th>
+                      <th className="p-3.5 text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {salts.map((s) => (
+                      <tr key={s.id} className="hover:bg-slate-50/70">
+                        <td className="p-3.5 font-bold text-[#0B1528]">{s.name}</td>
+                        <td className="p-3.5 text-slate-500">{s.description || "—"}</td>
+                        <td className="p-3.5 text-right">
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              await fetch(`/api/admin/salts?id=${s.id}`, { method: "DELETE" });
+                              showToast("Salt deleted");
+                              await loadAllData();
+                            }}
+                            className="text-xs font-semibold text-rose-600 hover:underline"
+                          >
+                            Delete
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
           {activeTab === "settings" && (
             <form
               onSubmit={handleSaveSettings}
@@ -2415,6 +3246,119 @@ export default function AdminDashboardClient() {
           )}
         </main>
       </div>
+
+      {selectedOrder && (() => {
+        let items: { name?: string; packing?: string; company?: string; qty?: number; price?: number; unit?: string }[] = [];
+        try {
+          const parsed =
+            typeof selectedOrder.items_json === "string"
+              ? JSON.parse(selectedOrder.items_json)
+              : selectedOrder.items_json;
+          if (Array.isArray(parsed)) items = parsed;
+        } catch {
+          items = [];
+        }
+        const cleanPhone = selectedOrder.phone.replace(/\D/g, "");
+        const waText = encodeURIComponent(
+          `Hello ${selectedOrder.shop_name}, your order ${selectedOrder.order_ref} (₹${Number(selectedOrder.grand_total).toFixed(2)}) is currently: ${selectedOrder.status}. - Chitranshu Pharmaceuticals Agency`
+        );
+        return (
+          <div
+            className="fixed inset-0 z-100 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-xs"
+            onClick={() => setSelectedOrder(null)}
+          >
+            <div
+              className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-start justify-between border-b border-slate-200 pb-4">
+                <div>
+                  <h2 className="text-lg font-extrabold text-[#0B1528]">
+                    Order {selectedOrder.order_ref}
+                  </h2>
+                  <p className="text-xs text-slate-500">
+                    {selectedOrder.shop_name} &bull; {selectedOrder.phone} &bull;{" "}
+                    {selectedOrder.salesman_name ? `Salesman: ${selectedOrder.salesman_name}` : "Direct Order"}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedOrder(null)}
+                  className="rounded-lg border border-slate-200 px-3 py-1 text-xs font-semibold text-slate-600 hover:bg-slate-100"
+                >
+                  Close
+                </button>
+              </div>
+
+              <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-left text-xs">
+                  <thead className="border-b border-slate-200 bg-slate-50 text-slate-500 uppercase">
+                    <tr>
+                      <th className="p-3">Product</th>
+                      <th className="p-3">Packing</th>
+                      <th className="p-3 text-center">Qty</th>
+                      <th className="p-3">Price</th>
+                      <th className="p-3 text-right">Subtotal</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {items.map((item, idx) => (
+                      <tr key={idx}>
+                        <td className="p-3 font-semibold text-[#0B1528]">
+                          {item.name || "Product"}
+                          {item.company && (
+                            <span className="block text-[10px] text-amber-700">{item.company}</span>
+                          )}
+                        </td>
+                        <td className="p-3 text-slate-500">{item.packing || "—"}</td>
+                        <td className="p-3 text-center font-bold">
+                          {item.qty ?? 1} {item.unit || ""}
+                        </td>
+                        <td className="p-3">&#8377;{Number(item.price ?? 0).toFixed(2)}</td>
+                        <td className="p-3 text-right font-bold">
+                          &#8377;{((item.qty ?? 1) * Number(item.price ?? 0)).toFixed(2)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              {selectedOrder.notes && (
+                <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs whitespace-pre-line text-slate-800">
+                  <strong className="block text-amber-900 mb-1">Order Notes / Verification:</strong>
+                  {selectedOrder.notes}
+                </div>
+              )}
+
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4">
+                <div className="text-sm font-extrabold text-[#0B1528]">
+                  Grand Total: &#8377;{Number(selectedOrder.grand_total).toFixed(2)}
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {cleanPhone.length >= 10 && (
+                    <a
+                      href={`https://wa.me/${cleanPhone.length === 10 ? "91" + cleanPhone : cleanPhone}?text=${waText}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-700"
+                    >
+                      WhatsApp Confirmation
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => window.print()}
+                    className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-[#0B1528] hover:bg-slate-50"
+                  >
+                    Print Invoice
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
 
       {previewImage && (
         <div

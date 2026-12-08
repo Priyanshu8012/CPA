@@ -2,6 +2,7 @@ export interface PharmaPartner {
   id: number;
   name: string;
   logoUrl?: string;
+  bgColor?: string;
 }
 
 export const PHARMA_PARTNERS: PharmaPartner[] = [
@@ -157,7 +158,12 @@ export const PHARMA_PARTNERS: PharmaPartner[] = [
   { id: 51, name: "SOLITAIRE" },
   { id: 18, name: "SR TRADING COMPANY" },
   { id: 61, name: "SUTURE PLANET" },
-  { id: 10, name: "Talent India" },
+  {
+    id: 10,
+    name: "Talent India",
+    logoUrl: "https://talentindia.com/html/wp-content/uploads/2022/03/LOGO.png",
+    bgColor: "#00296c",
+  },
   { id: 26, name: "TWEET INDIA" },
   { id: 52, name: "WALLACE PHARMACEUTICALS P" },
   {

@@ -18,18 +18,49 @@ function LoginForm() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!identifier.trim() || password.length < 6) {
-      setError(
-        "Enter your registered Mobile/Email and a password (min 6 characters)."
-      );
+    if (!identifier.trim() || !password) {
+      setError("Enter your registered Mobile/Email and password.");
       return;
     }
     setError("");
-    login(identifier);
-    router.push(redirectPath);
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          identifier: identifier.trim(),
+          password,
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        user?: {
+          name: string;
+          email: string;
+          phone: string | null;
+          role: string;
+        };
+      };
+      if (!res.ok || !data.user) {
+        setError(data.error ?? "Invalid Mobile/Email or password.");
+        return;
+      }
+      login(
+        data.user.email || data.user.phone || identifier.trim(),
+        data.user.name,
+        data.user.role
+      );
+      router.push(redirectPath);
+    } catch {
+      setError("Network error while signing in. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (

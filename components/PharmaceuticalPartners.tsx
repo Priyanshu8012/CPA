@@ -14,7 +14,10 @@ function PartnerCard({ partner }: { partner: PharmaPartner }) {
       href={`/products?manufacturer=${encodeURIComponent(partner.name)}`}
       className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs transition-all duration-200 hover:border-[#0D9488] hover:shadow-md"
     >
-      <div className="flex h-20 w-full items-center justify-center rounded-lg bg-slate-50/70 p-2.5">
+      <div
+        className="flex h-20 w-full items-center justify-center rounded-lg border border-slate-100 p-2.5"
+        style={{ backgroundColor: partner.bgColor || "#ffffff" }}
+      >
         {partner.logoUrl && !imgFailed ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -59,6 +62,7 @@ export default function PharmaceuticalPartners() {
               id: number;
               name: string;
               logo_url: string | null;
+              bg_color?: string | null;
               is_active: number;
             }[];
           } | null
@@ -70,6 +74,7 @@ export default function PharmaceuticalPartners() {
               id: p.id,
               name: p.name,
               logoUrl: p.logo_url ?? undefined,
+              bgColor: p.bg_color ?? undefined,
             }));
           if (activeList.length > 0) {
             setPartners(activeList);

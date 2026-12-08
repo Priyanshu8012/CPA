@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -20,9 +20,10 @@ export default function ProductCard({ product }: ProductCardProps) {
   const [qty, setQty] = useState(1);
   const [addedFeedback, setAddedFeedback] = useState(false);
 
-  const marginPercent = Math.round(
-    ((product.mrp - product.ptr) / product.mrp) * 100
-  );
+  const marginPercent =
+    product.mrp > 0
+      ? Math.max(0, Math.round(((product.mrp - product.ptr) / product.mrp) * 100))
+      : 0;
 
   const handleAdd = () => {
     if (!isAuthenticated) {

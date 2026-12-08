@@ -11,6 +11,7 @@ import {
 export interface AuthUser {
   identifier: string;
   name: string;
+  role?: string;
 }
 
 interface AuthState {
@@ -19,7 +20,7 @@ interface AuthState {
 }
 
 interface AuthContextValue extends AuthState {
-  login: (identifier: string, name?: string) => void;
+  login: (identifier: string, name?: string, role?: string) => void;
   logout: () => void;
 }
 
@@ -89,14 +90,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [snapshot]);
 
-  const login = (identifier: string, name?: string) => {
+  const login = (identifier: string, name?: string, role?: string) => {
     const cleanId = identifier.trim();
     const displayName =
       name?.trim() ||
       (cleanId.includes("@") ? cleanId.split("@")[0] : cleanId);
     writeAuth({
       isAuthenticated: true,
-      user: { identifier: cleanId, name: displayName },
+      user: { identifier: cleanId, name: displayName, role },
     });
   };
 

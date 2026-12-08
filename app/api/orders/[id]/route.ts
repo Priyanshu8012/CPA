@@ -15,25 +15,53 @@ export async function PATCH(
 ) {
   try {
     const { id } = await context.params;
-    const body = (await req.json()) as { status?: string };
+    const body = (await req.json()) as {
+      status?: string;
+      salesmanId?: number | null;
+      salesmanName?: string | null;
+    };
 
-    if (
-      !body.status ||
-      !VALID_STATUSES.includes(body.status as (typeof VALID_STATUSES)[number])
-    ) {
+    const updates: string[] = [];
+    const values: (string | number | null)[] = [];
+
+    if (body.status !== undefined) {
+      if (
+        !VALID_STATUSES.includes(body.status as (typeof VALID_STATUSES)[number])
+      ) {
+        return NextResponse.json(
+          { error: "Invalid order status." },
+          { status: 400 }
+        );
+      }
+      updates.push("status = ?");
+      values.push(body.status);
+    }
+
+    if (body.salesmanId !== undefined) {
+      updates.push("salesman_id = ?");
+      values.push(body.salesmanId ? Number(body.salesmanId) : null);
+    }
+
+    if (body.salesmanName !== undefined) {
+      updates.push("salesman_name = ?");
+      values.push(body.salesmanName ? String(body.salesmanName).trim() : null);
+    }
+
+    if (updates.length === 0) {
       return NextResponse.json(
-        { error: "Invalid order status." },
+        { error: "No valid fields to update." },
         { status: 400 }
       );
     }
 
     const pool = await ensureDatabaseReady();
-    await pool.query("UPDATE orders SET status = ? WHERE id = ?", [
-      body.status,
-      Number(id),
-    ]);
+    values.push(Number(id));
+    await pool.query(
+      `UPDATE orders SET ${updates.join(", ")} WHERE id = ?`,
+      values
+    );
 
-    return NextResponse.json({ message: "Order status updated" });
+    return NextResponse.json({ message: "Order updated" });
   } catch (err) {
     const message =
       err instanceof Error ? err.message : "Failed to update order status";

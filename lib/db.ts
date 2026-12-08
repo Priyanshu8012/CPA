@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import bcrypt from "bcryptjs";
 import mysql, { type RowDataPacket } from "mysql2/promise";
 import { PHARMA_PARTNERS } from "@/data/partners";
 import { PRODUCTS } from "@/data/products";
@@ -9,13 +10,22 @@ export function hashAdminPassword(password: string): string {
   return `${salt}:${derived}`;
 }
 
-export function verifyAdminPassword(password: string, stored: string): boolean {
+export function verifyPassword(password: string, stored: string): boolean {
+  if (!stored) return false;
+  if (stored.startsWith("$2a$") || stored.startsWith("$2b$") || stored.startsWith("$2y$")) {
+    const normalized = stored.replace(/^\$2y\$/, "$2b$");
+    return bcrypt.compareSync(password, normalized);
+  }
   const [salt, expectedHex] = stored.split(":");
   if (!salt || !expectedHex) return false;
   const derived = crypto.scryptSync(password, salt, 64);
   const expected = Buffer.from(expectedHex, "hex");
   if (derived.length !== expected.length) return false;
   return crypto.timingSafeEqual(derived, expected);
+}
+
+export function verifyAdminPassword(password: string, stored: string): boolean {
+  return verifyPassword(password, stored);
 }
 
 const globalForDb = globalThis as unknown as {
@@ -170,9 +180,29 @@ export async function ensureDatabaseReady(): Promise<mysql.Pool> {
           grand_total DECIMAL(10,2) NOT NULL,
           status ENUM('Pending','Confirmed','Dispatched','Delivered','Cancelled') NOT NULL DEFAULT 'Pending',
           items_json JSON NOT NULL,
+          salesman_id INT DEFAULT NULL,
+          salesman_name VARCHAR(120) DEFAULT NULL,
           created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
         )
       `);
+
+      const [smCol] = await pool.query<RowDataPacket[]>(
+        "SHOW COLUMNS FROM orders LIKE 'salesman_id'"
+      );
+      if (smCol.length === 0) {
+        await pool.query(
+          "ALTER TABLE orders ADD COLUMN salesman_id INT DEFAULT NULL AFTER items_json, ADD COLUMN salesman_name VARCHAR(120) DEFAULT NULL AFTER salesman_id"
+        );
+      }
+
+      const [billCol] = await pool.query<RowDataPacket[]>(
+        "SHOW COLUMNS FROM orders LIKE 'biller_id'"
+      );
+      if (billCol.length === 0) {
+        await pool.query(
+          "ALTER TABLE orders ADD COLUMN biller_id INT DEFAULT NULL AFTER salesman_name, ADD COLUMN biller_name VARCHAR(120) DEFAULT NULL AFTER biller_id, ADD COLUMN billing_status VARCHAR(40) NOT NULL DEFAULT 'pending' AFTER biller_name, ADD COLUMN invoice_no VARCHAR(60) DEFAULT NULL AFTER billing_status, ADD COLUMN placed_by_id INT DEFAULT NULL AFTER invoice_no"
+        );
+      }
 
       await pool.query(`
         CREATE TABLE IF NOT EXISTS retailers (
@@ -226,10 +256,20 @@ export async function ensureDatabaseReady(): Promise<mysql.Pool> {
           id INT AUTO_INCREMENT PRIMARY KEY,
           name VARCHAR(160) NOT NULL,
           logo_url VARCHAR(500) DEFAULT NULL,
+          bg_color VARCHAR(20) NOT NULL DEFAULT '#ffffff',
           is_active TINYINT(1) NOT NULL DEFAULT 1,
           created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
         )
       `);
+
+      const [bgCol] = await pool.query<RowDataPacket[]>(
+        "SHOW COLUMNS FROM partners LIKE 'bg_color'"
+      );
+      if (bgCol.length === 0) {
+        await pool.query(
+          "ALTER TABLE partners ADD COLUMN bg_color VARCHAR(20) NOT NULL DEFAULT '#ffffff' AFTER logo_url"
+        );
+      }
 
       await pool.query(`
         CREATE TABLE IF NOT EXISTS site_settings (
@@ -247,6 +287,64 @@ export async function ensureDatabaseReady(): Promise<mysql.Pool> {
           password_hash VARCHAR(255) NOT NULL,
           role VARCHAR(40) NOT NULL DEFAULT 'Super Admin',
           is_active TINYINT(1) NOT NULL DEFAULT 1,
+          created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+        )
+      `);
+
+      await pool.query(`
+        CREATE TABLE IF NOT EXISTS users (
+          id INT AUTO_INCREMENT PRIMARY KEY,
+          name VARCHAR(160) NOT NULL,
+          email VARCHAR(160) NOT NULL UNIQUE,
+          phone VARCHAR(20) DEFAULT NULL,
+          role VARCHAR(40) NOT NULL DEFAULT 'retailer',
+          company_name VARCHAR(160) DEFAULT NULL,
+          address TEXT DEFAULT NULL,
+          dl_number VARCHAR(80) DEFAULT NULL,
+          gst_number VARCHAR(30) DEFAULT NULL,
+          password_hash VARCHAR(255) NOT NULL,
+          is_active TINYINT(1) NOT NULL DEFAULT 1,
+          created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+        )
+      `);
+
+      await pool.query(`
+        CREATE TABLE IF NOT EXISTS divisions (
+          id INT AUTO_INCREMENT PRIMARY KEY,
+          company_id INT DEFAULT NULL,
+          company_name VARCHAR(160) DEFAULT NULL,
+          name VARCHAR(160) NOT NULL,
+          description TEXT DEFAULT NULL,
+          is_active TINYINT(1) NOT NULL DEFAULT 1,
+          created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+        )
+      `);
+
+      await pool.query(`
+        CREATE TABLE IF NOT EXISTS salts (
+          id INT AUTO_INCREMENT PRIMARY KEY,
+          name VARCHAR(160) NOT NULL,
+          description TEXT DEFAULT NULL,
+          created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+        )
+      `);
+
+      await pool.query(`
+        CREATE TABLE IF NOT EXISTS api_tokens (
+          id INT AUTO_INCREMENT PRIMARY KEY,
+          user_id INT NOT NULL,
+          user_type ENUM('user','admin') NOT NULL DEFAULT 'user',
+          token_hash VARCHAR(64) NOT NULL UNIQUE,
+          created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+        )
+      `);
+
+      await pool.query(`
+        CREATE TABLE IF NOT EXISTS device_tokens (
+          id INT AUTO_INCREMENT PRIMARY KEY,
+          user_id INT NOT NULL,
+          token VARCHAR(512) NOT NULL UNIQUE,
+          platform VARCHAR(30) DEFAULT 'android',
           created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
         )
       `);
@@ -327,8 +425,8 @@ export async function ensureDatabaseReady(): Promise<mysql.Pool> {
       if (Number(partnerRows[0]?.cnt ?? 0) === 0) {
         for (const partner of PHARMA_PARTNERS) {
           await pool.query(
-            "INSERT INTO partners (name, logo_url, is_active) VALUES (?, ?, 1)",
-            [partner.name, partner.logoUrl ?? null]
+            "INSERT INTO partners (name, logo_url, bg_color, is_active) VALUES (?, ?, ?, 1)",
+            [partner.name, partner.logoUrl ?? null, partner.bgColor ?? "#ffffff"]
           );
         }
       }

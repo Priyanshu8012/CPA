@@ -1,6 +1,6 @@
 import { type RowDataPacket } from "mysql2/promise";
 import { NextResponse } from "next/server";
-import { ensureDatabaseReady } from "@/lib/db";
+import { ensureDatabaseReady, hashAdminPassword } from "@/lib/db";
 
 export async function GET() {
   try {
@@ -26,6 +26,7 @@ export async function POST(req: Request) {
       drugLicense?: string;
       gstin?: string;
       address?: string;
+      password?: string;
     };
 
     if (
@@ -56,6 +57,35 @@ export async function POST(req: Request) {
         body.address.trim(),
       ]
     );
+
+    if (body.password && body.password.length >= 6) {
+      const userEmail =
+        body.email?.trim().toLowerCase() || `${body.mobile.trim()}@retailer.cpa`;
+      const passwordHash = hashAdminPassword(body.password);
+      await pool.query(
+        `INSERT INTO users (
+          name, email, phone, role, company_name, address, dl_number, gst_number, password_hash, is_active
+        ) VALUES (?, ?, ?, 'retailer', ?, ?, ?, ?, ?, 1)
+        ON DUPLICATE KEY UPDATE
+          name = VALUES(name),
+          phone = VALUES(phone),
+          company_name = VALUES(company_name),
+          address = VALUES(address),
+          dl_number = VALUES(dl_number),
+          gst_number = VALUES(gst_number),
+          password_hash = VALUES(password_hash)`,
+        [
+          body.contactPerson.trim(),
+          userEmail,
+          body.mobile.trim(),
+          body.pharmacyName.trim(),
+          body.address.trim(),
+          body.drugLicense.trim().toUpperCase(),
+          body.gstin?.trim().toUpperCase() || null,
+          passwordHash,
+        ]
+      );
+    }
 
     return NextResponse.json({ message: "Retailer registered" }, { status: 201 });
   } catch (err) {
