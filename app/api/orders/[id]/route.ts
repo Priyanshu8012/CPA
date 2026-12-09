@@ -15,10 +15,14 @@ export async function PATCH(
 ) {
   try {
     const { id } = await context.params;
-    const body = (await req.json()) as { status?: string };
+    const body = (await req.json()) as {
+      status?: string;
+      courierName?: string;
+      trackingId?: string;
+    };
 
     if (
-      !body.status ||
+      body.status &&
       !VALID_STATUSES.includes(body.status as (typeof VALID_STATUSES)[number])
     ) {
       return NextResponse.json(
@@ -28,12 +32,33 @@ export async function PATCH(
     }
 
     const pool = await ensureDatabaseReady();
-    await pool.query("UPDATE orders SET status = ? WHERE id = ?", [
-      body.status,
-      Number(id),
-    ]);
+    const updates: string[] = [];
+    const values: unknown[] = [];
 
-    return NextResponse.json({ message: "Order status updated" });
+    if (body.status) {
+      updates.push("status = ?");
+      values.push(body.status);
+    }
+    if (body.courierName !== undefined) {
+      updates.push("courier_name = ?");
+      values.push(body.courierName.trim() || null);
+    }
+    if (body.trackingId !== undefined) {
+      updates.push("tracking_id = ?");
+      values.push(body.trackingId.trim() || null);
+    }
+
+    if (updates.length === 0) {
+      return NextResponse.json({ error: "No fields to update." }, { status: 400 });
+    }
+
+    values.push(Number(id));
+    await pool.query(
+      `UPDATE orders SET ${updates.join(", ")} WHERE id = ?`,
+      values
+    );
+
+    return NextResponse.json({ message: "Order updated" });
   } catch (err) {
     const message =
       err instanceof Error ? err.message : "Failed to update order status";

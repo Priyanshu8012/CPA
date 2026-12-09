@@ -102,7 +102,7 @@ export default function PharmaceuticalPartners() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-[#D97706]">
-              49+ Authorized Brands
+              {partners.length}+ Authorized Brands
             </span>
             <h2 className="mt-1 text-2xl font-bold text-[#0B1528] sm:text-3xl">
               Our Pharmaceutical Partners

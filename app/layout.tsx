@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import CartDrawer from "@/components/CartDrawer";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import WhatsAppWidget from "@/components/WhatsAppWidget";
 import { AuthProvider } from "@/context/AuthContext";
 import { CartProvider } from "@/context/CartContext";
 import { SiteSettingsProvider } from "@/context/SiteSettingsContext";
@@ -31,18 +32,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900">
+      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900 overflow-x-hidden">
         <SiteSettingsProvider>
           <AuthProvider>
             <CartProvider>
               <Suspense fallback={null}>
                 <Header />
               </Suspense>
-              <main className="flex-1">{children}</main>
+              <main className="flex-1 overflow-x-hidden">{children}</main>
               <Suspense fallback={null}>
                 <Footer />
               </Suspense>
               <CartDrawer />
+              <WhatsAppWidget />
             </CartProvider>
           </AuthProvider>
         </SiteSettingsProvider>

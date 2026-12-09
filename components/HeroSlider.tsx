@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { PHARMA_PARTNERS } from "@/data/partners";
 
 interface HeroSlide {
   image: string;
@@ -84,11 +85,20 @@ const SLIDES: HeroSlide[] = [
 
 export default function HeroSlider() {
   const [slides, setSlides] = useState<HeroSlide[]>(SLIDES);
+  const [partnerCount, setPartnerCount] = useState<number>(PHARMA_PARTNERS.length);
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     let active = true;
+    fetch("/api/partners")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { partners?: { is_active?: number }[] } | null) => {
+        if (!active || !data?.partners) return;
+        const count = data.partners.filter((p) => p.is_active !== 0).length;
+        if (count > 0) setPartnerCount(count);
+      })
+      .catch(() => {});
     fetch("/api/banners")
       .then((res) => (res.ok ? res.json() : null))
       .then(
@@ -246,16 +256,16 @@ export default function HeroSlider() {
             {current.description}
           </p>
 
-          <div className="mt-6 sm:mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+          <div className="mt-6 sm:mt-8 grid grid-cols-2 gap-2.5 sm:flex sm:flex-row sm:flex-wrap sm:gap-4">
             <Link
               href={current.primaryCta.href}
-              className="rounded-lg bg-[#0D9488] px-6 py-3 text-center text-sm font-semibold text-white shadow-sm hover:bg-[#0F766E] transition-colors sm:px-7 sm:py-3.5"
+              className="rounded-lg bg-[#0D9488] px-3.5 py-2.5 text-center text-xs font-semibold text-white shadow-sm hover:bg-[#0F766E] transition-colors sm:px-7 sm:py-3.5 sm:text-sm"
             >
               {current.primaryCta.label}
             </Link>
             <Link
               href={current.secondaryCta.href}
-              className="rounded-lg border border-white/30 bg-white/10 px-6 py-3 text-center text-sm font-semibold text-white backdrop-blur-sm hover:bg-white/20 transition-colors sm:px-7 sm:py-3.5"
+              className="rounded-lg border border-white/30 bg-white/10 px-3.5 py-2.5 text-center text-xs font-semibold text-white backdrop-blur-sm hover:bg-white/20 transition-colors sm:px-7 sm:py-3.5 sm:text-sm"
             >
               {current.secondaryCta.label}
             </Link>
@@ -267,13 +277,13 @@ export default function HeroSlider() {
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-6 sm:px-12 lg:px-16">
         <div className="flex flex-col gap-4 border-t border-white/15 pt-5 lg:flex-row lg:items-center lg:justify-between">
           {/* 5 Slide Pills */}
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible">
             {slides.map((slide, idx) => (
               <button
                 key={slide.shortLabel}
                 type="button"
                 onClick={() => setActiveIndex(idx)}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
                   idx === activeIndex
                     ? "bg-[#0D9488] text-white shadow-sm"
                     : "bg-white/10 text-slate-200 backdrop-blur-sm hover:bg-white/20"
@@ -287,7 +297,7 @@ export default function HeroSlider() {
           {/* Quick Trust Stats */}
           <div className="hidden sm:flex items-center gap-6 text-xs font-medium text-slate-200">
             <span>
-              <strong className="text-teal-400 text-sm">49+</strong> Pharma
+              <strong className="text-teal-400 text-sm">{partnerCount}+</strong> Pharma
               Brands
             </span>
             <span>
