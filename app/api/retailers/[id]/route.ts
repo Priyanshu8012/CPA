@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { ensureDatabaseReady } from "@/lib/db";
 
-const VALID_STATUSES = ["Pending", "Verified", "Rejected"] as const;
+const VALID_STATUSES = ["Pending", "Verified", "Rejected", "Blocked"] as const;
 
 export async function PATCH(
   req: Request,

@@ -51,16 +51,14 @@ export default function CartDrawer() {
   return (
     <div
       aria-hidden={!isCartOpen}
-      className={`fixed inset-0 z-50 transition-visibility duration-300 ${
-        isCartOpen ? "visible" : "invisible pointer-events-none"
-      }`}
+      className={`fixed inset-0 z-[100] ${isCartOpen ? "visible pointer-events-auto" : "invisible pointer-events-none"
+        }`}
     >
       {/* Backdrop */}
       <div
         onClick={closeCart}
-        className={`fixed inset-0 bg-[#0B1528]/60 backdrop-blur-xs transition-opacity duration-300 ${
-          isCartOpen ? "opacity-100" : "opacity-0"
-        }`}
+        className={`fixed inset-0 bg-[#0B1528]/60 backdrop-blur-xs transition-opacity duration-300 ${isCartOpen ? "opacity-100" : "opacity-0"
+          }`}
       />
 
       {/* Right-to-Left Slide-Over Panel */}
@@ -68,9 +66,8 @@ export default function CartDrawer() {
         role="dialog"
         aria-modal="true"
         aria-label="Wholesale Order Cart"
-        className={`fixed inset-y-0 right-0 flex w-full max-w-md flex-col bg-slate-50 shadow-2xl transition-transform duration-300 ease-out ${
-          isCartOpen ? "translate-x-0" : "translate-x-full"
-        }`}
+        className={`fixed inset-y-0 right-0 flex w-full max-w-md flex-col bg-slate-50 shadow-2xl transition-transform duration-300 ease-out ${isCartOpen ? "translate-x-0" : "translate-x-full"
+          }`}
       >
         {/* Executive Brand Header */}
         <div className="bg-gradient-to-r from-[#0B1528] via-[#12264B] to-[#0B1528] px-5 py-4 text-white shadow-sm">
@@ -78,11 +75,7 @@ export default function CartDrawer() {
             <div className="flex items-center gap-3">
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white p-1 shadow-xs">
                 <Image
-                  src={
-                    isAuthenticated && totalItems > 0
-                      ? "/Pharmacy Shopping Cart Icon.png"
-                      : "/Bold Black Shopping Cart Icon.png"
-                  }
+                  src="/cart-icon.png"
                   alt="Cart"
                   width={36}
                   height={36}
@@ -166,11 +159,10 @@ export default function CartDrawer() {
             <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
               <div
                 style={{ width: `${dispatchProgress}%` }}
-                className={`h-full rounded-full transition-all duration-500 ${
-                  amountRemaining === 0
-                    ? "bg-emerald-500"
-                    : "bg-gradient-to-r from-[#0D9488] to-[#14B8A6]"
-                }`}
+                className={`h-full rounded-full transition-all duration-500 ${amountRemaining === 0
+                  ? "bg-emerald-500"
+                  : "bg-gradient-to-r from-[#0D9488] to-[#14B8A6]"
+                  }`}
               />
             </div>
           </div>
@@ -182,7 +174,7 @@ export default function CartDrawer() {
             <div className="flex h-full flex-col items-center justify-center text-center">
               <div className="flex h-28 w-28 items-center justify-center rounded-full border border-slate-200 bg-white p-4 shadow-sm">
                 <Image
-                  src="/Bold Black Shopping Cart Icon.png"
+                  src="/cart-icon.png"
                   alt="Empty Cart"
                   width={80}
                   height={80}
@@ -204,7 +196,7 @@ export default function CartDrawer() {
             <div className="flex h-full flex-col items-center justify-center text-center">
               <div className="flex h-28 w-28 items-center justify-center rounded-full border border-slate-200 bg-white p-4 shadow-sm">
                 <Image
-                  src="/Bold Black Shopping Cart Icon.png"
+                  src="/cart-icon.png"
                   alt="Empty Cart"
                   width={80}
                   height={80}

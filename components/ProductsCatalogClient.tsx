@@ -76,7 +76,7 @@ function ProductListRow({ product }: { product: Product }) {
   };
 
   return (
-    <div className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-2xs transition-all hover:border-teal-300 hover:shadow-sm sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex w-full flex-col gap-4 overflow-hidden rounded-xl border border-slate-200 bg-white p-4 shadow-2xs transition-all hover:border-teal-300 hover:shadow-sm sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-center gap-4 min-w-0">
         <Link
           href={`/products/${product.id}`}
@@ -601,152 +601,8 @@ function ProductsCatalogInner({
 
   return (
     <div className="bg-slate-50 min-h-screen">
-      {/* Top Amazon/Flipkart-style Category Strip */}
-      <div className="border-b border-slate-200 bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
-            <button
-              type="button"
-              onClick={() => setSelectedCategory("All")}
-              className={`flex items-center gap-2.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all ${
-                selectedCategory === "All"
-                  ? "border-[#0D9488] bg-teal-50 text-[#0D9488] shadow-2xs"
-                  : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50"
-              }`}
-            >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0B1528] text-[10px] font-bold text-white">
-                ALL
-              </span>
-              <div className="text-left">
-                <div className="leading-tight">All Products</div>
-                <div className="text-[10px] font-normal text-slate-500">
-                  {categoryCounts.All} items
-                </div>
-              </div>
-            </button>
-
-            {CATEGORIES.map((cat) => {
-              const active = selectedCategory === cat.name;
-              return (
-                <button
-                  key={cat.name}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat.name)}
-                  className={`flex items-center gap-2.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all ${
-                    active
-                      ? "border-[#0D9488] bg-teal-50 text-[#0D9488] shadow-2xs"
-                      : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50"
-                  }`}
-                >
-                  <div className="relative h-8 w-8 shrink-0 overflow-hidden rounded-lg border border-slate-100 bg-slate-50">
-                    <Image
-                      src={CATEGORY_IMAGES[cat.name]}
-                      alt={cat.name}
-                      fill
-                      sizes="32px"
-                      className="object-contain p-0.5"
-                    />
-                  </div>
-                  <div className="text-left">
-                    <div className="leading-tight whitespace-nowrap">
-                      {cat.name}
-                    </div>
-                    <div className="text-[10px] font-normal text-slate-500">
-                      {categoryCounts[cat.name]} items
-                    </div>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
       {/* Main E-Commerce Layout: Sidebar + Product Grid */}
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        {/* Breadcrumb + Search Bar */}
-        <div className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <nav
-              aria-label="Breadcrumb"
-              className="flex items-center gap-1.5 text-xs text-slate-500"
-            >
-              <Link href="/" className="hover:text-[#0D9488]">
-                Home
-              </Link>
-              <span>/</span>
-              <span className="font-semibold text-[#0B1528]">
-                Products Catalog
-              </span>
-              {selectedCategory !== "All" && (
-                <>
-                  <span>/</span>
-                  <span className="font-semibold text-[#0D9488]">
-                    {selectedCategory}
-                  </span>
-                </>
-              )}
-            </nav>
-            <h1 className="mt-1 text-xl font-bold text-[#0B1528] sm:text-2xl">
-              {selectedManufacturer !== "All"
-                ? `${selectedManufacturer} \u2014 Products`
-                : selectedCategory === "All"
-                ? "Wholesale Medicine & Pharmacy Catalog"
-                : selectedCategory}
-            </h1>
-          </div>
-
-          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center lg:w-1/2">
-            <div className="relative flex-1">
-              <svg
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <circle cx="11" cy="11" r="8" />
-                <line x1="21" y1="21" x2="16.65" y2="16.65" />
-              </svg>
-              <input
-                id="catalog-search"
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search medicine, salt composition, or company..."
-                className="w-full rounded-xl border border-slate-300 bg-slate-50 py-2.5 pl-10 pr-4 text-sm text-[#0B1528] placeholder:text-slate-400 focus:border-[#0D9488] focus:bg-white focus:outline-none"
-              />
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setMobileFiltersOpen(true)}
-              aria-label="Open product filters"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-[#0B1528] shadow-2xs hover:border-[#0D9488] hover:text-[#0D9488] transition-colors lg:hidden"
-            >
-              <svg
-                className="h-4 w-4 text-[#0D9488]"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <line x1="4" y1="6" x2="20" y2="6" />
-                <line x1="7" y1="12" x2="17" y2="12" />
-                <line x1="10" y1="18" x2="14" y2="18" />
-              </svg>
-              <span>Filters</span>
-              {activeFilterCount > 0 && (
-                <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[#0D9488] px-1 text-[10px] font-bold text-white">
-                  {activeFilterCount}
-                </span>
-              )}
-            </button>
-          </div>
-        </div>
 
         {/* Mobile Slide-Over Filter Drawer */}
         {mobileFiltersOpen && (
@@ -854,7 +710,7 @@ function ProductsCatalogInner({
           </aside>
 
           {/* Right Product Grid Area */}
-          <div className="lg:col-span-9">
+          <div className="lg:col-span-9 min-w-0">
             {/* Sort & Active Chips Toolbar */}
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-2xs">
               <div className="text-xs font-medium text-slate-600">
@@ -869,7 +725,35 @@ function ProductsCatalogInner({
                 matching ({products.length} total products)
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex flex-nowrap items-center gap-1.5 sm:gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setMobileFiltersOpen(true)}
+                  aria-label="Open product filters"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-[#0B1528] shadow-2xs hover:border-[#0D9488] hover:text-[#0D9488] transition-colors lg:hidden"
+                >
+                  <svg
+                    className="h-3.5 w-3.5 text-[#0D9488]"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <line x1="4" y1="6" x2="20" y2="6" />
+                    <line x1="7" y1="12" x2="17" y2="12" />
+                    <line x1="10" y1="18" x2="14" y2="18" />
+                  </svg>
+                  <span>Filters</span>
+                  {activeFilterCount > 0 && (
+                    <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[#0D9488] px-1 text-[10px] font-bold text-white">
+                      {activeFilterCount}
+                    </span>
+                  )}
+                </button>
+
                 <div className="flex items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5">
                   <button
                     type="button"

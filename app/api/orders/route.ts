@@ -2,9 +2,28 @@ import { type RowDataPacket } from "mysql2/promise";
 import { NextResponse } from "next/server";
 import { ensureDatabaseReady } from "@/lib/db";
 
-export async function GET() {
+export async function GET(req: Request) {
   try {
+    const { searchParams } = new URL(req.url);
+    const phone = searchParams.get("phone")?.trim();
+    const orderRef = searchParams.get("orderRef")?.trim();
+
     const pool = await ensureDatabaseReady();
+    if (orderRef) {
+      const [rows] = await pool.query<RowDataPacket[]>(
+        "SELECT * FROM orders WHERE order_ref = ? ORDER BY created_at DESC",
+        [orderRef]
+      );
+      return NextResponse.json({ orders: rows });
+    }
+    if (phone) {
+      const [rows] = await pool.query<RowDataPacket[]>(
+        "SELECT * FROM orders WHERE phone LIKE ? ORDER BY created_at DESC",
+        [`%${phone}%`]
+      );
+      return NextResponse.json({ orders: rows });
+    }
+
     const [rows] = await pool.query<RowDataPacket[]>(
       "SELECT * FROM orders ORDER BY created_at DESC"
     );

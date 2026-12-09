@@ -23,6 +23,9 @@ CREATE TABLE IF NOT EXISTS `products` (
   `storage` VARCHAR(255) NOT NULL DEFAULT 'Store below 25C in a cool, dry place.',
   `prescription_required` TINYINT(1) NOT NULL DEFAULT 1,
   `scheme_offer` VARCHAR(160) DEFAULT NULL,
+  `stock_qty` INT NOT NULL DEFAULT 100,
+  `bulk_min_qty` INT DEFAULT NULL,
+  `bulk_discount_percent` DECIMAL(5,2) DEFAULT NULL,
   `description` TEXT,
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
@@ -38,6 +41,8 @@ CREATE TABLE IF NOT EXISTS `orders` (
   `gst_total` DECIMAL(10,2) NOT NULL,
   `grand_total` DECIMAL(10,2) NOT NULL,
   `status` ENUM('Pending','Confirmed','Dispatched','Delivered','Cancelled') NOT NULL DEFAULT 'Pending',
+  `courier_name` VARCHAR(120) DEFAULT NULL,
+  `tracking_id` VARCHAR(120) DEFAULT NULL,
   `items_json` JSON NOT NULL,
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
@@ -51,7 +56,7 @@ CREATE TABLE IF NOT EXISTS `retailers` (
   `drug_license` VARCHAR(80) NOT NULL,
   `gstin` VARCHAR(30) DEFAULT NULL,
   `address` TEXT NOT NULL,
-  `status` ENUM('Pending','Verified','Rejected') NOT NULL DEFAULT 'Pending',
+  `status` ENUM('Pending','Verified','Rejected','Blocked') NOT NULL DEFAULT 'Pending',
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 

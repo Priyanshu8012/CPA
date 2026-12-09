@@ -179,6 +179,8 @@ export async function ensureDatabaseReady(): Promise<mysql.Pool> {
           gst_total DECIMAL(10,2) NOT NULL,
           grand_total DECIMAL(10,2) NOT NULL,
           status ENUM('Pending','Confirmed','Dispatched','Delivered','Cancelled') NOT NULL DEFAULT 'Pending',
+          courier_name VARCHAR(120) DEFAULT NULL,
+          tracking_id VARCHAR(120) DEFAULT NULL,
           items_json JSON NOT NULL,
           salesman_id INT DEFAULT NULL,
           salesman_name VARCHAR(120) DEFAULT NULL,
@@ -214,7 +216,7 @@ export async function ensureDatabaseReady(): Promise<mysql.Pool> {
           drug_license VARCHAR(80) NOT NULL,
           gstin VARCHAR(30) DEFAULT NULL,
           address TEXT NOT NULL,
-          status ENUM('Pending','Verified','Rejected') NOT NULL DEFAULT 'Pending',
+          status ENUM('Pending','Verified','Rejected','Blocked') NOT NULL DEFAULT 'Pending',
           created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
         )
       `);

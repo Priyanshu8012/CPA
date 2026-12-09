@@ -79,6 +79,14 @@ export default function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <Link
+                  href="/orders"
+                  className="hover:text-white transition-colors"
+                >
+                  Track Orders
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/login"
                   className="hover:text-white transition-colors"
                 >
