@@ -36,8 +36,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Suspense fallback={null}>
                 <Footer />
               </Suspense>
-              <CartDrawer />
-              <WhatsAppWidget />
+              <Suspense fallback={null}>
+                <CartDrawer />
+              </Suspense>
+              <Suspense fallback={null}>
+                <WhatsAppWidget />
+              </Suspense>
             </CartProvider>
           </AuthProvider>
         </SiteSettingsProvider>

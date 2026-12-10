@@ -2,6 +2,7 @@ export interface PharmaPartner {
   id: number;
   name: string;
   logoUrl?: string;
+  bgColor?: string;
 }
 
 export const PHARMA_PARTNERS: PharmaPartner[] = [
