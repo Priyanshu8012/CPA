@@ -18,7 +18,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="bg-[var(--brand-navy)] text-slate-300">
+    <footer className="bg-[#0B0B0B] text-slate-300">
       {/* Compliance strip */}
       <div className="border-b border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-3 text-[11px] sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
@@ -27,7 +27,7 @@ export default function Footer() {
           </p>
           <p className="text-slate-400">
             GSTIN{" "}
-            <span className="font-semibold tracking-wider text-[var(--brand-highlight)]">
+            <span className="font-semibold tracking-wider text-[#E0C86A]">
               {settings.gstin}
             </span>
           </p>
@@ -48,13 +48,13 @@ export default function Footer() {
             <div className="mt-6 space-y-3 text-sm">
               <a
                 href={`tel:${settings.phone}`}
-                className="block font-semibold text-white transition-colors duration-[var(--duration-fast)] hover:text-[var(--brand-accent)]"
+                className="block font-semibold text-white transition-colors hover:text-[#D2B23E]"
               >
                 {settings.phone}
               </a>
               <a
                 href={`mailto:${settings.email}`}
-                className="block break-all text-slate-300 transition-colors duration-[var(--duration-fast)] hover:text-white"
+                className="block break-all text-slate-300 transition-colors hover:text-white"
               >
                 {settings.email}
               </a>
@@ -71,14 +71,14 @@ export default function Footer() {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <Link href="/" className="transition-colors duration-[var(--duration-fast)] hover:text-white">
+                <Link href="/" className="transition-colors hover:text-white">
                   Home
                 </Link>
               </li>
               <li>
                 <Link
                   href="/about"
-                  className="transition-colors duration-[var(--duration-fast)] hover:text-white"
+                  className="transition-colors hover:text-white"
                 >
                   About the agency
                 </Link>
@@ -86,7 +86,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/about"
-                  className="transition-colors duration-[var(--duration-fast)] hover:text-white"
+                  className="transition-colors hover:text-white"
                 >
                   Contact desk
                 </Link>
@@ -94,7 +94,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/download-app"
-                  className="transition-colors duration-[var(--duration-fast)] hover:text-white"
+                  className="transition-colors hover:text-white"
                 >
                   Retailer app
                 </Link>

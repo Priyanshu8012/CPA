@@ -60,7 +60,7 @@ export default function CartDrawer() {
     >
       <div
         onClick={closeCart}
-        className={`fixed inset-0 bg-[var(--brand-navy)]/55 transition-opacity duration-[var(--duration-base)] ease-[var(--ease-out)] ${
+        className={`fixed inset-0 bg-[#0B0B0B]/55 transition-opacity duration-300 ${
           isCartOpen ? "opacity-100" : "opacity-0"
         }`}
       />
@@ -69,15 +69,14 @@ export default function CartDrawer() {
         role="dialog"
         aria-modal="true"
         aria-label="Order cart"
-        data-open={isCartOpen}
-        className={`cart-drawer-panel fixed inset-y-0 right-0 flex w-full max-w-md flex-col bg-[var(--background)] shadow-2xl transition-transform duration-[var(--duration-slow)] ease-[var(--ease-out)] ${
+        className={`fixed inset-y-0 right-0 flex w-full max-w-md flex-col bg-[var(--background)] shadow-2xl transition-transform duration-300 ease-out ${
           isCartOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
-        <div className="border-b border-white/10 bg-[var(--brand-navy)] px-5 py-4 text-white">
+        <div className="border-b border-white/10 bg-[#0B0B0B] px-5 py-4 text-white">
           <div className="flex items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-[var(--brand-accent)]/40 bg-white p-1">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-[#D2B23E]/40 bg-white p-1">
                 <Image
                   src="/cart-icon.png"
                   alt=""
@@ -92,7 +91,7 @@ export default function CartDrawer() {
                     Order cart
                   </h2>
                   {isAuthenticated && totalItems > 0 && (
-                    <span className="rounded-[6px] bg-[var(--brand-accent)] px-2 py-0.5 text-[11px] font-bold text-[var(--brand-navy)]">
+                    <span className="rounded-[6px] bg-[#D2B23E] px-2 py-0.5 text-[11px] font-bold text-[#0B0B0B]">
                       {totalItems}
                     </span>
                   )}
@@ -132,11 +131,11 @@ export default function CartDrawer() {
               {amountRemaining > 0 ? (
                 <span className="text-slate-600">
                   Add{" "}
-                  <strong className="text-[var(--brand-navy)]">
+                  <strong className="text-[#0B0B0B]">
                     ₹{amountRemaining.toFixed(0)}
                   </strong>{" "}
                   more for{" "}
-                  <strong className="text-[var(--brand-accent)]">
+                  <strong className="text-[#D2B23E]">
                     free same-day dispatch
                   </strong>
                 </span>
@@ -152,10 +151,8 @@ export default function CartDrawer() {
             <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-slate-100">
               <div
                 style={{ width: `${dispatchProgress}%` }}
-                  className={`h-full rounded-full transition-all duration-[var(--duration-slow)] ease-[var(--ease-out)] ${
-                  amountRemaining === 0
-                    ? "bg-emerald-500"
-                    : "bg-[var(--brand-accent)]"
+                className={`h-full rounded-full transition-all duration-500 ${
+                  amountRemaining === 0 ? "bg-emerald-500" : "bg-[#D2B23E]"
                 }`}
               />
             </div>
@@ -164,8 +161,8 @@ export default function CartDrawer() {
 
         <div className="flex-1 overflow-y-auto px-5 py-5">
           {!isAuthenticated ? (
-            <div className="cart-empty-enter flex h-full flex-col items-center justify-center text-center">
-              <div className="flex h-28 w-28 items-center justify-center rounded-full border border-[color-mix(in_srgb,var(--brand-accent)_30%,transparent)] bg-white p-4">
+            <div className="flex h-full flex-col items-center justify-center text-center">
+              <div className="flex h-28 w-28 items-center justify-center rounded-full border border-[#D2B23E]/30 bg-white p-4">
                 <Image
                   src="/cart-icon.png"
                   alt=""
@@ -174,7 +171,7 @@ export default function CartDrawer() {
                   className="h-20 w-20 object-contain"
                 />
               </div>
-              <h3 className="mt-5 text-base font-bold text-[var(--brand-navy)]">
+              <h3 className="mt-5 text-base font-bold text-[#0B0B0B]">
                 Sign in to use your cart
               </h3>
               <p className="mt-1.5 max-w-[240px] text-sm leading-relaxed text-slate-500">
@@ -184,21 +181,21 @@ export default function CartDrawer() {
               <Link
                 href="/login?reason=cart&redirect=/cart"
                 onClick={closeCart}
-                className="btn-primary mt-6 !px-7 !py-2.5"
+                className="mt-6 rounded-[10px] bg-[#D2B23E] px-7 py-2.5 text-sm font-semibold text-[#0B0B0B] transition-colors hover:bg-[#0B0B0B] hover:text-white"
               >
                 Chemist login
               </Link>
               <Link
                 href="/register"
                 onClick={closeCart}
-                className="link-brand cart-empty-enter-delay mt-3 text-xs"
+                className="mt-3 text-xs font-semibold text-[#D2B23E] hover:text-[#B89930]"
               >
                 New pharmacy registration →
               </Link>
             </div>
           ) : items.length === 0 ? (
-            <div className="cart-empty-enter flex h-full flex-col items-center justify-center text-center">
-              <div className="flex h-28 w-28 items-center justify-center rounded-full border border-[color-mix(in_srgb,var(--brand-accent)_30%,transparent)] bg-white p-4">
+            <div className="flex h-full flex-col items-center justify-center text-center">
+              <div className="flex h-28 w-28 items-center justify-center rounded-full border border-[#D2B23E]/30 bg-white p-4">
                 <Image
                   src="/cart-icon.png"
                   alt=""
@@ -207,7 +204,7 @@ export default function CartDrawer() {
                   className="h-20 w-20 object-contain"
                 />
               </div>
-              <h3 className="mt-5 text-base font-bold text-[var(--brand-navy)]">
+              <h3 className="mt-5 text-base font-bold text-[#0B0B0B]">
                 Your cart is empty
               </h3>
               <p className="mt-1.5 max-w-[240px] text-sm leading-relaxed text-slate-500">
@@ -217,7 +214,7 @@ export default function CartDrawer() {
               <Link
                 href="/products"
                 onClick={closeCart}
-                className="btn-primary mt-6 !px-7 !py-2.5"
+                className="mt-6 rounded-[10px] bg-[#D2B23E] px-7 py-2.5 text-sm font-semibold text-[#0B0B0B] transition-colors hover:bg-[#0B0B0B] hover:text-white"
               >
                 Browse catalog
               </Link>
@@ -234,7 +231,7 @@ export default function CartDrawer() {
               {items.map(({ product, quantity }) => (
                 <div
                   key={product.id}
-                  className="hover-lift flex gap-3 border border-[var(--border)] bg-white p-3"
+                  className="flex gap-3 border border-slate-200 bg-white p-3"
                 >
                   <Link
                     href={`/products/${product.id}`}
@@ -259,7 +256,7 @@ export default function CartDrawer() {
                         <Link
                           href={`/products/${product.id}`}
                           onClick={closeCart}
-                          className="mt-0.5 block truncate text-sm font-bold text-[var(--brand-navy)] transition-colors duration-[var(--duration-fast)] hover:text-[var(--brand-accent)]"
+                          className="mt-0.5 block truncate text-sm font-bold text-[#0B0B0B] hover:text-[#D2B23E]"
                         >
                           {product.name}
                         </Link>
@@ -306,7 +303,7 @@ export default function CartDrawer() {
                         >
                           −
                         </button>
-                        <span className="min-w-7 text-center text-xs font-bold text-[var(--brand-navy)]">
+                        <span className="min-w-7 text-center text-xs font-bold text-[#0B0B0B]">
                           {quantity}
                         </span>
                         <button
@@ -322,7 +319,7 @@ export default function CartDrawer() {
                       </div>
 
                       <div className="text-right">
-                        <span className="block text-sm font-extrabold text-[var(--brand-navy)]">
+                        <span className="block text-sm font-extrabold text-[#0B0B0B]">
                           ₹{(product.ptr * quantity).toFixed(2)}
                         </span>
                         <span className="block text-[10px] font-semibold text-[#C4A35A]">
@@ -342,19 +339,19 @@ export default function CartDrawer() {
             <dl className="space-y-1.5 text-xs">
               <div className="flex justify-between text-slate-600">
                 <dt>Subtotal (PTR)</dt>
-                <dd className="font-semibold text-[var(--brand-navy)]">
+                <dd className="font-semibold text-[#0B0B0B]">
                   ₹{subtotal.toFixed(2)}
                 </dd>
               </div>
               <div className="flex justify-between text-slate-600">
                 <dt>Estimated GST</dt>
-                <dd className="font-semibold text-[var(--brand-navy)]">
+                <dd className="font-semibold text-[#0B0B0B]">
                   ₹{totalGst.toFixed(2)}
                 </dd>
               </div>
-              <div className="flex justify-between border-t border-slate-100 pt-2 text-base font-extrabold text-[var(--brand-navy)]">
+              <div className="flex justify-between border-t border-slate-100 pt-2 text-base font-extrabold text-[#0B0B0B]">
                 <dt>Grand total</dt>
-                <dd className="text-[var(--brand-accent)]">₹{grandTotal.toFixed(2)}</dd>
+                <dd className="text-[#D2B23E]">₹{grandTotal.toFixed(2)}</dd>
               </div>
             </dl>
 
@@ -362,14 +359,14 @@ export default function CartDrawer() {
               <button
                 type="button"
                 onClick={clearCart}
-                className="btn-secondary !px-4 !py-3 text-xs"
+                className="rounded-[10px] border border-slate-300 bg-white px-4 py-3 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50"
               >
                 Clear
               </button>
               <Link
                 href="/cart"
                 onClick={closeCart}
-                className="btn-primary flex-1 !py-3"
+                className="flex-1 rounded-[10px] bg-[#D2B23E] py-3 text-center text-sm font-semibold text-[#0B0B0B] transition-colors hover:bg-[#0B0B0B] hover:text-white"
               >
                 Proceed to checkout →
               </Link>

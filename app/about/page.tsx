@@ -172,7 +172,7 @@ export default function AboutContactPage() {
         <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-y divide-slate-200 sm:grid-cols-4 sm:divide-y-0">
           {SCALE.map((item) => (
             <div key={item.label} className="px-5 py-7 sm:px-6 lg:px-8">
-              <p className="text-2xl font-extrabold tracking-[-0.04em] text-[var(--brand-navy)] sm:text-3xl">
+              <p className="text-2xl font-extrabold tracking-[-0.04em] text-[#0B0B0B] sm:text-3xl">
                 {item.value}
               </p>
               <p className="mt-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400">
@@ -187,8 +187,10 @@ export default function AboutContactPage() {
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <p className="section-label">About the agency</p>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.03em] text-[var(--brand-navy)] sm:text-4xl">
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D2B23E]">
+              About the agency
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.03em] text-[#0B0B0B] sm:text-4xl">
               {settings.about_headline}
             </h2>
           </div>
@@ -210,13 +212,13 @@ export default function AboutContactPage() {
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 href="/products"
-                className="btn-primary !px-6"
+                className="rounded-[10px] bg-[#D2B23E] px-6 py-3 text-sm font-semibold text-[#0B0B0B] transition-colors hover:bg-[#0B0B0B] hover:text-white"
               >
                 Browse catalog
               </Link>
               <Link
                 href="/register"
-                className="btn-secondary !px-6"
+                className="rounded-[10px] border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-[#0B0B0B] transition-colors hover:border-slate-400"
               >
                 Register as retailer
               </Link>
@@ -229,10 +231,10 @@ export default function AboutContactPage() {
       <section className="border-y border-slate-200 bg-white">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--brand-accent)]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D2B23E]">
               How we operate
             </p>
-            <h2 className="mt-3 text-2xl font-extrabold tracking-[-0.03em] text-[var(--brand-navy)] sm:text-3xl">
+            <h2 className="mt-3 text-2xl font-extrabold tracking-[-0.03em] text-[#0B0B0B] sm:text-3xl">
               Built like an enterprise distribution house
             </h2>
             <p className="mt-2 text-sm text-slate-500">
@@ -246,7 +248,7 @@ export default function AboutContactPage() {
                 <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">
                   0{i + 1}
                 </span>
-                <h3 className="mt-3 text-lg font-bold text-[var(--brand-navy)]">
+                <h3 className="mt-3 text-lg font-bold text-[#0B0B0B]">
                   {item.title}
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
@@ -262,10 +264,10 @@ export default function AboutContactPage() {
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-6">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--brand-accent)]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D2B23E]">
               Who we serve
             </p>
-            <h2 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-[var(--brand-navy)] sm:text-3xl">
+            <h2 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-[#0B0B0B] sm:text-3xl">
               One partner. Multiple desks.
             </h2>
           </div>
@@ -277,7 +279,7 @@ export default function AboutContactPage() {
               key={item.title}
               className="flex flex-col gap-1 py-6 sm:flex-row sm:items-baseline sm:gap-10"
             >
-              <h3 className="w-full shrink-0 text-base font-bold text-[var(--brand-navy)] sm:w-56 sm:text-lg">
+              <h3 className="w-full shrink-0 text-base font-bold text-[#0B0B0B] sm:w-56 sm:text-lg">
                 {item.title}
               </h3>
               <p className="text-sm leading-relaxed text-slate-600">
@@ -289,7 +291,7 @@ export default function AboutContactPage() {
       </section>
 
       {/* Credentials */}
-      <section className="border-y border-slate-200 bg-[var(--brand-navy)] text-white">
+      <section className="border-y border-slate-200 bg-[#0B0B0B] text-white">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
           <div className="max-w-2xl">
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-amber-300/80">
@@ -330,10 +332,10 @@ export default function AboutContactPage() {
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="space-y-8 lg:col-span-5">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--brand-accent)]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D2B23E]">
                 Head office
               </p>
-              <h2 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-[var(--brand-navy)] sm:text-3xl">
+              <h2 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-[#0B0B0B] sm:text-3xl">
                 Visit or call the order desk
               </h2>
               <p className="mt-2 text-sm text-slate-500">
@@ -346,14 +348,14 @@ export default function AboutContactPage() {
                 <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400">
                   Address
                 </div>
-                <p className="mt-1.5 text-sm font-semibold text-[var(--brand-navy)]">
+                <p className="mt-1.5 text-sm font-semibold text-[#0B0B0B]">
                   {settings.address}
                 </p>
                 <a
                   href="https://maps.google.com/maps?ll=25.288222,82.948446&z=14&t=m&hl=en-US&gl=US&mapclient=embed&q=Nathupur%20Bhullanpur%20PAC%20Varanasi"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="link-brand mt-1.5 inline-block text-xs"
+                  className="mt-1.5 inline-block text-xs font-semibold text-[#D2B23E] hover:text-[#B89930]"
                 >
                   Open in Google Maps →
                 </a>
@@ -365,7 +367,7 @@ export default function AboutContactPage() {
                 </div>
                 <a
                   href={`tel:${settings.phone}`}
-                  className="mt-1.5 block text-2xl font-extrabold tracking-[-0.03em] text-[var(--brand-navy)] transition-colors hover:text-[var(--brand-accent)]"
+                  className="mt-1.5 block text-2xl font-extrabold tracking-[-0.03em] text-[#0B0B0B] transition-colors hover:text-[#D2B23E]"
                 >
                   {settings.phone}
                 </a>
@@ -377,7 +379,7 @@ export default function AboutContactPage() {
                 </div>
                 <a
                   href={`mailto:${settings.email}`}
-                  className="mt-1.5 block text-sm font-semibold text-[var(--brand-navy)] transition-colors hover:text-[var(--brand-accent)] break-all"
+                  className="mt-1.5 block text-sm font-semibold text-[#0B0B0B] transition-colors hover:text-[#D2B23E] break-all"
                 >
                   {settings.email}
                 </a>
@@ -387,7 +389,7 @@ export default function AboutContactPage() {
                 <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400">
                   Company
                 </div>
-                <p className="mt-1.5 text-sm font-semibold text-[var(--brand-navy)]">
+                <p className="mt-1.5 text-sm font-semibold text-[#0B0B0B]">
                   {settings.company_name}
                 </p>
               </div>
@@ -409,170 +411,110 @@ export default function AboutContactPage() {
       </section>
 
       {/* Inquiry form */}
-      <section className="border-t border-slate-200 bg-[#faf8f3]">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-          <div className="flex flex-col gap-10 lg:flex-row lg:gap-14">
-            <div className="w-full shrink-0 lg:w-[320px]">
+      <section className="border-t border-slate-200 bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+          <form onSubmit={handleSubmit} className="mx-auto max-w-3xl space-y-5">
+            <div>
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D2B23E]">
                 B2B desk
               </p>
               <h2 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-[#0B0B0B] sm:text-3xl">
                 Bulk / partnership inquiry
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-500">
-                Share pharmacy details or your medicine list. Our desk typically
+              <p className="mt-2 text-sm text-slate-500">
+                Share your pharmacy details or medicine list — our desk typically
                 responds within 2 business hours.
               </p>
-
-              <dl className="mt-8 space-y-5 border-t border-slate-200 pt-6">
-                <div>
-                  <dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
-                    Order desk
-                  </dt>
-                  <dd className="mt-1.5">
-                    <a
-                      href={`tel:${settings.phone}`}
-                      className="text-sm font-semibold text-[#0B0B0B] transition-colors hover:text-[#D2B23E]"
-                    >
-                      {settings.phone}
-                    </a>
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
-                    Email
-                  </dt>
-                  <dd className="mt-1.5">
-                    <a
-                      href={`mailto:${settings.email}`}
-                      className="break-all text-sm font-semibold text-[#0B0B0B] transition-colors hover:text-[#D2B23E]"
-                    >
-                      {settings.email}
-                    </a>
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
-                    Hours
-                  </dt>
-                  <dd className="mt-1.5 text-sm font-medium text-slate-600">
-                    Mon – Sat · 9:30 AM – 8:00 PM
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
-                    GSTIN
-                  </dt>
-                  <dd className="mt-1.5 text-sm font-semibold tracking-wide text-[#D2B23E]">
-                    {settings.gstin}
-                  </dd>
-                </div>
-              </dl>
             </div>
 
-            <div className="min-w-0 flex-1">
-              <form
-                onSubmit={handleSubmit}
-                className="w-full border border-slate-200 bg-white p-6 sm:p-8"
+            {error && (
+              <div className="border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-medium text-rose-700">
+                {error}
+              </div>
+            )}
+
+            {submitted && (
+              <div className="border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
+                Inquiry received. Our team will contact you shortly.
+              </div>
+            )}
+
+            <div className="grid gap-4 sm:grid-cols-3">
+              <div>
+                <label
+                  htmlFor="contact-name"
+                  className="block text-[11px] font-bold uppercase tracking-[0.1em] text-slate-500"
+                >
+                  Name / pharmacy *
+                </label>
+                <input
+                  id="contact-name"
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="e.g. City Care Pharmacy"
+                  className="mt-1.5 w-full rounded-[10px] border border-slate-200 bg-[var(--background)] px-3.5 py-2.5 text-sm focus:border-[#D2B23E] focus:outline-none"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="contact-phone"
+                  className="block text-[11px] font-bold uppercase tracking-[0.1em] text-slate-500"
+                >
+                  Phone *
+                </label>
+                <input
+                  id="contact-phone"
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="+91 XXXXX XXXXX"
+                  className="mt-1.5 w-full rounded-[10px] border border-slate-200 bg-[var(--background)] px-3.5 py-2.5 text-sm focus:border-[#D2B23E] focus:outline-none"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="contact-email"
+                  className="block text-[11px] font-bold uppercase tracking-[0.1em] text-slate-500"
+                >
+                  Email (optional)
+                </label>
+                <input
+                  id="contact-email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@pharmacy.com"
+                  className="mt-1.5 w-full rounded-[10px] border border-slate-200 bg-[var(--background)] px-3.5 py-2.5 text-sm focus:border-[#D2B23E] focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label
+                htmlFor="contact-message"
+                className="block text-[11px] font-bold uppercase tracking-[0.1em] text-slate-500"
               >
-                {error && (
-                  <div className="mb-5 border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-medium text-rose-700">
-                    {error}
-                  </div>
-                )}
-
-                {submitted && (
-                  <div className="mb-5 border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
-                    Inquiry received. Our team will contact you shortly.
-                  </div>
-                )}
-
-                <div className="flex w-full flex-col gap-5">
-                  <div className="w-full">
-                    <label
-                      htmlFor="contact-name"
-                      className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500"
-                    >
-                      Name / pharmacy *
-                    </label>
-                    <input
-                      id="contact-name"
-                      type="text"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder="e.g. City Care Pharmacy"
-                      className="input-field !mt-0 box-border block w-full"
-                    />
-                  </div>
-
-                  <div className="flex w-full flex-col gap-5 sm:flex-row">
-                    <div className="min-w-0 flex-1">
-                      <label
-                        htmlFor="contact-phone"
-                        className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500"
-                      >
-                        Phone *
-                      </label>
-                      <input
-                        id="contact-phone"
-                        type="tel"
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+91 XXXXX XXXXX"
-                        className="input-field !mt-0 box-border block w-full"
-                      />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <label
-                        htmlFor="contact-email"
-                        className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500"
-                      >
-                        Email (optional)
-                      </label>
-                      <input
-                        id="contact-email"
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="you@pharmacy.com"
-                        className="input-field !mt-0 box-border block w-full"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="w-full">
-                    <label
-                      htmlFor="contact-message"
-                      className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500"
-                    >
-                      Requirement *
-                    </label>
-                    <textarea
-                      id="contact-message"
-                      rows={5}
-                      value={message}
-                      onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Medicine list, quantities, or partnership inquiry…"
-                      className="input-field !mt-0 box-border block min-h-[140px] w-full resize-y"
-                    />
-                  </div>
-                </div>
-
-                <div className="mt-6 flex w-full flex-col gap-3 border-t border-slate-100 pt-6 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-xs text-slate-400">
-                    For licensed chemists, hospitals &amp; institutions only.
-                  </p>
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="btn-primary shrink-0 !px-8 disabled:opacity-60"
-                  >
-                    {submitting ? "Submitting…" : "Submit inquiry"}
-                  </button>
-                </div>
-              </form>
+                Requirement *
+              </label>
+              <textarea
+                id="contact-message"
+                rows={4}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="Medicine list, quantities, or partnership inquiry…"
+                className="mt-1.5 w-full rounded-[10px] border border-slate-200 bg-[var(--background)] px-3.5 py-2.5 text-sm focus:border-[#D2B23E] focus:outline-none"
+              />
             </div>
-          </div>
+
+            <button
+              type="submit"
+              disabled={submitting}
+              className="rounded-[10px] bg-[#D2B23E] px-8 py-3 text-sm font-semibold text-[#0B0B0B] transition-colors hover:bg-[#0B0B0B] hover:text-white disabled:opacity-60"
+            >
+              {submitting ? "Submitting…" : "Submit inquiry"}
+            </button>
+          </form>
         </div>
       </section>
 
@@ -584,12 +526,12 @@ export default function AboutContactPage() {
       >
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
           <div className="mx-auto max-w-3xl">
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--brand-accent)]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D2B23E]">
               FAQ
             </p>
             <h2
               id="about-faq-heading"
-              className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-[var(--brand-navy)] sm:text-3xl"
+              className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-[#0B0B0B] sm:text-3xl"
             >
               Frequently asked questions
             </h2>
@@ -615,15 +557,15 @@ export default function AboutContactPage() {
                         onClick={() =>
                           setOpenFaq(isOpen ? null : index)
                         }
-                        className="flex w-full items-start justify-between gap-4 py-5 text-left transition-colors hover:text-[var(--brand-accent)]"
+                        className="flex w-full items-start justify-between gap-4 py-5 text-left transition-colors hover:text-[#D2B23E]"
                       >
-                        <span className="text-sm font-bold text-[var(--brand-navy)] sm:text-base">
+                        <span className="text-sm font-bold text-[#0B0B0B] sm:text-base">
                           {item.question}
                         </span>
                         <span
                           aria-hidden
                           className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] border border-slate-200 bg-white text-slate-500 transition-transform ${
-                            isOpen ? "rotate-45 text-[var(--brand-accent)]" : ""
+                            isOpen ? "rotate-45 text-[#D2B23E]" : ""
                           }`}
                         >
                           <svg
@@ -658,14 +600,14 @@ export default function AboutContactPage() {
               Still need help? Call{" "}
               <a
                 href={`tel:${settings.phone}`}
-                className="link-brand"
+                className="font-semibold text-[#D2B23E] hover:text-[#B89930]"
               >
                 {settings.phone}
               </a>{" "}
               or{" "}
               <a
                 href="#contact-name"
-                className="link-brand"
+                className="font-semibold text-[#D2B23E] hover:text-[#B89930]"
               >
                 send a bulk inquiry
               </a>

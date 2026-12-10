@@ -76,7 +76,7 @@ export default function AppDownloadBanner({
               </p>
             )}
             <h2
-              className={`font-extrabold tracking-[-0.03em] text-[var(--brand-navy)] ${
+              className={`font-extrabold tracking-[-0.03em] text-[#0B0B0B] ${
                 isPage
                   ? "text-3xl sm:text-4xl"
                   : "mt-2 text-2xl sm:text-3xl"
@@ -107,21 +107,21 @@ export default function AppDownloadBanner({
               {isPage ? (
                 <a
                   href="/apk/chitranshu-pharma.apk"
-                  className="btn-primary !px-6 !py-3.5"
+                  className="inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#D2B23E] px-6 py-3.5 text-sm font-semibold text-[#0B0B0B] hover:bg-[#0B0B0B] hover:text-white transition-colors"
                 >
                   Download Android APK
                 </a>
               ) : (
                 <Link
                   href="/download-app"
-                  className="btn-primary !px-5"
+                  className="inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#D2B23E] px-5 py-3 text-sm font-semibold text-[#0B0B0B] hover:bg-[#0B0B0B] hover:text-white transition-colors"
                 >
                   Get the retailer app
                 </Link>
               )}
               <Link
                 href="/register"
-                className="btn-secondary !px-5"
+                className="inline-flex items-center justify-center rounded-[10px] border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-[#0B0B0B] transition-colors hover:border-slate-400"
               >
                 Register pharmacy
               </Link>
@@ -165,7 +165,7 @@ export default function AppDownloadBanner({
                   {/* Screen */}
                   <div className="relative flex min-h-[560px] flex-col overflow-hidden rounded-[2.05rem] bg-slate-50">
                     {/* Status bar */}
-                    <div className="relative flex items-center justify-between bg-[var(--brand-navy)] px-5 pb-1.5 pt-3 text-white">
+                    <div className="relative flex items-center justify-between bg-[#0B0B0B] px-5 pb-1.5 pt-3 text-white">
                       <span className="text-[10px] font-semibold tracking-tight">
                         9:41
                       </span>
@@ -183,7 +183,7 @@ export default function AppDownloadBanner({
                     </div>
 
                     {/* App header */}
-                    <div className="flex items-center justify-between bg-[var(--brand-navy)] px-4 pb-3 pt-1 text-white">
+                    <div className="flex items-center justify-between bg-[#0B0B0B] px-4 pb-3 pt-1 text-white">
                       <div className="flex items-center gap-2">
                         <BrandEmblem className="h-5 w-auto" padded />
                         <div>
@@ -237,14 +237,14 @@ export default function AppDownloadBanner({
                             />
                           </div>
                           <div className="min-w-0 flex-1">
-                            <div className="truncate text-[10px] font-bold text-[var(--brand-navy)]">
+                            <div className="truncate text-[10px] font-bold text-[#0B0B0B]">
                               {item.name}
                             </div>
                             <div className="text-[8.5px] text-slate-400">
                               {item.mfr} · {item.pack}
                             </div>
                             <div className="mt-1 flex items-center gap-1.5">
-                              <span className="text-[10px] font-bold text-[var(--brand-navy)]">
+                              <span className="text-[10px] font-bold text-[#0B0B0B]">
                                 {item.boxPrice}
                               </span>
                               <span className="text-[8.5px] text-slate-400">
@@ -252,7 +252,7 @@ export default function AppDownloadBanner({
                               </span>
                             </div>
                           </div>
-                          <span className="shrink-0 rounded-[6px] bg-[var(--brand-accent)] px-2 py-1 text-[8.5px] font-bold text-[var(--brand-navy)]">
+                          <span className="shrink-0 rounded-[6px] bg-[#D2B23E] px-2 py-1 text-[8.5px] font-bold text-[#0B0B0B]">
                             Add
                           </span>
                         </div>
@@ -261,7 +261,7 @@ export default function AppDownloadBanner({
 
                     {/* Bottom cart + nav */}
                     <div className="mt-auto">
-                      <div className="mx-3 mb-2 flex items-center justify-between rounded-[8px] bg-[var(--brand-navy)] px-3 py-2 text-white">
+                      <div className="mx-3 mb-2 flex items-center justify-between rounded-[8px] bg-[#0B0B0B] px-3 py-2 text-white">
                         <span className="text-[9.5px]">
                           <strong>1 item</strong>
                           <span className="text-slate-400"> · </span>
@@ -273,7 +273,7 @@ export default function AppDownloadBanner({
                       </div>
 
                       <div className="grid grid-cols-4 border-t border-slate-200 bg-white px-1 pb-2 pt-2 text-center text-[8px] font-semibold text-slate-400">
-                        <div className="text-[var(--brand-accent)]">Catalog</div>
+                        <div className="text-[#D2B23E]">Catalog</div>
                         <div>Cart</div>
                         <div>Orders</div>
                         <div>Profile</div>

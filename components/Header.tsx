@@ -85,12 +85,12 @@ export default function Header({ cartCount }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white border-b border-slate-200/90">
-      <div className="border-b border-white/10 bg-[var(--brand-navy)]">
+      <div className="border-b border-white/10 bg-[#0B0B0B]">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-x-5 gap-y-1 text-[11px] tracking-wide">
             <a
               href={`tel:${settings.phone}`}
-              className="inline-flex items-center gap-2 text-white/70 transition-colors duration-[var(--duration-fast)] hover:text-[var(--brand-accent)]"
+              className="inline-flex items-center gap-2 text-white/70 transition-colors hover:text-[#D2B23E]"
             >
               <span className="hidden text-[10px] font-semibold uppercase tracking-[0.14em] text-white/40 sm:inline">
                 Order desk
@@ -100,7 +100,7 @@ export default function Header({ cartCount }: HeaderProps) {
             <span className="hidden h-3 w-px bg-white/15 sm:block" aria-hidden />
             <a
               href={`mailto:${settings.email}`}
-              className="hidden items-center gap-2 text-white/70 transition-colors duration-[var(--duration-fast)] hover:text-[var(--brand-accent)] md:inline-flex"
+              className="hidden items-center gap-2 text-white/70 transition-colors hover:text-[#D2B23E] md:inline-flex"
             >
               <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/40">
                 Email
@@ -119,7 +119,7 @@ export default function Header({ cartCount }: HeaderProps) {
               <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/40">
                 GSTIN
               </span>
-              <span className="font-semibold tracking-[0.06em] text-[var(--brand-accent)]">
+              <span className="font-semibold tracking-[0.06em] text-[#D2B23E]">
                 {settings.gstin}
               </span>
             </p>
@@ -145,10 +145,10 @@ export default function Header({ cartCount }: HeaderProps) {
                   ref={(node) => {
                     linkRefs.current[index] = node;
                   }}
-                  className={`relative z-[1] text-[13px] font-semibold tracking-wide transition-colors duration-[var(--duration-base)] ease-[var(--ease-out)] ${
+                  className={`relative z-[1] text-[13px] font-semibold tracking-wide transition-colors duration-300 ease-out ${
                     active
-                      ? "text-[var(--brand-navy)]"
-                      : "text-slate-500 hover:text-[var(--brand-navy)]"
+                      ? "text-[#0B0B0B]"
+                      : "text-slate-500 hover:text-[#0B0B0B]"
                   }`}
                 >
                   {item.label}
@@ -157,7 +157,7 @@ export default function Header({ cartCount }: HeaderProps) {
             })}
             <span
               aria-hidden
-              className="pointer-events-none absolute -bottom-[1.05rem] h-[3px] rounded-full bg-[var(--brand-accent)] transition-[left,width,opacity] duration-[var(--duration-base)] ease-[var(--ease-out)]"
+              className="pointer-events-none absolute -bottom-[1.05rem] h-[3px] rounded-full bg-[#D2B23E] transition-[left,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
               style={{
                 left: indicator.left,
                 width: indicator.width,
@@ -176,7 +176,7 @@ export default function Header({ cartCount }: HeaderProps) {
                 <button
                   type="button"
                   onClick={logout}
-                  className="rounded-[10px] border border-slate-200 px-3.5 py-2 text-xs font-semibold text-[var(--brand-navy)] hover:bg-slate-50 transition-colors"
+                  className="rounded-[10px] border border-slate-200 px-3.5 py-2 text-xs font-semibold text-[#0B0B0B] hover:bg-slate-50 transition-colors"
                 >
                   Logout
                 </button>
@@ -185,13 +185,13 @@ export default function Header({ cartCount }: HeaderProps) {
               <>
                 <Link
                   href="/login"
-                  className="px-2 text-[13px] font-semibold text-slate-600 hover:text-[var(--brand-navy)] transition-colors"
+                  className="px-2 text-[13px] font-semibold text-slate-600 hover:text-[#0B0B0B] transition-colors"
                 >
                   Login
                 </Link>
                 <Link
                   href="/register"
-                  className="btn-primary !px-4 !py-2 text-[13px]"
+                  className="rounded-[10px] bg-[#D2B23E] px-4 py-2 text-[13px] font-semibold text-[#0B0B0B] hover:bg-[#0B0B0B] hover:text-white transition-colors"
                 >
                   Register
                 </Link>
@@ -202,7 +202,7 @@ export default function Header({ cartCount }: HeaderProps) {
               type="button"
               onClick={openCart}
               aria-label={`Order cart (${displayCount} items)`}
-              className="relative flex h-10 w-10 items-center justify-center rounded-[10px] border border-[color-mix(in_srgb,var(--brand-accent)_35%,transparent)] bg-white p-1 transition-colors duration-[var(--duration-fast)] hover:border-[var(--brand-accent)]"
+              className="relative flex h-10 w-10 items-center justify-center rounded-[10px] border border-[#D2B23E]/35 bg-white p-1 hover:border-[#D2B23E] transition-colors"
             >
               <Image
                 src="/cart-icon.png"
@@ -212,7 +212,7 @@ export default function Header({ cartCount }: HeaderProps) {
                 className="h-7 w-7 object-contain"
               />
               {displayCount > 0 && (
-                <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--brand-accent)] px-1 text-[10px] font-bold text-[var(--brand-navy)]">
+                <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#D2B23E] px-1 text-[10px] font-bold text-[#0B0B0B]">
                   {displayCount}
                 </span>
               )}
@@ -224,7 +224,7 @@ export default function Header({ cartCount }: HeaderProps) {
               type="button"
               onClick={openCart}
               aria-label={`Order cart (${displayCount} items)`}
-              className="relative flex h-10 w-10 items-center justify-center rounded-[10px] border border-[color-mix(in_srgb,var(--brand-accent)_35%,transparent)] bg-white p-1"
+              className="relative flex h-10 w-10 items-center justify-center rounded-[10px] border border-[#D2B23E]/35 bg-white p-1"
             >
               <Image
                 src="/cart-icon.png"
@@ -234,7 +234,7 @@ export default function Header({ cartCount }: HeaderProps) {
                 className="h-7 w-7 object-contain"
               />
               {displayCount > 0 && (
-                <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--brand-accent)] px-1 text-[10px] font-bold text-[var(--brand-navy)]">
+                <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#D2B23E] px-1 text-[10px] font-bold text-[#0B0B0B]">
                   {displayCount}
                 </span>
               )}
@@ -271,7 +271,7 @@ export default function Header({ cartCount }: HeaderProps) {
         >
           <div
             onClick={() => setMobileMenuOpen(false)}
-            className={`fixed inset-0 bg-[var(--brand-navy)]/50 transition-opacity duration-300 ${
+            className={`fixed inset-0 bg-[#0B0B0B]/50 transition-opacity duration-300 ${
               mobileMenuOpen ? "opacity-100" : "opacity-0"
             }`}
           />
@@ -292,7 +292,7 @@ export default function Header({ cartCount }: HeaderProps) {
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="Close navigation menu"
-                className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-slate-200 text-[var(--brand-navy)]"
+                className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-slate-200 text-[#0B0B0B]"
               >
                 <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <line x1="18" y1="6" x2="6" y2="18" />
@@ -309,10 +309,10 @@ export default function Header({ cartCount }: HeaderProps) {
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`rounded-[10px] border-l-2 px-3.5 py-3 text-sm font-semibold transition-all duration-[var(--duration-base)] ease-[var(--ease-out)] ${
+                    className={`rounded-[10px] border-l-2 px-3.5 py-3 text-sm font-semibold transition-all duration-300 ease-out ${
                       active
-                        ? "border-[var(--brand-accent)] bg-[color-mix(in_srgb,var(--brand-accent)_15%,transparent)] text-[var(--brand-navy)]"
-                        : "border-transparent text-slate-600 hover:bg-slate-50 hover:text-[var(--brand-navy)]"
+                        ? "border-[#D2B23E] bg-[#D2B23E]/15 text-[#0B0B0B]"
+                        : "border-transparent text-slate-600 hover:bg-slate-50 hover:text-[#0B0B0B]"
                     }`}
                   >
                     {item.label}
@@ -321,7 +321,7 @@ export default function Header({ cartCount }: HeaderProps) {
               })}
 
               <div className="mt-6 border-t border-slate-200 pt-4 text-xs text-slate-500">
-                <p className="font-semibold text-[var(--brand-navy)]">Order desk</p>
+                <p className="font-semibold text-[#0B0B0B]">Order desk</p>
                 <p className="mt-1">{settings.phone}</p>
                 <p className="mt-1">GSTIN {settings.gstin}</p>
               </div>
@@ -334,7 +334,7 @@ export default function Header({ cartCount }: HeaderProps) {
                       logout();
                       setMobileMenuOpen(false);
                     }}
-                    className="btn-secondary flex-1 !py-2.5"
+                    className="flex-1 rounded-[10px] border border-slate-200 py-2.5 text-center text-sm font-semibold text-[#0B0B0B]"
                   >
                     Logout
                   </button>
@@ -343,14 +343,14 @@ export default function Header({ cartCount }: HeaderProps) {
                     <Link
                       href="/login"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="btn-secondary flex-1 !py-2.5"
+                      className="flex-1 rounded-[10px] border border-slate-200 py-2.5 text-center text-sm font-semibold text-[#0B0B0B]"
                     >
                       Login
                     </Link>
                     <Link
                       href="/register"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="btn-primary flex-1 !py-2.5"
+                      className="flex-1 rounded-[10px] bg-[#D2B23E] py-2.5 text-center text-sm font-semibold text-[#0B0B0B]"
                     >
                       Register
                     </Link>

@@ -93,7 +93,7 @@ export default function DownloadAppPage() {
         <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-y divide-slate-200 sm:grid-cols-4 sm:divide-y-0">
           {HIGHLIGHTS.map((item) => (
             <div key={item.label} className="px-5 py-7 sm:px-6 lg:px-8">
-              <p className="text-2xl font-extrabold tracking-[-0.04em] text-[var(--brand-navy)] sm:text-3xl">
+              <p className="text-2xl font-extrabold tracking-[-0.04em] text-[#0B0B0B] sm:text-3xl">
                 {item.value}
               </p>
               <p className="mt-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400">
@@ -110,10 +110,10 @@ export default function DownloadAppPage() {
       <section className="border-t border-slate-200 bg-white">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--brand-accent)]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D2B23E]">
               Product capabilities
             </p>
-            <h2 className="mt-3 text-2xl font-extrabold tracking-[-0.03em] text-[var(--brand-navy)] sm:text-3xl">
+            <h2 className="mt-3 text-2xl font-extrabold tracking-[-0.03em] text-[#0B0B0B] sm:text-3xl">
               Everything your counter needs from a wholesale desk
             </h2>
             <p className="mt-2 text-sm text-slate-500">
@@ -127,7 +127,7 @@ export default function DownloadAppPage() {
                 <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mt-3 text-base font-bold text-[var(--brand-navy)]">
+                <h3 className="mt-3 text-base font-bold text-[#0B0B0B]">
                   {item.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">
@@ -142,10 +142,10 @@ export default function DownloadAppPage() {
       {/* How it works */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
         <div className="max-w-2xl">
-          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--brand-accent)]">
+          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D2B23E]">
             Get started
           </p>
-          <h2 className="mt-3 text-2xl font-extrabold tracking-[-0.03em] text-[var(--brand-navy)] sm:text-3xl">
+          <h2 className="mt-3 text-2xl font-extrabold tracking-[-0.03em] text-[#0B0B0B] sm:text-3xl">
             Three steps to wholesale ordering on mobile
           </h2>
         </div>
@@ -153,10 +153,10 @@ export default function DownloadAppPage() {
         <ol className="mt-10 grid gap-0 border border-slate-200 bg-white lg:grid-cols-3 lg:divide-x lg:divide-slate-200">
           {STEPS.map((step, i) => (
             <li key={step.title} className="px-6 py-8 sm:px-8">
-              <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-[var(--brand-navy)] text-sm font-bold text-white">
+              <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#0B0B0B] text-sm font-bold text-white">
                 {i + 1}
               </span>
-              <h3 className="mt-4 text-lg font-bold text-[var(--brand-navy)]">
+              <h3 className="mt-4 text-lg font-bold text-[#0B0B0B]">
                 {step.title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
@@ -171,10 +171,10 @@ export default function DownloadAppPage() {
       <section className="border-y border-slate-200 bg-white">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-16">
           <div className="lg:col-span-7">
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--brand-accent)]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D2B23E]">
               Built for licensed trade
             </p>
-            <h2 className="mt-3 text-2xl font-extrabold tracking-[-0.03em] text-[var(--brand-navy)] sm:text-3xl">
+            <h2 className="mt-3 text-2xl font-extrabold tracking-[-0.03em] text-[#0B0B0B] sm:text-3xl">
               Who the retailer app is for
             </h2>
             <ul className="mt-8 divide-y divide-slate-200 border-t border-slate-200">
@@ -183,7 +183,7 @@ export default function DownloadAppPage() {
                   key={item.title}
                   className="flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:gap-10"
                 >
-                  <h3 className="w-full shrink-0 text-base font-bold text-[var(--brand-navy)] sm:w-44">
+                  <h3 className="w-full shrink-0 text-base font-bold text-[#0B0B0B] sm:w-44">
                     {item.title}
                   </h3>
                   <p className="text-sm leading-relaxed text-slate-600">
@@ -196,7 +196,7 @@ export default function DownloadAppPage() {
 
           <div className="lg:col-span-5">
             <div className="h-full border border-slate-200 bg-[var(--background)] p-6 sm:p-8">
-              <h3 className="text-lg font-bold text-[var(--brand-navy)]">
+              <h3 className="text-lg font-bold text-[#0B0B0B]">
                 Device &amp; access requirements
               </h3>
               <p className="mt-2 text-sm text-slate-500">
@@ -210,7 +210,7 @@ export default function DownloadAppPage() {
                   >
                     <span
                       aria-hidden
-                      className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--brand-accent)]"
+                      className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D2B23E]"
                     />
                     {item}
                   </li>
@@ -222,7 +222,7 @@ export default function DownloadAppPage() {
       </section>
 
       {/* Trust + CTA */}
-      <section className="bg-[var(--brand-navy)] text-white">
+      <section className="bg-[#0B0B0B] text-white">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-14">
             <div className="lg:col-span-7">
@@ -241,7 +241,7 @@ export default function DownloadAppPage() {
             <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
               <a
                 href="#download"
-                className="btn-primary !px-6"
+                className="inline-flex items-center justify-center rounded-[10px] bg-[#D2B23E] px-6 py-3 text-sm font-semibold text-[#0B0B0B] transition-colors hover:bg-[#0B0B0B] hover:text-white"
               >
                 Download Android APK
               </a>

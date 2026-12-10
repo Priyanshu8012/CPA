@@ -17,7 +17,8 @@ interface RegisterFormState {
   password: string;
 }
 
-const inputClass = "input-field";
+const inputClass =
+  "mt-1.5 w-full rounded-[10px] border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-[#0B0B0B] placeholder:text-slate-400 outline-none transition-colors focus:border-[#D2B23E]";
 
 export default function RegisterPage() {
   const { login } = useAuth();
@@ -71,6 +72,7 @@ export default function RegisterPage() {
           drugLicense: form.drugLicense,
           gstin: form.gstin,
           address: form.address,
+          password: form.password,
         }),
       });
       if (!res.ok) {
@@ -92,7 +94,7 @@ export default function RegisterPage() {
     <div className="min-h-[calc(100vh-8rem)] bg-[var(--background)]">
       <div className="grid min-h-[calc(100vh-8rem)] lg:grid-cols-12">
         {/* Brand panel */}
-        <aside className="relative hidden overflow-hidden bg-[var(--brand-navy)] text-white lg:col-span-5 lg:flex lg:flex-col lg:justify-between">
+        <aside className="relative hidden overflow-hidden bg-[#0B0B0B] text-white lg:col-span-5 lg:flex lg:flex-col lg:justify-between">
           <Image
             src="/images/hero-banner-2.jpg"
             alt=""
@@ -101,8 +103,8 @@ export default function RegisterPage() {
             sizes="42vw"
             className="object-cover opacity-35"
           />
-          <div className="absolute inset-0 bg-[var(--brand-navy)]/75" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[var(--brand-navy)] via-[var(--brand-navy)]/55 to-[var(--brand-navy)]/40" />
+          <div className="absolute inset-0 bg-[#0B0B0B]/75" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B] via-[#0B0B0B]/55 to-[#0B0B0B]/40" />
 
           <div className="relative z-10 flex h-full flex-col justify-between p-10 xl:p-12">
             <BrandLogo variant="dark" />
@@ -143,7 +145,7 @@ export default function RegisterPage() {
 
             <p className="relative z-10 text-[11px] text-slate-400">
               GSTIN{" "}
-              <span className="font-semibold tracking-wide text-[var(--brand-highlight)]">
+              <span className="font-semibold tracking-wide text-[#E0C86A]">
                 09ABWPY2330C3ZA
               </span>
               <span className="mx-2 text-white/20">·</span>
@@ -157,7 +159,7 @@ export default function RegisterPage() {
           <div className="w-full max-w-xl">
             <Link
               href="/"
-              className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-slate-500 transition-colors duration-[var(--duration-fast)] hover:text-[var(--brand-accent)]"
+              className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-slate-500 transition-colors hover:text-[#D2B23E]"
             >
               <svg
                 className="h-4 w-4"
@@ -182,7 +184,7 @@ export default function RegisterPage() {
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">
               New account
             </p>
-            <h1 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-[var(--brand-navy)] sm:text-3xl">
+            <h1 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-[#0B0B0B] sm:text-3xl">
               Register as retailer
             </h1>
             <p className="mt-2 text-sm text-slate-500">
@@ -197,7 +199,7 @@ export default function RegisterPage() {
 
             {submitted ? (
               <div className="mt-8 border border-slate-200 bg-white p-6">
-                <p className="text-sm font-bold text-[var(--brand-navy)]">
+                <p className="text-sm font-bold text-[#0B0B0B]">
                   Registration submitted
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">
@@ -211,13 +213,13 @@ export default function RegisterPage() {
                 <div className="mt-5 flex flex-wrap gap-3">
                   <Link
                     href="/products"
-                    className="btn-primary !px-5 !py-2.5 text-xs"
+                    className="rounded-[10px] bg-[#D2B23E] px-5 py-2.5 text-xs font-semibold text-[#0B0B0B] hover:bg-[#0B0B0B] hover:text-white"
                   >
                     Start ordering
                   </Link>
                   <Link
                     href="/"
-                    className="rounded-[10px] border border-slate-200 px-5 py-2.5 text-xs font-semibold text-[var(--brand-navy)] hover:bg-slate-50"
+                    className="rounded-[10px] border border-slate-200 px-5 py-2.5 text-xs font-semibold text-[#0B0B0B] hover:bg-slate-50"
                   >
                     Back to home
                   </Link>
@@ -385,7 +387,7 @@ export default function RegisterPage() {
                     <button
                       type="button"
                       onClick={() => setShowPassword((prev) => !prev)}
-                      className="absolute right-3 top-[calc(50%+0.3rem)] -translate-y-1/2 text-xs font-semibold text-slate-500 hover:text-[var(--brand-navy)]"
+                      className="absolute right-3 top-[calc(50%+0.3rem)] -translate-y-1/2 text-xs font-semibold text-slate-500 hover:text-[#0B0B0B]"
                     >
                       {showPassword ? "Hide" : "Show"}
                     </button>
@@ -395,7 +397,7 @@ export default function RegisterPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="btn-primary w-full !py-3.5"
+                  className="w-full rounded-[10px] bg-[#D2B23E] py-3.5 text-sm font-semibold text-[#0B0B0B] transition-colors hover:bg-[#0B0B0B] hover:text-white disabled:opacity-60"
                 >
                   {submitting ? "Submitting…" : "Submit registration"}
                 </button>
@@ -412,7 +414,7 @@ export default function RegisterPage() {
               Already registered?{" "}
               <Link
                 href="/login"
-                className="link-brand"
+                className="font-semibold text-[#D2B23E] hover:text-[#B89930]"
               >
                 Sign in
               </Link>
