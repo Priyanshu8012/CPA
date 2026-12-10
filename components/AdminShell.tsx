@@ -8,11 +8,15 @@ import BrandLogo from "@/components/BrandLogo";
 export type AdminSectionId =
   | "overview"
   | "products"
+  | "images"
   | "banners"
   | "partners"
+  | "divisions"
+  | "salts"
   | "orders"
   | "retailers"
   | "inquiries"
+  | "users"
   | "settings";
 
 interface AdminShellProps {
@@ -36,8 +40,11 @@ const NAV_GROUPS: {
     heading: "Catalog & CMS",
     items: [
       { id: "products", label: "Products Catalog" },
+      { id: "images", label: "Image Fetcher" },
+      { id: "partners", label: "Companies / Partners" },
+      { id: "divisions", label: "Divisions" },
+      { id: "salts", label: "Salts" },
       { id: "banners", label: "Hero Banners" },
-      { id: "partners", label: "Pharma Partners" },
     ],
   },
   {
@@ -45,7 +52,8 @@ const NAV_GROUPS: {
     items: [
       { id: "orders", label: "B2B Orders" },
       { id: "retailers", label: "Retailers KYC" },
-      { id: "inquiries", label: "Inquiries" },
+      { id: "inquiries", label: "Applications / Inquiries" },
+      { id: "users", label: "Users & Accounts" },
     ],
   },
   {
@@ -67,6 +75,30 @@ function renderSectionIcon(id: AdminSectionId) {
       return (
         <svg className={cls} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+        </svg>
+      );
+    case "images":
+      return (
+        <svg className={cls} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+      );
+    case "divisions":
+      return (
+        <svg className={cls} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h7" />
+        </svg>
+      );
+    case "salts":
+      return (
+        <svg className={cls} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M9 3h6m-5 0v6.2a2 2 0 01-.3 1L4.6 18a2 2 0 001.7 3h11.4a2 2 0 001.7-3l-5.1-7.8a2 2 0 01-.3-1V3" />
+        </svg>
+      );
+    case "users":
+      return (
+        <svg className={cls} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.4-1.9M17 20H7m10 0v-2c0-.7-.1-1.3-.4-1.9M7 20H2v-2a3 3 0 015.4-1.9M7 20v-2c0-.7.1-1.3.4-1.9m0 0a5 5 0 019.2 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
         </svg>
       );
     case "banners":

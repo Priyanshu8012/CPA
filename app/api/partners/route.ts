@@ -21,6 +21,7 @@ export async function POST(req: Request) {
     const body = (await req.json()) as {
       name?: string;
       logoUrl?: string;
+      bgColor?: string;
     };
 
     if (!body.name?.trim()) {
@@ -30,10 +31,15 @@ export async function POST(req: Request) {
       );
     }
 
+    const bgColor =
+      body.bgColor && /^#[0-9a-fA-F]{3,8}$/.test(body.bgColor.trim())
+        ? body.bgColor.trim()
+        : "#ffffff";
+
     const pool = await ensureDatabaseReady();
     await pool.query(
-      "INSERT INTO partners (name, logo_url, is_active) VALUES (?, ?, 1)",
-      [body.name.trim(), body.logoUrl?.trim() || null]
+      "INSERT INTO partners (name, logo_url, bg_color, is_active) VALUES (?, ?, ?, 1)",
+      [body.name.trim(), body.logoUrl?.trim() || null, bgColor]
     );
 
     return NextResponse.json({ message: "Partner added" }, { status: 201 });

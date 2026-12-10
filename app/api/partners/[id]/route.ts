@@ -33,6 +33,7 @@ export async function PATCH(
     const body = (await req.json()) as {
       name?: string;
       logoUrl?: string | null;
+      bgColor?: string;
       isActive?: boolean;
     };
 
@@ -47,6 +48,10 @@ export async function PATCH(
     if (body.logoUrl !== undefined) {
       updates.push("logo_url = ?");
       values.push(body.logoUrl?.trim() || null);
+    }
+    if (typeof body.bgColor === "string" && /^#[0-9a-fA-F]{3,8}$/.test(body.bgColor.trim())) {
+      updates.push("bg_color = ?");
+      values.push(body.bgColor.trim());
     }
     if (typeof body.isActive === "boolean") {
       updates.push("is_active = ?");

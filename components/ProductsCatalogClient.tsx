@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import ProductCard from "@/components/ProductCard";
 import { useAuth } from "@/context/AuthContext";
 import { useCart } from "@/context/CartContext";
@@ -57,9 +57,10 @@ function ProductListRow({ product }: { product: Product }) {
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
 
-  const marginPercent = Math.round(
-    ((product.mrp - product.ptr) / product.mrp) * 100
-  );
+  const marginPercent =
+    product.mrp > 0
+      ? Math.max(0, Math.round(((product.mrp - product.ptr) / product.mrp) * 100))
+      : 0;
 
   const handleAdd = () => {
     if (!isAuthenticated) {
@@ -210,6 +211,8 @@ function ProductsCatalogInner({
   const [sortBy, setSortBy] = useState<SortOption>("featured");
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(24);
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -354,8 +357,8 @@ function ProductsCatalogInner({
       if (sortBy === "price-asc") return a.ptr - b.ptr;
       if (sortBy === "price-desc") return b.ptr - a.ptr;
       if (sortBy === "margin-desc") {
-        const marginA = (a.mrp - a.ptr) / a.mrp;
-        const marginB = (b.mrp - b.ptr) / b.mrp;
+        const marginA = a.mrp > 0 ? (a.mrp - a.ptr) / a.mrp : 0;
+        const marginB = b.mrp > 0 ? (b.mrp - b.ptr) / b.mrp : 0;
         return marginB - marginA;
       }
       return Number(Boolean(b.featured)) - Number(Boolean(a.featured));
@@ -370,6 +373,43 @@ function ProductsCatalogInner({
     inStockOnly,
     sortBy,
   ]);
+
+  useEffect(() => {
+    setVisibleCount(24);
+  }, [
+    searchQuery,
+    selectedCategory,
+    selectedManufacturer,
+    priceRange,
+    gstFilter,
+    inStockOnly,
+    sortBy,
+  ]);
+
+  const visibleProducts = useMemo(
+    () => filteredProducts.slice(0, visibleCount),
+    [filteredProducts, visibleCount]
+  );
+
+  const hasMore = visibleCount < filteredProducts.length;
+
+  useEffect(() => {
+    if (!hasMore) return;
+    const el = sentinelRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVisibleCount((prev) =>
+            Math.min(filteredProducts.length, prev + 24)
+          );
+        }
+      },
+      { rootMargin: "400px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [hasMore, filteredProducts.length]);
 
   const activeFilterCount =
     (selectedCategory !== "All" ? 1 : 0) +
@@ -676,9 +716,13 @@ function ProductsCatalogInner({
               <div className="text-xs font-medium text-slate-600">
                 Showing{" "}
                 <strong className="text-[#0B1528]">
+                  {visibleProducts.length}
+                </strong>{" "}
+                of{" "}
+                <strong className="text-[#0B1528]">
                   {filteredProducts.length}
                 </strong>{" "}
-                of {products.length} products
+                matching ({products.length} total products)
               </div>
 
               <div className="flex flex-nowrap items-center gap-1.5 sm:gap-2.5">
@@ -862,15 +906,37 @@ function ProductsCatalogInner({
               </div>
             ) : viewMode === "list" ? (
               <div className="mt-5 space-y-3">
-                {filteredProducts.map((product) => (
+                {visibleProducts.map((product) => (
                   <ProductListRow key={product.id} product={product} />
                 ))}
               </div>
             ) : (
               <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
-                {filteredProducts.map((product) => (
+                {visibleProducts.map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}
+              </div>
+            )}
+
+            {filteredProducts.length > 0 && (
+              <div ref={sentinelRef} className="mt-8 flex justify-center">
+                {hasMore ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setVisibleCount((prev) =>
+                        Math.min(filteredProducts.length, prev + 24)
+                      )
+                    }
+                    className="rounded-xl border border-slate-200 bg-white px-6 py-2.5 text-xs font-bold text-[#0B1528] shadow-2xs transition hover:border-[#0D9488] hover:text-[#0D9488]"
+                  >
+                    Load More Products ({filteredProducts.length - visibleProducts.length} remaining)
+                  </button>
+                ) : (
+                  <div className="rounded-xl border border-slate-200 bg-white px-5 py-2 text-xs font-semibold text-slate-500">
+                    All {filteredProducts.length} products loaded
+                  </div>
+                )}
               </div>
             )}
           </div>

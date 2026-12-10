@@ -1,10 +1,10 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import AppDownloadBanner from "@/components/AppDownloadBanner";
+import FeaturedProductsSection from "@/components/FeaturedProductsSection";
 import HeroSlider from "@/components/HeroSlider";
 import PharmaceuticalPartners from "@/components/PharmaceuticalPartners";
-import ProductCard from "@/components/ProductCard";
-import { CATEGORIES, PRODUCTS, type ProductCategory } from "@/data/products";
+import { CATEGORIES, type ProductCategory } from "@/data/products";
 
 const CATEGORY_IMAGES: Record<ProductCategory, string> = {
   "Tablets & Capsules": "/images/products/tablets.jpg",
@@ -16,8 +16,6 @@ const CATEGORY_IMAGES: Record<ProductCategory, string> = {
 };
 
 export default function HomePage() {
-  const featuredProducts = PRODUCTS.filter((p) => p.featured);
-
   return (
     <div className="bg-slate-50">
       {/* Full-Screen 5-Banner Hero Carousel */}
@@ -131,32 +129,7 @@ export default function HomePage() {
       </section>
 
       {/* Featured Medicines */}
-      <section className="border-y border-slate-200 bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#D97706]">
-                High-Demand Stock
-              </span>
-              <h2 className="mt-1 text-2xl font-bold text-[#0B1528] sm:text-3xl">
-                Featured Medicines &amp; Best Sellers
-              </h2>
-            </div>
-            <Link
-              href="/products"
-              className="rounded-lg border border-teal-200 bg-teal-50 px-4 py-2 text-xs font-semibold text-[#0D9488] hover:bg-teal-100 transition-colors"
-            >
-              View All Products &rarr;
-            </Link>
-          </div>
-
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-        </div>
-      </section>
+      <FeaturedProductsSection />
 
       {/* Our Pharmaceutical Partners */}
       <PharmaceuticalPartners />

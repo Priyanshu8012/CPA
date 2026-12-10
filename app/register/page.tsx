@@ -69,6 +69,7 @@ export default function RegisterPage() {
           drugLicense: form.drugLicense,
           gstin: form.gstin,
           address: form.address,
+          password: form.password,
         }),
       });
       if (!res.ok) {
