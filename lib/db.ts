@@ -195,19 +195,29 @@ export async function ensureDatabaseReady(): Promise<mysql.Pool> {
       const [smCol] = await pool.query<RowDataPacket[]>(
         "SHOW COLUMNS FROM orders LIKE 'salesman_id'"
       );
+      // TiDB rejects AFTER-references to columns added in the same ALTER, so add one at a time.
       if (smCol.length === 0) {
-        await pool.query(
-          "ALTER TABLE orders ADD COLUMN salesman_id INT DEFAULT NULL AFTER items_json, ADD COLUMN salesman_name VARCHAR(120) DEFAULT NULL AFTER salesman_id"
-        );
+        for (const ddl of [
+          "ALTER TABLE orders ADD COLUMN salesman_id INT DEFAULT NULL AFTER items_json",
+          "ALTER TABLE orders ADD COLUMN salesman_name VARCHAR(120) DEFAULT NULL AFTER salesman_id",
+        ]) {
+          await pool.query(ddl);
+        }
       }
 
       const [billCol] = await pool.query<RowDataPacket[]>(
         "SHOW COLUMNS FROM orders LIKE 'biller_id'"
       );
       if (billCol.length === 0) {
-        await pool.query(
-          "ALTER TABLE orders ADD COLUMN biller_id INT DEFAULT NULL AFTER salesman_name, ADD COLUMN biller_name VARCHAR(120) DEFAULT NULL AFTER biller_id, ADD COLUMN billing_status VARCHAR(40) NOT NULL DEFAULT 'pending' AFTER biller_name, ADD COLUMN invoice_no VARCHAR(60) DEFAULT NULL AFTER billing_status, ADD COLUMN placed_by_id INT DEFAULT NULL AFTER invoice_no"
-        );
+        for (const ddl of [
+          "ALTER TABLE orders ADD COLUMN biller_id INT DEFAULT NULL AFTER salesman_name",
+          "ALTER TABLE orders ADD COLUMN biller_name VARCHAR(120) DEFAULT NULL AFTER biller_id",
+          "ALTER TABLE orders ADD COLUMN billing_status VARCHAR(40) NOT NULL DEFAULT 'pending' AFTER biller_name",
+          "ALTER TABLE orders ADD COLUMN invoice_no VARCHAR(60) DEFAULT NULL AFTER billing_status",
+          "ALTER TABLE orders ADD COLUMN placed_by_id INT DEFAULT NULL AFTER invoice_no",
+        ]) {
+          await pool.query(ddl);
+        }
       }
 
       await pool.query(`
