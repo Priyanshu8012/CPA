@@ -44,41 +44,43 @@ export default function HomePage() {
       </section>
 
       {/* Catalog-style categories */}
-      <section className="page-enter mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border)] pb-6">
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-6">
           <div>
-            <p className="section-label">Catalog</p>
-            <h2 className="section-title">
+            <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-[#0B1528] sm:text-3xl">
               Product categories
             </h2>
             <p className="mt-1.5 text-sm text-slate-500">
               Browse by dosage form for pharmacy and hospital replenishment.
             </p>
           </div>
-          <Link href="/products" className="link-brand text-sm">
+          <Link
+            href="/products"
+            className="text-sm font-semibold text-[#0D9488] hover:text-[#0F766E] transition-colors"
+          >
             Full catalog →
           </Link>
         </div>
 
-        <ul className="mt-2 divide-y divide-[var(--border)]">
+        <ul className="mt-2 divide-y divide-slate-200">
           {CATEGORIES.map((cat) => (
             <li key={cat.name}>
               <Link
                 href={`/products?category=${encodeURIComponent(cat.name)}`}
-                className="group flex items-center gap-4 py-5 transition-colors duration-[var(--duration-fast)] sm:gap-6"
+                className="group flex items-center gap-4 py-5 transition-colors sm:gap-6"
               >
-                <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[var(--radius)] bg-slate-100 sm:h-16 sm:w-16">
+                <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[10px] bg-slate-100 sm:h-16 sm:w-16">
                   <Image
                     src={CATEGORY_IMAGES[cat.name]}
                     alt=""
                     fill
                     sizes="64px"
-                    className="object-contain p-1.5 transition-transform duration-[var(--duration-base)] ease-[var(--ease-out)] group-hover:scale-105"
+                    className="object-contain p-1.5"
                   />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <h3 className="text-base font-bold tracking-tight text-[var(--brand-navy)] transition-colors duration-[var(--duration-fast)] group-hover:text-[var(--brand-accent)] sm:text-lg">
+                    <h3 className="text-base font-bold tracking-tight text-[#0B1528] group-hover:text-[#0D9488] transition-colors sm:text-lg">
                       {cat.name}
                     </h3>
                     <span className="text-xs font-semibold text-slate-400">
@@ -89,7 +91,7 @@ export default function HomePage() {
                     {cat.description}
                   </p>
                 </div>
-                <span className="hidden text-sm font-semibold text-slate-300 transition-colors duration-[var(--duration-fast)] group-hover:text-[var(--brand-accent)] sm:inline">
+                <span className="hidden text-sm font-semibold text-slate-300 group-hover:text-[#0D9488] sm:inline transition-colors">
                   Browse →
                 </span>
               </Link>
@@ -98,31 +100,7 @@ export default function HomePage() {
         </ul>
       </section>
 
-      {/* Featured */}
-      <section className="border-y border-[var(--border)] bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="section-label">Featured</p>
-              <h2 className="section-title">
-                High-demand stock
-              </h2>
-              <p className="mt-1.5 text-sm text-slate-500">
-                Frequently ordered SKUs with clear PTR and pack details.
-              </p>
-            </div>
-            <Link href="/products" className="link-brand text-sm">
-              All products →
-            </Link>
-          </div>
-
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-        </div>
-      </section>
+      <FeaturedProductsSection />
 
       <PharmaceuticalPartners />
       <AppDownloadBanner />
