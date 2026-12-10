@@ -13,6 +13,7 @@ function EditPartnerContent() {
 
   const [name, setName] = useState("");
   const [logoUrl, setLogoUrl] = useState("");
+  const [bgColor, setBgColor] = useState("#ffffff");
   const [isActive, setIsActive] = useState(true);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -34,6 +35,7 @@ function EditPartnerContent() {
         const p = data.partner;
         setName(String(p.name ?? ""));
         setLogoUrl(String(p.logo_url ?? ""));
+        setBgColor(String(p.bg_color || "#ffffff"));
         setIsActive(Number(p.is_active ?? 1) === 1);
         setLoading(false);
       })
@@ -61,6 +63,7 @@ function EditPartnerContent() {
         body: JSON.stringify({
           name,
           logoUrl,
+          bgColor,
           isActive,
         }),
       });
@@ -141,12 +144,53 @@ function EditPartnerContent() {
               onChange={setLogoUrl}
             />
 
-            <label className="flex items-center gap-2 pt-1 text-xs font-semibold text-[#0B1528] cursor-pointer">
+            <div>
+              <label
+                htmlFor="partner-bg-color"
+                className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2"
+              >
+                Background Color (Hex)
+              </label>
+              <div className="flex flex-wrap items-center gap-3">
+                <input
+                  type="color"
+                  id="partner-bg-color"
+                  value={bgColor}
+                  onChange={(e) => setBgColor(e.target.value)}
+                  className="h-10 w-14 rounded cursor-pointer border border-slate-200 p-1 bg-white"
+                />
+                <input
+                  type="text"
+                  value={bgColor}
+                  onChange={(e) => setBgColor(e.target.value)}
+                  placeholder="#ffffff"
+                  className="w-28 rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono"
+                />
+                {logoUrl && (
+                  <div
+                    className="flex h-12 w-24 items-center justify-center rounded-xl border border-slate-200 p-1.5 shadow-2xs"
+                    style={{ backgroundColor: bgColor }}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={logoUrl}
+                      alt="Logo background preview"
+                      className="max-h-9 max-w-full object-contain"
+                    />
+                  </div>
+                )}
+                <span className="text-xs text-slate-500">
+                  Pick a background color for the logo container, or leave white.
+                </span>
+              </div>
+            </div>
+
+            <label className="flex items-center gap-2 pt-1 text-xs font-semibold text-[#14231A] cursor-pointer">
               <input
                 type="checkbox"
                 checked={isActive}
                 onChange={(e) => setIsActive(e.target.checked)}
-                className="h-4 w-4 accent-[#0D9488]"
+                className="h-4 w-4 accent-[#1B7A4E]"
               />
               Active on Storefront
             </label>
@@ -168,7 +212,7 @@ function EditPartnerContent() {
               <button
                 type="submit"
                 disabled={saving}
-                className="rounded-lg bg-[#0D9488] px-6 py-2 text-xs font-semibold text-white hover:bg-[#0F766E] disabled:opacity-60"
+                className="rounded-lg bg-[#1B7A4E] px-6 py-2 text-xs font-semibold text-white hover:bg-[#145C3B] disabled:opacity-60"
               >
                 {saving ? "Saving..." : "Save Partner"}
               </button>

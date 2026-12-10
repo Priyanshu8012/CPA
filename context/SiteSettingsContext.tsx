@@ -27,9 +27,9 @@ const DEFAULT_SETTINGS: SiteSettings = {
   email: "info@chitranshupharma.com",
   gstin: "09ABWPY2330C3ZA",
   address: "Nathupur Bhullanpur P.A.C Varanasi",
-  about_headline: "Trusted Pharmaceutical Distribution in Varanasi & Purvanchal",
+  about_headline: "Trusted pharmaceutical distribution for Varanasi & Purvanchal",
   about_description:
-    "Chitranshu Pharmaceuticals Agency is a leading name in pharmaceutical distribution. We represent top-tier pharmaceutical manufacturers and maintain a rigorous supply chain to deliver high-quality tablets, capsules, liquids, and topical formulations.",
+    "Chitranshu Pharmaceuticals Agency is a licensed wholesale house serving chemists, medical stores, hospitals, and clinics. We partner with leading manufacturers and run a disciplined supply chain so authentic tablets, capsules, liquids, injectables, and topical formulations reach your counter on time — with full GST documentation.",
   app_version: "v1.0.0",
   app_title: "Download CPA App for Wholesale Ordering",
   app_subtitle:

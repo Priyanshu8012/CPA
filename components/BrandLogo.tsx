@@ -4,6 +4,8 @@ import Link from "next/link";
 interface BrandLogoProps {
   variant?: "light" | "dark";
   compact?: boolean;
+  /** Larger lockup for hero / institutional placements */
+  hero?: boolean;
 }
 
 export function BrandEmblem({
@@ -26,7 +28,7 @@ export function BrandEmblem({
 
   if (padded) {
     return (
-      <div className="inline-flex items-center justify-center rounded-xl bg-white p-1.5 shadow-2xs">
+      <div className="inline-flex items-center justify-center rounded-[10px] bg-white p-1.5">
         {img}
       </div>
     );
@@ -38,27 +40,43 @@ export function BrandEmblem({
 export default function BrandLogo({
   variant = "light",
   compact = false,
+  hero = false,
 }: BrandLogoProps) {
-  const titleColor = variant === "dark" ? "text-white" : "text-[#0B1528]";
+  const titleColor = variant === "dark" ? "text-white" : "text-[var(--brand-navy)]";
+  const size = hero ? "text-2xl sm:text-3xl" : compact ? "text-base" : "text-[17px] sm:text-[19px]";
+  const emblem = hero ? "h-12 w-auto sm:h-14" : compact ? "h-8 w-auto" : "h-10 w-auto";
 
-  return (
-    <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
-      <BrandEmblem
-        className={compact ? "h-8 w-auto" : "h-10 w-auto"}
-        padded={variant === "dark"}
-      />
+  const lockup = (
+    <>
+      <BrandEmblem className={emblem} padded={variant === "dark"} />
       <div className="flex flex-col leading-none">
         <span
-          className={`${
-            compact ? "text-base" : "text-[17px] sm:text-[20px]"
-          } font-extrabold tracking-tight ${titleColor} group-hover:text-[#0D9488] transition-colors`}
+          className={`${size} font-extrabold tracking-[-0.03em] ${titleColor}`}
         >
           Chitranshu
         </span>
-        <span className="text-[9.5px] sm:text-[10.5px] font-bold tracking-[0.14em] text-[#D97706] uppercase mt-0.5">
-          PHARMACEUTICALS
+        <span
+          className={`${
+            hero ? "text-[11px] sm:text-xs tracking-[0.22em]" : "text-[9.5px] sm:text-[10.5px] tracking-[0.16em]"
+          } font-bold text-[var(--brand-accent)] uppercase mt-1`}
+        >
+          Pharmaceuticals
         </span>
       </div>
+    </>
+  );
+
+  if (hero) {
+    return (
+      <div className="flex items-center gap-3.5 shrink-0" aria-label="Chitranshu Pharmaceuticals">
+        {lockup}
+      </div>
+    );
+  }
+
+  return (
+    <Link href="/" className="flex items-center gap-2.5 shrink-0">
+      {lockup}
     </Link>
   );
 }

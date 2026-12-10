@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProductCard from "@/components/ProductCard";
 import ProductDetailClient from "@/components/ProductDetailClient";
@@ -36,22 +36,22 @@ export default async function ProductDetailPage({
             aria-label="Breadcrumb"
             className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500"
           >
-            <Link href="/" className="hover:text-[#0D9488]">
+            <Link href="/" className="hover:text-[#1B7A4E]">
               Home
             </Link>
             <span>/</span>
-            <Link href="/products" className="hover:text-[#0D9488]">
+            <Link href="/products" className="hover:text-[#1B7A4E]">
               Products Catalog
             </Link>
             <span>/</span>
             <Link
               href={`/products?category=${encodeURIComponent(product.category)}`}
-              className="hover:text-[#0D9488]"
+              className="hover:text-[#1B7A4E]"
             >
               {product.category}
             </Link>
             <span>/</span>
-            <span className="font-semibold text-[#0B1528]">{product.name}</span>
+            <span className="font-semibold text-[#14231A]">{product.name}</span>
           </nav>
         </div>
       </div>
@@ -79,7 +79,7 @@ export default async function ProductDetailPage({
                   key={b.label}
                   className="rounded-xl border border-slate-200/80 bg-slate-50 px-2 py-2.5"
                 >
-                  <div className="text-xs font-bold text-[#0B1528]">
+                  <div className="text-xs font-bold text-[#14231A]">
                     {b.label}
                   </div>
                   <div className="mt-0.5 text-[10px] font-medium text-slate-500">
@@ -97,14 +97,14 @@ export default async function ProductDetailPage({
                 href={`/products?category=${encodeURIComponent(
                   product.category
                 )}`}
-                className="rounded-md bg-teal-50 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0D9488] hover:bg-teal-100"
+                className="rounded-md bg-emerald-50 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-[#1B7A4E] hover:bg-emerald-100"
               >
                 {product.category}
               </Link>
               <span
                 className={`rounded-md px-2.5 py-1 text-xs font-bold ${
                   product.prescriptionRequired
-                    ? "bg-amber-50 text-[#B45309] ring-1 ring-amber-200"
+                    ? "bg-yellow-50 text-[#A68B3D] ring-1 ring-yellow-200"
                     : "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200"
                 }`}
               >
@@ -113,18 +113,18 @@ export default async function ProductDetailPage({
                   : "OTC / General"}
               </span>
               {product.schemeOffer && (
-                <span className="rounded-md bg-[#0B1528] px-2.5 py-1 text-xs font-semibold text-amber-300">
+                <span className="rounded-md bg-[#14231A] px-2.5 py-1 text-xs font-semibold text-yellow-300">
                   {product.schemeOffer}
                 </span>
               )}
             </div>
 
-            <h1 className="mt-3 text-2xl font-extrabold text-[#0B1528] sm:text-3xl">
+            <h1 className="mt-3 text-2xl font-extrabold text-[#14231A] sm:text-3xl">
               {product.name}
             </h1>
             <p className="mt-1.5 text-sm font-medium text-slate-600">
               Composition / Salt:{" "}
-              <span className="text-[#0B1528] font-semibold">
+              <span className="text-[#14231A] font-semibold">
                 {product.composition}
               </span>
             </p>
@@ -136,14 +136,14 @@ export default async function ProductDetailPage({
                   href={`/products?manufacturer=${encodeURIComponent(
                     product.manufacturer
                   )}`}
-                  className="font-semibold text-[#0D9488] hover:underline"
+                  className="font-semibold text-[#1B7A4E] hover:underline"
                 >
                   {product.manufacturer}
                 </Link>
               </span>
               <span>
                 Pack Size:{" "}
-                <strong className="text-[#0B1528]">{product.packSize}</strong>
+                <strong className="text-[#14231A]">{product.packSize}</strong>
               </span>
             </div>
 
@@ -155,7 +155,7 @@ export default async function ProductDetailPage({
                     Price to Retailer (PTR)
                   </span>
                   <div className="mt-0.5 flex items-baseline gap-3">
-                    <span className="text-3xl font-extrabold text-[#0B1528]">
+                    <span className="text-3xl font-extrabold text-[#14231A]">
                       &#8377;{product.ptr.toFixed(2)}
                     </span>
                     <span className="text-sm text-slate-400 line-through">
@@ -167,7 +167,7 @@ export default async function ProductDetailPage({
                   </div>
                 </div>
                 <div className="text-left sm:text-right">
-                  <span className="inline-block rounded-lg bg-amber-100 px-3 py-1 text-xs font-bold text-[#B45309]">
+                  <span className="inline-block rounded-lg bg-yellow-100 px-3 py-1 text-xs font-bold text-[#A68B3D]">
                     +{product.gstPercent}% GST Extra
                   </span>
                   <span className="mt-1 block text-[11px] text-slate-500">
@@ -185,7 +185,7 @@ export default async function ProductDetailPage({
                 <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
                   Batch No.
                 </span>
-                <span className="mt-1 block text-xs font-bold text-[#0B1528]">
+                <span className="mt-1 block text-xs font-bold text-[#14231A]">
                   {product.batchNo}
                 </span>
               </div>
@@ -193,7 +193,7 @@ export default async function ProductDetailPage({
                 <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
                   Expiry Date
                 </span>
-                <span className="mt-1 block text-xs font-bold text-[#0B1528]">
+                <span className="mt-1 block text-xs font-bold text-[#14231A]">
                   {product.expiryDate}
                 </span>
               </div>
@@ -201,7 +201,7 @@ export default async function ProductDetailPage({
                 <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
                   HSN Code
                 </span>
-                <span className="mt-1 block text-xs font-bold text-[#0B1528]">
+                <span className="mt-1 block text-xs font-bold text-[#14231A]">
                   {product.hsnCode}
                 </span>
               </div>
@@ -209,7 +209,7 @@ export default async function ProductDetailPage({
                 <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
                   GST Slab
                 </span>
-                <span className="mt-1 block text-xs font-bold text-[#0B1528]">
+                <span className="mt-1 block text-xs font-bold text-[#14231A]">
                   {product.gstPercent}% GST
                 </span>
               </div>
@@ -221,7 +221,7 @@ export default async function ProductDetailPage({
         <div className="mt-8 grid gap-6 lg:grid-cols-3">
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-2 space-y-6">
             <div>
-              <h2 className="text-lg font-bold text-[#0B1528]">
+              <h2 className="text-lg font-bold text-[#14231A]">
                 Product Overview
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
@@ -230,13 +230,13 @@ export default async function ProductDetailPage({
             </div>
 
             <div className="border-t border-slate-100 pt-5">
-              <h2 className="text-lg font-bold text-[#0B1528]">
+              <h2 className="text-lg font-bold text-[#14231A]">
                 Therapeutic Uses &amp; Indications
               </h2>
               <ul className="mt-3 space-y-2 text-sm text-slate-600">
                 {product.uses.map((use) => (
                   <li key={use} className="flex items-start gap-2.5">
-                    <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#0D9488]" />
+                    <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#1B7A4E]" />
                     <span>{use}</span>
                   </li>
                 ))}
@@ -244,7 +244,7 @@ export default async function ProductDetailPage({
             </div>
 
             <div className="border-t border-slate-100 pt-5">
-              <h2 className="text-lg font-bold text-[#0B1528]">
+              <h2 className="text-lg font-bold text-[#14231A]">
                 Dosage &amp; Dispensing Guidance
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
@@ -254,14 +254,14 @@ export default async function ProductDetailPage({
           </div>
 
           <div className="space-y-6">
-            <div className="rounded-2xl border border-amber-200 bg-amber-50/50 p-6">
-              <h2 className="text-base font-bold text-[#0B1528]">
+            <div className="rounded-2xl border border-yellow-200 bg-yellow-50/50 p-6">
+              <h2 className="text-base font-bold text-[#14231A]">
                 Safety Advice &amp; Precautions
               </h2>
               <ul className="mt-3 space-y-2.5 text-xs leading-relaxed text-slate-700">
                 {product.safetyNotes.map((note) => (
                   <li key={note} className="flex items-start gap-2">
-                    <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D97706]" />
+                    <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C4A35A]" />
                     <span>{note}</span>
                   </li>
                 ))}
@@ -269,7 +269,7 @@ export default async function ProductDetailPage({
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-              <h2 className="text-base font-bold text-[#0B1528]">
+              <h2 className="text-base font-bold text-[#14231A]">
                 Storage Instructions
               </h2>
               <p className="mt-2 text-xs leading-relaxed text-slate-600">
@@ -279,7 +279,7 @@ export default async function ProductDetailPage({
                 Need bulk institutional pricing? Call{" "}
                 <a
                   href="tel:+918299770727"
-                  className="font-semibold text-[#0D9488] hover:underline"
+                  className="font-semibold text-[#1B7A4E] hover:underline"
                 >
                   +918299770727
                 </a>
@@ -293,14 +293,14 @@ export default async function ProductDetailPage({
         {relatedProducts.length > 0 && (
           <div className="mt-12">
             <div className="flex items-center justify-between">
-              <h2 className="text-xl font-bold text-[#0B1528]">
+              <h2 className="text-xl font-bold text-[#14231A]">
                 More in {product.category}
               </h2>
               <Link
                 href={`/products?category=${encodeURIComponent(
                   product.category
                 )}`}
-                className="text-sm font-semibold text-[#0D9488] hover:underline"
+                className="text-sm font-semibold text-[#1B7A4E] hover:underline"
               >
                 View All &rarr;
               </Link>

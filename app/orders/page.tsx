@@ -107,10 +107,10 @@ export default function OrdersPage() {
   return (
     <div className="min-h-screen bg-slate-50">
       {/* Executive Hero Banner */}
-      <section className="bg-gradient-to-r from-[#0B1528] via-[#12264B] to-[#0B1528] py-10 text-white">
+      <section className="bg-gradient-to-r from-[#14231A] via-[#12264B] to-[#14231A] py-10 text-white">
         <div className="mx-auto flex max-w-5xl flex-col gap-4 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div>
-            <span className="inline-block rounded-full bg-teal-500/20 px-3 py-1 text-xs font-semibold text-teal-300">
+            <span className="inline-block rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-semibold text-emerald-300">
               B2B Retailer Portal • Live Dispatch Status
             </span>
             <h1 className="mt-2 text-2xl font-bold sm:text-3xl">
@@ -122,7 +122,7 @@ export default function OrdersPage() {
           </div>
           <Link
             href="/products"
-            className="inline-flex shrink-0 items-center justify-center rounded-xl bg-[#0D9488] px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#0F766E]"
+            className="inline-flex shrink-0 items-center justify-center rounded-xl bg-[#1B7A4E] px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#145C3B]"
           >
             Browse Products
           </Link>
@@ -141,13 +141,13 @@ export default function OrdersPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Enter Order Ref (e.g. CP-482910) or Registered Mobile Number..."
-              className="w-full rounded-xl border border-slate-300 py-2.5 px-4 text-sm text-slate-900 outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20"
+              className="w-full rounded-xl border border-slate-300 py-2.5 px-4 text-sm text-slate-900 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="rounded-xl bg-teal-700 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-800 disabled:opacity-60"
+            className="rounded-xl bg-emerald-700 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-800 disabled:opacity-60"
           >
             {loading ? "Searching..." : "Track Orders"}
           </button>
@@ -162,7 +162,7 @@ export default function OrdersPage() {
         {!searched && (
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-              <div className="mb-2 inline-flex h-9 w-9 items-center justify-center rounded-lg bg-teal-50 text-sm font-bold text-[#0D9488]">
+              <div className="mb-2 inline-flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-sm font-bold text-[#1B7A4E]">
                 01
               </div>
               <h3 className="text-sm font-bold text-slate-900">
@@ -173,7 +173,7 @@ export default function OrdersPage() {
               </p>
             </div>
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-              <div className="mb-2 inline-flex h-9 w-9 items-center justify-center rounded-lg bg-teal-50 text-sm font-bold text-[#0D9488]">
+              <div className="mb-2 inline-flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-sm font-bold text-[#1B7A4E]">
                 02
               </div>
               <h3 className="text-sm font-bold text-slate-900">
@@ -184,7 +184,7 @@ export default function OrdersPage() {
               </p>
             </div>
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-              <div className="mb-2 inline-flex h-9 w-9 items-center justify-center rounded-lg bg-teal-50 text-sm font-bold text-[#0D9488]">
+              <div className="mb-2 inline-flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-sm font-bold text-[#1B7A4E]">
                 03
               </div>
               <h3 className="text-sm font-bold text-slate-900">
@@ -231,7 +231,7 @@ export default function OrdersPage() {
                             ? "bg-red-100 text-red-700"
                             : order.status === "Delivered"
                             ? "bg-emerald-100 text-emerald-700"
-                            : "bg-teal-100 text-teal-800"
+                            : "bg-emerald-100 text-emerald-800"
                         }`}
                       >
                         {order.status}
@@ -254,7 +254,7 @@ export default function OrdersPage() {
                     <button
                       type="button"
                       onClick={() => handleReorder(order)}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-teal-700 px-3 py-2 text-xs font-semibold text-white hover:bg-teal-800"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-800"
                     >
                       Quick Reorder
                     </button>
@@ -275,7 +275,7 @@ export default function OrdersPage() {
                           key={step}
                           className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-semibold ${
                             active
-                              ? "border-teal-600 bg-teal-50 text-teal-800"
+                              ? "border-emerald-600 bg-emerald-50 text-emerald-800"
                               : "border-slate-200 bg-slate-50 text-slate-400"
                           }`}
                         >
@@ -288,7 +288,7 @@ export default function OrdersPage() {
                 )}
 
                 {(order.courier_name || order.tracking_id) && (
-                  <div className="mb-4 rounded-xl border border-teal-100 bg-teal-50/60 px-4 py-2.5 text-xs text-teal-900">
+                  <div className="mb-4 rounded-xl border border-emerald-100 bg-emerald-50/60 px-4 py-2.5 text-xs text-emerald-900">
                     <span className="font-semibold">Dispatch Details:</span>{" "}
                     {order.courier_name || "Courier"} — Tracking ID:{" "}
                     <span className="font-mono font-bold">
@@ -354,7 +354,7 @@ export default function OrdersPage() {
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-teal-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-teal-800"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-800"
                 >
                   Print / Save PDF
                 </button>
@@ -371,7 +371,7 @@ export default function OrdersPage() {
             <div className="space-y-4 text-xs text-slate-800">
               <div className="flex justify-between border-b border-slate-200 pb-3">
                 <div>
-                  <p className="text-base font-bold text-teal-800">
+                  <p className="text-base font-bold text-emerald-800">
                     Chitranshu Pharmaceuticals Agency
                   </p>
                   <p>Authorized B2B Pharma Distributor</p>

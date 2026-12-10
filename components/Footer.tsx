@@ -9,166 +9,228 @@ export default function Footer() {
   const pathname = usePathname();
   const settings = useSiteSettings();
 
-  if (pathname.startsWith("/admin")) {
+  if (
+    pathname.startsWith("/admin") ||
+    pathname === "/login" ||
+    pathname === "/register"
+  ) {
     return null;
   }
 
   return (
-    <footer className="bg-[#0B1528] text-slate-300 border-t border-slate-800">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+    <footer className="bg-[var(--brand-navy)] text-slate-300">
+      {/* Compliance strip */}
+      <div className="border-b border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-3 text-[11px] sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+          <p className="font-medium tracking-wide text-slate-400">
+            Licensed pharmaceutical wholesale · Form 20B / 21B
+          </p>
+          <p className="text-slate-400">
+            GSTIN{" "}
+            <span className="font-semibold tracking-wider text-[var(--brand-highlight)]">
+              {settings.gstin}
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-7xl px-4 pt-12 pb-10 sm:px-6 lg:px-8">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
           {/* Brand */}
-          <div className="space-y-4">
+          <div className="lg:col-span-4">
             <BrandLogo variant="dark" />
-            <p className="text-sm leading-relaxed text-slate-400">
-              Trusted B2B pharmaceutical distribution &amp; wholesale agency
-              serving retail chemists, hospitals, and clinics with genuine
-              medicines and GST-compliant billing.
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">
+              {settings.company_name} supplies authentic formulations to
+              licensed chemists, hospitals, and clinics across Varanasi &amp;
+              Purvanchal.
             </p>
-            <div className="inline-flex items-center gap-2 rounded-md bg-slate-800/80 px-3 py-1.5 text-xs">
-              <span className="text-slate-400">GSTIN:</span>
-              <span className="font-semibold text-[#F59E0B]">
-                {settings.gstin}
-              </span>
+
+            <div className="mt-6 space-y-3 text-sm">
+              <a
+                href={`tel:${settings.phone}`}
+                className="block font-semibold text-white transition-colors duration-[var(--duration-fast)] hover:text-[var(--brand-accent)]"
+              >
+                {settings.phone}
+              </a>
+              <a
+                href={`mailto:${settings.email}`}
+                className="block break-all text-slate-300 transition-colors duration-[var(--duration-fast)] hover:text-white"
+              >
+                {settings.email}
+              </a>
+              <p className="max-w-xs leading-relaxed text-slate-400">
+                {settings.address}
+              </p>
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-white">
-              Quick Links
+          {/* Company */}
+          <div className="lg:col-span-2">
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.16em] text-white">
+              Company
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <Link href="/" className="hover:text-white transition-colors">
+                <Link href="/" className="transition-colors duration-[var(--duration-fast)] hover:text-white">
                   Home
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/products"
-                  className="hover:text-white transition-colors"
+                  href="/about"
+                  className="transition-colors duration-[var(--duration-fast)] hover:text-white"
                 >
-                  Products Catalog
+                  About the agency
                 </Link>
               </li>
               <li>
                 <Link
                   href="/about"
-                  className="hover:text-white transition-colors"
+                  className="transition-colors duration-[var(--duration-fast)] hover:text-white"
                 >
-                  About &amp; Contact
+                  Contact desk
                 </Link>
               </li>
               <li>
                 <Link
                   href="/download-app"
-                  className="hover:text-white transition-colors"
+                  className="transition-colors duration-[var(--duration-fast)] hover:text-white"
                 >
-                  Download Retailer App
+                  Retailer app
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Retailer Portal */}
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-white">
-              Retailer Portal
+          {/* Catalog */}
+          <div className="lg:col-span-3">
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.16em] text-white">
+              Catalog
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <Link
-                  href="/orders"
-                  className="hover:text-white transition-colors"
+                  href="/products"
+                  className="transition-colors hover:text-white"
                 >
-                  Track Orders
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/login"
-                  className="hover:text-white transition-colors"
-                >
-                  Chemist Login
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/register"
-                  className="hover:text-white transition-colors"
-                >
-                  New Retailer Registration
+                  Full product catalog
                 </Link>
               </li>
               <li>
                 <Link
                   href="/products?category=Tablets+%26+Capsules"
-                  className="hover:text-white transition-colors"
+                  className="transition-colors hover:text-white"
                 >
-                  Tablets &amp; Capsules
+                  Tablets &amp; capsules
                 </Link>
               </li>
               <li>
                 <Link
                   href="/products?category=Injections"
-                  className="hover:text-white transition-colors"
+                  className="transition-colors hover:text-white"
                 >
-                  Cold-Chain Injections
+                  Cold-chain injections
                 </Link>
               </li>
               <li>
                 <Link
                   href="/products?category=Surgical+%26+Diagnostics"
-                  className="hover:text-white transition-colors"
+                  className="transition-colors hover:text-white"
                 >
-                  Surgical &amp; Diagnostics
+                  Surgical &amp; diagnostics
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/salts"
+                  className="transition-colors hover:text-white"
+                >
+                  Browse by salt
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Contact Info */}
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-white">
-              Contact Desk
+          {/* Retailers */}
+          <div className="lg:col-span-3">
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.16em] text-white">
+              For retailers
             </h3>
-            <ul className="mt-4 space-y-3 text-sm">
+            <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <span className="block text-xs text-slate-400">Phone / Order Desk</span>
-                <a
-                  href={`tel:${settings.phone}`}
-                  className="font-medium text-white hover:text-teal-300 transition-colors"
+                <Link
+                  href="/login"
+                  className="transition-colors hover:text-white"
                 >
-                  {settings.phone}
-                </a>
+                  Chemist login
+                </Link>
               </li>
               <li>
-                <span className="block text-xs text-slate-400">Email</span>
-                <a
-                  href={`mailto:${settings.email}`}
-                  className="font-medium text-white hover:text-teal-300 transition-colors"
+                <Link
+                  href="/register"
+                  className="transition-colors hover:text-white"
                 >
-                  {settings.email}
-                </a>
+                  New registration
+                </Link>
               </li>
               <li>
-                <span className="block text-xs text-slate-400">
-                  Office Address
-                </span>
-                <span className="text-slate-200">
-                  {settings.address}
-                </span>
+                <Link
+                  href="/orders"
+                  className="transition-colors hover:text-white"
+                >
+                  Track orders
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/download-app"
+                  className="transition-colors hover:text-white"
+                >
+                  Download Android APK
+                </Link>
               </li>
             </ul>
+
+            <div className="mt-6 border border-white/10 px-4 py-3">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">
+                Order desk hours
+              </p>
+              <p className="mt-1.5 text-sm text-slate-200">
+                Mon – Sat · 9:30 AM – 8:00 PM
+              </p>
+            </div>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-6 text-xs text-slate-400 sm:flex-row">
-          <p>
-            &copy; 2026 Chitranshu Pharmaceuticals. All rights reserved.
-          </p>
-          <p>For Licensed Chemists, Hospitals &amp; Healthcare Institutions</p>
+        {/* Bottom legal bar */}
+        <div className="mt-12 border-t border-white/10 pt-6">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+            <div className="space-y-1 text-xs text-slate-500">
+              <p className="font-medium text-slate-400">
+                &copy; {new Date().getFullYear()} {settings.company_name}. All
+                rights reserved.
+              </p>
+              <p>
+                Supply restricted to licensed chemists, hospitals &amp;
+                healthcare institutions. Not for patient retail sale.
+              </p>
+            </div>
+
+            <dl className="grid gap-x-8 gap-y-2 text-xs sm:grid-cols-2">
+              <div>
+                <dt className="text-slate-500">Wholesale licence</dt>
+                <dd className="mt-0.5 font-medium text-slate-300">
+                  Form 20B / 21B
+                </dd>
+              </div>
+              <div>
+                <dt className="text-slate-500">GSTIN</dt>
+                <dd className="mt-0.5 font-medium tracking-wide text-slate-300">
+                  {settings.gstin}
+                </dd>
+              </div>
+            </dl>
+          </div>
         </div>
       </div>
     </footer>

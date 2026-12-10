@@ -368,25 +368,25 @@ function EditProductContent() {
               </div>
 
               <div className="flex flex-wrap gap-6 pt-1">
-                <label className="flex items-center gap-2 text-xs font-semibold text-[#0B1528] cursor-pointer">
+                <label className="flex items-center gap-2 text-xs font-semibold text-[#14231A] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={form.inStock}
                     onChange={(e) =>
                       setForm({ ...form, inStock: e.target.checked })
                     }
-                    className="h-4 w-4 accent-[#0D9488]"
+                    className="h-4 w-4 accent-[#1B7A4E]"
                   />
                   In Stock (Available for ordering)
                 </label>
-                <label className="flex items-center gap-2 text-xs font-semibold text-[#0B1528] cursor-pointer">
+                <label className="flex items-center gap-2 text-xs font-semibold text-[#14231A] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={form.featured}
                     onChange={(e) =>
                       setForm({ ...form, featured: e.target.checked })
                     }
-                    className="h-4 w-4 accent-[#0D9488]"
+                    className="h-4 w-4 accent-[#1B7A4E]"
                   />
                   Featured Product
                 </label>
@@ -410,7 +410,7 @@ function EditProductContent() {
               <button
                 type="submit"
                 disabled={saving}
-                className="rounded-lg bg-[#0D9488] px-6 py-2 text-xs font-semibold text-white hover:bg-[#0F766E] disabled:opacity-60"
+                className="rounded-lg bg-[#1B7A4E] px-6 py-2 text-xs font-semibold text-white hover:bg-[#145C3B] disabled:opacity-60"
               >
                 {saving ? "Saving..." : "Save Product Changes"}
               </button>
