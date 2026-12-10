@@ -60,10 +60,10 @@ interface ChartDatum {
 }
 
 const PALETTE = [
-  "#0D9488", // Clinical Teal
-  "#0B1528", // Deep Navy
-  "#D97706", // Amber
-  "#2563EB", // Royal Blue
+  "#1B7A4E", // Clinical Teal
+  "#14231A", // Deep Navy
+  "#C4A35A", // Amber
+  "#1B7A4E", // Royal Blue
   "#10B981", // Emerald
   "#7C3AED", // Violet
   "#E11D48", // Rose
@@ -387,14 +387,14 @@ export default function AdminOverviewAnalytics({
     <div className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs">
       <div className="flex items-center justify-between gap-2">
         <div>
-          <h3 className="text-sm font-bold text-[#0B1528]">
+          <h3 className="text-sm font-bold text-[#14231A]">
             Distribution Share (Pie / Donut)
           </h3>
           <p className="text-[11px] text-slate-500">
             Hover any slice or legend item to inspect
           </p>
         </div>
-        <span className="rounded-full bg-teal-50 px-2.5 py-0.5 text-[11px] font-semibold text-[#0D9488]">
+        <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-[#1B7A4E]">
           {unitLabel}
         </span>
       </div>
@@ -436,7 +436,7 @@ export default function AdminOverviewAnalytics({
             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
               {activeHover ? activeHover.label : "Total"}
             </span>
-            <span className="mt-0.5 text-xl font-extrabold text-[#0B1528] tabular-nums">
+            <span className="mt-0.5 text-xl font-extrabold text-[#14231A] tabular-nums">
               {activeHover
                 ? dataset === "margins"
                   ? `${activeHover.value}%`
@@ -449,7 +449,7 @@ export default function AdminOverviewAnalytics({
                 ? `₹${totalValue.toFixed(0)}`
                 : totalValue}
             </span>
-            <span className="text-[10px] font-medium text-[#0D9488]">
+            <span className="text-[10px] font-medium text-[#1B7A4E]">
               {activeHover
                 ? activeHover.secondary || unitLabel
                 : dataset === "margins"
@@ -474,12 +474,12 @@ export default function AdminOverviewAnalytics({
                   className="h-2.5 w-2.5 shrink-0 rounded-full"
                   style={{ backgroundColor: seg.color }}
                 />
-                <span className="truncate font-semibold text-[#0B1528]">
+                <span className="truncate font-semibold text-[#14231A]">
                   {seg.label}
                 </span>
               </div>
               <div className="flex shrink-0 items-center gap-2 tabular-nums">
-                <span className="font-bold text-[#0B1528]">
+                <span className="font-bold text-[#14231A]">
                   {dataset === "margins"
                     ? `${seg.value}%`
                     : dataset === "revenue"
@@ -512,13 +512,13 @@ export default function AdminOverviewAnalytics({
       <div className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-bold text-[#0B1528]">
+            <h3 className="text-sm font-bold text-[#14231A]">
               Column Bar Graph
             </h3>
             <p className="text-[11px] text-slate-500">{subtitle}</p>
           </div>
           {activeHover && (
-            <span className="rounded-lg bg-[#0B1528] px-2.5 py-1 text-[11px] font-semibold text-white">
+            <span className="rounded-lg bg-[#14231A] px-2.5 py-1 text-[11px] font-semibold text-white">
               {activeHover.label}:{" "}
               {dataset === "revenue" ? `₹${activeHover.value.toFixed(2)}` : activeHover.value}
               {dataset === "margins" ? "%" : ""}
@@ -597,7 +597,7 @@ export default function AdminOverviewAnalytics({
                     textAnchor="middle"
                     fontSize="10"
                     fontWeight="700"
-                    fill="#0B1528"
+                    fill="#14231A"
                   >
                     {valText}
                   </text>
@@ -624,13 +624,13 @@ export default function AdminOverviewAnalytics({
     <div className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs">
       <div className="flex items-center justify-between gap-2">
         <div>
-          <h3 className="text-sm font-bold text-[#0B1528]">
+          <h3 className="text-sm font-bold text-[#14231A]">
             Trend &amp; Curve View (Line / Area Graph)
           </h3>
           <p className="text-[11px] text-slate-500">{subtitle}</p>
         </div>
         {activeHover && (
-          <span className="rounded-lg bg-teal-50 border border-teal-200 px-2.5 py-1 text-[11px] font-bold text-[#0D9488]">
+          <span className="rounded-lg bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-[11px] font-bold text-[#1B7A4E]">
             {activeHover.label}:{" "}
             {dataset === "revenue" ? `₹${activeHover.value.toFixed(2)}` : activeHover.value}
             {dataset === "margins" ? "%" : ""}
@@ -642,8 +642,8 @@ export default function AdminOverviewAnalytics({
         <svg viewBox={`0 0 ${areaWidth} ${areaHeight}`} className="w-full min-w-[440px]">
           <defs>
             <linearGradient id="cpaAreaGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#0D9488" stopOpacity="0.32" />
-              <stop offset="100%" stopColor="#0D9488" stopOpacity="0.02" />
+              <stop offset="0%" stopColor="#1B7A4E" stopOpacity="0.32" />
+              <stop offset="100%" stopColor="#1B7A4E" stopOpacity="0.02" />
             </linearGradient>
           </defs>
 
@@ -680,7 +680,7 @@ export default function AdminOverviewAnalytics({
             <path
               d={linePath}
               fill="none"
-              stroke="#0D9488"
+              stroke="#1B7A4E"
               strokeWidth="3"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -710,7 +710,7 @@ export default function AdminOverviewAnalytics({
                   textAnchor="middle"
                   fontSize="10"
                   fontWeight="700"
-                  fill="#0B1528"
+                  fill="#14231A"
                 >
                   {dataset === "margins"
                     ? `${pt.value}%`
@@ -741,7 +741,7 @@ export default function AdminOverviewAnalytics({
       {/* Analytics Header + View Controls */}
       <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <h2 className="text-sm font-bold text-[#0B1528] sm:text-base">
+          <h2 className="text-sm font-bold text-[#14231A] sm:text-base">
             {title}
           </h2>
           <p className="mt-0.5 text-xs text-slate-500">{summaryNote}</p>
@@ -769,8 +769,8 @@ export default function AdminOverviewAnalytics({
                 }}
                 className={`rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition-colors ${
                   dataset === opt.id
-                    ? "bg-[#0B1528] text-white shadow-2xs"
-                    : "text-slate-600 hover:text-[#0B1528]"
+                    ? "bg-[#14231A] text-white shadow-2xs"
+                    : "text-slate-600 hover:text-[#14231A]"
                 }`}
               >
                 {opt.label}
@@ -795,8 +795,8 @@ export default function AdminOverviewAnalytics({
                 onClick={() => setChartMode(mode.id)}
                 className={`rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition-colors ${
                   chartMode === mode.id
-                    ? "bg-[#0D9488] text-white shadow-2xs"
-                    : "text-slate-600 hover:text-[#0B1528]"
+                    ? "bg-[#1B7A4E] text-white shadow-2xs"
+                    : "text-slate-600 hover:text-[#14231A]"
                 }`}
               >
                 {mode.label}
@@ -865,12 +865,12 @@ export default function AdminOverviewAnalytics({
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
                   Orders &amp; Revenue Summary
                 </h3>
-                <span className="rounded-full bg-teal-50 px-2 py-0.5 text-[10px] font-bold text-[#0D9488]">
+                <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-[#1B7A4E]">
                   {orders.length} Orders
                 </span>
               </div>
               <div className="mt-3 flex items-baseline justify-between">
-                <span className="text-2xl font-extrabold text-[#0B1528] tabular-nums">
+                <span className="text-2xl font-extrabold text-[#14231A] tabular-nums">
                   &#8377;{totalRevenue.toFixed(2)}
                 </span>
                 <span className="text-[11px] font-semibold text-slate-500">
@@ -886,7 +886,7 @@ export default function AdminOverviewAnalytics({
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-600">Pending Orders</span>
-                  <span className="font-bold text-[#D97706] tabular-nums">
+                  <span className="font-bold text-[#C4A35A] tabular-nums">
                     {pendingOrdersCount} awaiting action
                   </span>
                 </div>
@@ -899,15 +899,15 @@ export default function AdminOverviewAnalytics({
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
                   Users &amp; Retailers KYC
                 </h3>
-                <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-[#0B1528]">
+                <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-[#14231A]">
                   {retailers.length} Registered
                 </span>
               </div>
               <div className="mt-3 flex items-baseline justify-between">
-                <span className="text-2xl font-extrabold text-[#0B1528] tabular-nums">
+                <span className="text-2xl font-extrabold text-[#14231A] tabular-nums">
                   {approvedUsers} Verified
                 </span>
-                <span className="text-[11px] font-semibold text-[#D97706]">
+                <span className="text-[11px] font-semibold text-[#C4A35A]">
                   {pendingUsers} pending review
                 </span>
               </div>
@@ -920,7 +920,7 @@ export default function AdminOverviewAnalytics({
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-600">Trade Inquiries</span>
-                  <span className="font-bold text-[#0D9488] tabular-nums">
+                  <span className="font-bold text-[#1B7A4E] tabular-nums">
                     {inquiries.length} total ({inquiries.filter((i) => i.status === "New").length} new)
                   </span>
                 </div>
@@ -938,7 +938,7 @@ export default function AdminOverviewAnalytics({
                 </span>
               </div>
               <div className="mt-3 flex items-baseline justify-between">
-                <span className="text-2xl font-extrabold text-[#0D9488] tabular-nums">
+                <span className="text-2xl font-extrabold text-[#1B7A4E] tabular-nums">
                   {inStockCount} In Stock
                 </span>
                 <span className="text-[11px] font-semibold text-rose-600">
@@ -948,13 +948,13 @@ export default function AdminOverviewAnalytics({
               <div className="mt-4 space-y-2 text-xs">
                 <div className="flex justify-between">
                   <span className="text-slate-600">Active Pharma Partners</span>
-                  <span className="font-bold text-[#0B1528] tabular-nums">
+                  <span className="font-bold text-[#14231A] tabular-nums">
                     {activePartnersCount} / {partners.length}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-600">Active Hero Banners</span>
-                  <span className="font-bold text-[#0B1528] tabular-nums">
+                  <span className="font-bold text-[#14231A] tabular-nums">
                     {banners.filter((b) => b.is_active === 1).length} / {banners.length}
                   </span>
                 </div>

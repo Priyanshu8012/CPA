@@ -64,7 +64,7 @@ export default function PwaCatalogPage() {
       <div className="sticky top-0 z-20 border-b border-slate-200 bg-white px-4 py-3 shadow-2xs">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-3">
           <div>
-            <h1 className="text-base font-extrabold text-[#0B1528]">
+            <h1 className="text-base font-extrabold text-[#14231A]">
               PWA Counter Catalog
             </h1>
             <p className="text-[11px] text-slate-500">
@@ -80,7 +80,7 @@ export default function PwaCatalogPage() {
             </Link>
             <Link
               href="/cart"
-              className="rounded-lg bg-[#0D9488] px-3 py-1.5 text-xs font-bold text-white"
+              className="rounded-lg bg-[#1B7A4E] px-3 py-1.5 text-xs font-bold text-white"
             >
               Cart ({totalItems})
             </Link>
@@ -116,13 +116,13 @@ export default function PwaCatalogPage() {
                   className="h-14 w-14 shrink-0 rounded-xl border border-slate-100 bg-slate-50 object-contain p-1"
                 />
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-bold text-[#0B1528]">
+                  <p className="truncate text-sm font-bold text-[#14231A]">
                     {p.name}
                   </p>
                   <p className="truncate text-[11px] text-slate-500">
                     {p.manufacturer} &bull; {p.packSize}
                   </p>
-                  <p className="mt-0.5 text-xs font-extrabold text-[#0D9488]">
+                  <p className="mt-0.5 text-xs font-extrabold text-[#1B7A4E]">
                     PTR &#8377;{p.ptr.toFixed(2)}{" "}
                     <span className="font-normal text-slate-400 line-through">
                       &#8377;{p.mrp.toFixed(2)}
@@ -138,7 +138,7 @@ export default function PwaCatalogPage() {
                   setTimeout(() => setAddedId(null), 1000);
                 }}
                 className={`shrink-0 rounded-xl px-4 py-2 text-xs font-bold text-white ${
-                  addedId === p.id ? "bg-emerald-600" : "bg-[#0B1528] hover:bg-[#0D9488]"
+                  addedId === p.id ? "bg-emerald-600" : "bg-[#14231A] hover:bg-[#1B7A4E]"
                 }`}
               >
                 {addedId === p.id ? "Added" : "+ Add"}

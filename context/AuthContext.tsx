@@ -97,7 +97,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       (cleanId.includes("@") ? cleanId.split("@")[0] : cleanId);
     writeAuth({
       isAuthenticated: true,
-      user: { identifier: cleanId, name: displayName, role },
+      user: {
+        identifier: cleanId,
+        name: displayName,
+        ...(role?.trim() ? { role: role.trim() } : {}),
+      },
     });
   };
 

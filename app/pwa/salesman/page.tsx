@@ -41,10 +41,10 @@ export default function PwaSalesmanDashboardPage() {
     <div className="min-h-screen bg-slate-50 px-4 py-6">
       <div className="mx-auto max-w-3xl space-y-4">
         <div>
-          <span className="inline-block rounded-full bg-amber-50 px-3 py-1 text-[10px] font-bold uppercase text-amber-800 ring-1 ring-amber-200">
+          <span className="inline-block rounded-full bg-yellow-50 px-3 py-1 text-[10px] font-bold uppercase text-yellow-800 ring-1 ring-yellow-200">
             Salesman Field Portal
           </span>
-          <h1 className="mt-1 text-xl font-extrabold text-[#0B1528]">
+          <h1 className="mt-1 text-xl font-extrabold text-[#14231A]">
             Delivery &amp; Order Status
           </h1>
         </div>
@@ -61,19 +61,19 @@ export default function PwaSalesmanDashboardPage() {
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <p className="text-sm font-bold text-[#0B1528]">
+                  <p className="text-sm font-bold text-[#14231A]">
                     {o.order_ref} &mdash; {o.shop_name}
                   </p>
                   <p className="text-xs text-slate-500">
                     {o.phone} &bull; {o.address}
                   </p>
                   {o.salesman_name && (
-                    <p className="mt-1 text-[11px] font-semibold text-amber-800">
+                    <p className="mt-1 text-[11px] font-semibold text-yellow-800">
                       Assigned: {o.salesman_name}
                     </p>
                   )}
                 </div>
-                <p className="text-sm font-extrabold text-[#0D9488]">
+                <p className="text-sm font-extrabold text-[#1B7A4E]">
                   &#8377;{Number(o.grand_total).toFixed(2)}
                 </p>
               </div>

@@ -36,7 +36,8 @@ export default function CartDrawer() {
   const totalSavings = useMemo(
     () =>
       items.reduce(
-        (acc, item) => acc + (item.product.mrp - item.product.ptr) * item.quantity,
+        (acc, item) =>
+          acc + (item.product.mrp - item.product.ptr) * item.quantity,
         0
       ),
     [items]
@@ -51,52 +52,54 @@ export default function CartDrawer() {
   return (
     <div
       aria-hidden={!isCartOpen}
-      className={`fixed inset-0 z-[100] ${isCartOpen ? "visible pointer-events-auto" : "invisible pointer-events-none"
-        }`}
+      className={`fixed inset-0 z-[100] ${
+        isCartOpen
+          ? "visible pointer-events-auto"
+          : "invisible pointer-events-none"
+      }`}
     >
-      {/* Backdrop */}
       <div
         onClick={closeCart}
-        className={`fixed inset-0 bg-[#0B1528]/60 backdrop-blur-xs transition-opacity duration-300 ${isCartOpen ? "opacity-100" : "opacity-0"
-          }`}
+        className={`fixed inset-0 bg-[#0B0B0B]/55 transition-opacity duration-300 ${
+          isCartOpen ? "opacity-100" : "opacity-0"
+        }`}
       />
 
-      {/* Right-to-Left Slide-Over Panel */}
       <aside
         role="dialog"
         aria-modal="true"
-        aria-label="Wholesale Order Cart"
-        className={`fixed inset-y-0 right-0 flex w-full max-w-md flex-col bg-slate-50 shadow-2xl transition-transform duration-300 ease-out ${isCartOpen ? "translate-x-0" : "translate-x-full"
-          }`}
+        aria-label="Order cart"
+        className={`fixed inset-y-0 right-0 flex w-full max-w-md flex-col bg-[var(--background)] shadow-2xl transition-transform duration-300 ease-out ${
+          isCartOpen ? "translate-x-0" : "translate-x-full"
+        }`}
       >
-        {/* Executive Brand Header */}
-        <div className="bg-gradient-to-r from-[#0B1528] via-[#12264B] to-[#0B1528] px-5 py-4 text-white shadow-sm">
+        <div className="border-b border-white/10 bg-[#0B0B0B] px-5 py-4 text-white">
           <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white p-1 shadow-xs">
+            <div className="flex min-w-0 items-center gap-3">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-[#D2B23E]/40 bg-white p-1">
                 <Image
                   src="/cart-icon.png"
-                  alt="Cart"
+                  alt=""
                   width={36}
                   height={36}
-                  className="h-9 w-9 object-contain scale-110"
+                  className="h-9 w-9 object-contain"
                 />
               </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <h2 className="text-base font-bold tracking-tight">
-                    Wholesale Order Cart
+              <div className="min-w-0">
+                <div className="flex items-center gap-2.5">
+                  <h2 className="text-base font-extrabold tracking-[-0.03em]">
+                    Order cart
                   </h2>
                   {isAuthenticated && totalItems > 0 && (
-                    <span className="rounded-full bg-[#0D9488] px-2 py-0.5 text-[11px] font-bold text-white">
+                    <span className="rounded-[6px] bg-[#D2B23E] px-2 py-0.5 text-[11px] font-bold text-[#0B0B0B]">
                       {totalItems}
                     </span>
                   )}
                 </div>
-                <p className="text-[11px] text-slate-300">
+                <p className="mt-0.5 truncate text-[11px] text-slate-400">
                   {isAuthenticated && user
-                    ? `Buyer: ${user.name} \u2022 GST Billing`
-                    : "Chitranshu Pharmaceuticals \u2022 B2B Portal"}
+                    ? `${user.name} · GST billing`
+                    : "Licensed wholesale · Chitranshu Pharma"}
                 </p>
               </div>
             </div>
@@ -104,17 +107,16 @@ export default function CartDrawer() {
             <button
               type="button"
               onClick={closeCart}
-              aria-label="Close cart drawer"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-200 hover:bg-white/15 hover:text-white transition-colors"
+              aria-label="Close cart"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-white/15 text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
             >
               <svg
-                className="h-5 w-5"
+                className="h-4 w-4"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2"
                 strokeLinecap="round"
-                strokeLinejoin="round"
               >
                 <line x1="18" y1="6" x2="6" y2="18" />
                 <line x1="6" y1="6" x2="18" y2="18" />
@@ -123,138 +125,138 @@ export default function CartDrawer() {
           </div>
         </div>
 
-        {/* Free Express Dispatch Progress Strip */}
         {isAuthenticated && items.length > 0 && (
           <div className="border-b border-slate-200 bg-white px-5 py-3">
-            <div className="flex items-center justify-between text-xs">
+            <div className="flex items-center justify-between gap-3 text-xs">
               {amountRemaining > 0 ? (
                 <span className="text-slate-600">
                   Add{" "}
-                  <strong className="text-[#0B1528]">
-                    &#8377;{amountRemaining.toFixed(0)}
+                  <strong className="text-[#0B0B0B]">
+                    ₹{amountRemaining.toFixed(0)}
                   </strong>{" "}
                   more for{" "}
-                  <strong className="text-[#0D9488]">
-                    Free Same-Day Dispatch
+                  <strong className="text-[#D2B23E]">
+                    free same-day dispatch
                   </strong>
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-700">
-                  <svg
-                    className="h-4 w-4 text-emerald-600"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                  >
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
-                  Unlocked: Free Same-Day Express Dispatch!
+                <span className="font-semibold text-emerald-700">
+                  Free same-day dispatch unlocked
                 </span>
               )}
-              <span className="text-[11px] font-bold text-slate-400">
+              <span className="shrink-0 text-[11px] font-bold text-slate-400">
                 {dispatchProgress}%
               </span>
             </div>
-            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+            <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-slate-100">
               <div
                 style={{ width: `${dispatchProgress}%` }}
-                className={`h-full rounded-full transition-all duration-500 ${amountRemaining === 0
-                  ? "bg-emerald-500"
-                  : "bg-gradient-to-r from-[#0D9488] to-[#14B8A6]"
-                  }`}
+                className={`h-full rounded-full transition-all duration-500 ${
+                  amountRemaining === 0 ? "bg-emerald-500" : "bg-[#D2B23E]"
+                }`}
               />
             </div>
           </div>
         )}
 
-        {/* Drawer Body */}
-        <div className="flex-1 overflow-y-auto p-5">
+        <div className="flex-1 overflow-y-auto px-5 py-5">
           {!isAuthenticated ? (
             <div className="flex h-full flex-col items-center justify-center text-center">
-              <div className="flex h-28 w-28 items-center justify-center rounded-full border border-slate-200 bg-white p-4 shadow-sm">
+              <div className="flex h-28 w-28 items-center justify-center rounded-full border border-[#D2B23E]/30 bg-white p-4">
                 <Image
                   src="/cart-icon.png"
-                  alt="Empty Cart"
+                  alt=""
                   width={80}
                   height={80}
-                  className="h-20 w-20 object-contain opacity-85"
+                  className="h-20 w-20 object-contain"
                 />
               </div>
-              <h3 className="mt-5 text-base font-bold text-[#0B1528]">
-                Your cart is empty
+              <h3 className="mt-5 text-base font-bold text-[#0B0B0B]">
+                Sign in to use your cart
               </h3>
+              <p className="mt-1.5 max-w-[240px] text-sm leading-relaxed text-slate-500">
+                Wholesale ordering is for registered chemists and medical stores
+                only.
+              </p>
               <Link
                 href="/login?reason=cart&redirect=/cart"
                 onClick={closeCart}
-                className="mt-5 rounded-xl bg-gradient-to-r from-[#0D9488] to-[#14B8A6] px-8 py-2.5 text-sm font-semibold text-white shadow-sm hover:from-[#0F766E] hover:to-[#0D9488] transition-all"
+                className="mt-6 rounded-[10px] bg-[#D2B23E] px-7 py-2.5 text-sm font-semibold text-[#0B0B0B] transition-colors hover:bg-[#0B0B0B] hover:text-white"
               >
-                Login
+                Chemist login
+              </Link>
+              <Link
+                href="/register"
+                onClick={closeCart}
+                className="mt-3 text-xs font-semibold text-[#D2B23E] hover:text-[#B89930]"
+              >
+                New pharmacy registration →
               </Link>
             </div>
           ) : items.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center">
-              <div className="flex h-28 w-28 items-center justify-center rounded-full border border-slate-200 bg-white p-4 shadow-sm">
+              <div className="flex h-28 w-28 items-center justify-center rounded-full border border-[#D2B23E]/30 bg-white p-4">
                 <Image
                   src="/cart-icon.png"
-                  alt="Empty Cart"
+                  alt=""
                   width={80}
                   height={80}
-                  className="h-20 w-20 object-contain opacity-85"
+                  className="h-20 w-20 object-contain"
                 />
               </div>
-              <h3 className="mt-5 text-base font-bold text-[#0B1528]">
+              <h3 className="mt-5 text-base font-bold text-[#0B0B0B]">
                 Your cart is empty
               </h3>
+              <p className="mt-1.5 max-w-[240px] text-sm leading-relaxed text-slate-500">
+                Browse the wholesale catalog and add strip or box quantities to
+                place an order.
+              </p>
               <Link
                 href="/products"
                 onClick={closeCart}
-                className="mt-5 rounded-xl bg-gradient-to-r from-[#0D9488] to-[#14B8A6] px-8 py-2.5 text-sm font-semibold text-white shadow-sm hover:from-[#0F766E] hover:to-[#0D9488] transition-all"
+                className="mt-6 rounded-[10px] bg-[#D2B23E] px-7 py-2.5 text-sm font-semibold text-[#0B0B0B] transition-colors hover:bg-[#0B0B0B] hover:text-white"
               >
-                Browse Products
+                Browse catalog
               </Link>
             </div>
           ) : (
             <div className="space-y-3">
-              {/* Retailer Margin Savings Pill */}
               {totalSavings > 0 && (
-                <div className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50/80 px-3.5 py-2 text-xs text-emerald-800">
-                  <span className="font-medium">Total Retailer Margin Saved</span>
-                  <strong className="text-emerald-700">
-                    &#8377;{totalSavings.toFixed(2)} vs MRP
-                  </strong>
+                <div className="flex items-center justify-between border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs text-emerald-800">
+                  <span className="font-medium">Retailer margin vs MRP</span>
+                  <strong>₹{totalSavings.toFixed(2)}</strong>
                 </div>
               )}
 
               {items.map(({ product, quantity }) => (
                 <div
                   key={product.id}
-                  className="group flex gap-3.5 rounded-2xl border border-slate-200/90 bg-white p-3.5 shadow-2xs transition-all hover:border-teal-200 hover:shadow-sm"
+                  className="flex gap-3 border border-slate-200 bg-white p-3"
                 >
                   <Link
                     href={`/products/${product.id}`}
                     onClick={closeCart}
-                    className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-slate-100 bg-slate-50"
+                    className="relative h-16 w-16 shrink-0 overflow-hidden border border-slate-100 bg-slate-50"
                   >
                     <Image
                       src={product.image}
                       alt={product.name}
                       fill
-                      sizes="80px"
-                      className="object-contain p-1.5 transition-transform duration-200 group-hover:scale-105"
+                      sizes="64px"
+                      className="object-contain p-1"
                     />
                   </Link>
 
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <span className="block text-[10px] font-bold uppercase tracking-wider text-[#0D9488]">
+                        <span className="block text-[10px] font-bold uppercase tracking-[0.1em] text-slate-400">
                           {product.manufacturer}
                         </span>
                         <Link
                           href={`/products/${product.id}`}
                           onClick={closeCart}
-                          className="block truncate text-sm font-bold text-[#0B1528] hover:text-[#0D9488]"
+                          className="mt-0.5 block truncate text-sm font-bold text-[#0B0B0B] hover:text-[#D2B23E]"
                         >
                           {product.name}
                         </Link>
@@ -264,7 +266,7 @@ export default function CartDrawer() {
                         type="button"
                         onClick={() => removeFromCart(product.id)}
                         aria-label={`Remove ${product.name}`}
-                        className="rounded-lg p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-600 transition-colors shrink-0"
+                        className="shrink-0 p-1 text-slate-400 transition-colors hover:text-rose-600"
                       >
                         <svg
                           className="h-4 w-4"
@@ -280,43 +282,47 @@ export default function CartDrawer() {
                       </button>
                     </div>
 
-                    <div className="mt-0.5 flex items-center gap-2 text-[11px] text-slate-500">
+                    <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-500">
                       <span>{product.packSize}</span>
-                      <span>&bull;</span>
-                      <span>PTR &#8377;{product.ptr.toFixed(2)}</span>
+                      <span>·</span>
+                      <span>PTR ₹{product.ptr.toFixed(2)}</span>
                       <span className="text-slate-400 line-through">
-                        &#8377;{product.mrp.toFixed(2)}
+                        ₹{product.mrp.toFixed(2)}
                       </span>
                     </div>
 
                     <div className="mt-2.5 flex items-center justify-between">
-                      <div className="flex items-center rounded-lg border border-slate-200 bg-slate-50">
+                      <div className="flex items-center border border-slate-200 bg-slate-50">
                         <button
                           type="button"
-                          onClick={() => updateQuantity(product.id, quantity - 1)}
+                          onClick={() =>
+                            updateQuantity(product.id, quantity - 1)
+                          }
                           aria-label="Decrease quantity"
-                          className="px-2.5 py-1 text-xs font-bold text-slate-700 hover:bg-slate-200/60 rounded-l-lg"
+                          className="px-2.5 py-1 text-xs font-bold text-slate-700 hover:bg-slate-200/70"
                         >
-                          &minus;
+                          −
                         </button>
-                        <span className="min-w-7 text-center text-xs font-bold text-[#0B1528]">
+                        <span className="min-w-7 text-center text-xs font-bold text-[#0B0B0B]">
                           {quantity}
                         </span>
                         <button
                           type="button"
-                          onClick={() => updateQuantity(product.id, quantity + 1)}
+                          onClick={() =>
+                            updateQuantity(product.id, quantity + 1)
+                          }
                           aria-label="Increase quantity"
-                          className="px-2.5 py-1 text-xs font-bold text-slate-700 hover:bg-slate-200/60 rounded-r-lg"
+                          className="px-2.5 py-1 text-xs font-bold text-slate-700 hover:bg-slate-200/70"
                         >
                           +
                         </button>
                       </div>
 
                       <div className="text-right">
-                        <span className="block text-sm font-extrabold text-[#0B1528]">
-                          &#8377;{(product.ptr * quantity).toFixed(2)}
+                        <span className="block text-sm font-extrabold text-[#0B0B0B]">
+                          ₹{(product.ptr * quantity).toFixed(2)}
                         </span>
-                        <span className="block text-[10px] font-semibold text-[#D97706]">
+                        <span className="block text-[10px] font-semibold text-[#C4A35A]">
                           +{product.gstPercent}% GST
                         </span>
                       </div>
@@ -328,27 +334,24 @@ export default function CartDrawer() {
           )}
         </div>
 
-        {/* Sticky Executive Footer */}
         {isAuthenticated && items.length > 0 && (
-          <div className="border-t border-slate-200 bg-white p-5 shadow-[0_-4px_20px_rgba(11,21,40,0.06)] space-y-3.5">
+          <div className="border-t border-slate-200 bg-white p-5 space-y-3.5">
             <dl className="space-y-1.5 text-xs">
               <div className="flex justify-between text-slate-600">
                 <dt>Subtotal (PTR)</dt>
-                <dd className="font-semibold text-[#0B1528]">
-                  &#8377;{subtotal.toFixed(2)}
+                <dd className="font-semibold text-[#0B0B0B]">
+                  ₹{subtotal.toFixed(2)}
                 </dd>
               </div>
               <div className="flex justify-between text-slate-600">
                 <dt>Estimated GST</dt>
-                <dd className="font-semibold text-[#0B1528]">
-                  &#8377;{totalGst.toFixed(2)}
+                <dd className="font-semibold text-[#0B0B0B]">
+                  ₹{totalGst.toFixed(2)}
                 </dd>
               </div>
-              <div className="flex justify-between border-t border-slate-100 pt-2 text-base font-extrabold text-[#0B1528]">
-                <dt>Grand Total</dt>
-                <dd className="text-[#0D9488]">
-                  &#8377;{grandTotal.toFixed(2)}
-                </dd>
+              <div className="flex justify-between border-t border-slate-100 pt-2 text-base font-extrabold text-[#0B0B0B]">
+                <dt>Grand total</dt>
+                <dd className="text-[#D2B23E]">₹{grandTotal.toFixed(2)}</dd>
               </div>
             </dl>
 
@@ -356,21 +359,21 @@ export default function CartDrawer() {
               <button
                 type="button"
                 onClick={clearCart}
-                className="rounded-xl border border-slate-300 bg-white px-4 py-3 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+                className="rounded-[10px] border border-slate-300 bg-white px-4 py-3 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50"
               >
                 Clear
               </button>
               <Link
                 href="/cart"
                 onClick={closeCart}
-                className="flex-1 rounded-xl bg-gradient-to-r from-[#0D9488] to-[#14B8A6] py-3 text-center text-sm font-semibold text-white shadow-md shadow-teal-900/20 hover:from-[#0F766E] hover:to-[#0D9488] transition-all"
+                className="flex-1 rounded-[10px] bg-[#D2B23E] py-3 text-center text-sm font-semibold text-[#0B0B0B] transition-colors hover:bg-[#0B0B0B] hover:text-white"
               >
-                Proceed to Checkout &rarr;
+                Proceed to checkout →
               </Link>
             </div>
 
             <p className="text-center text-[10px] font-medium text-slate-400">
-              100% Genuine Medicines &bull; HSN-Wise GST Invoice Guaranteed
+              Genuine stock · HSN-wise GST invoice
             </p>
           </div>
         )}

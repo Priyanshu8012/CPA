@@ -73,7 +73,7 @@ function SaltDetailContent() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Link
           href="/salts"
-          className="inline-flex items-center gap-1 text-xs font-bold text-[#0D9488] hover:underline"
+          className="inline-flex items-center gap-1 text-xs font-bold text-[#1B7A4E] hover:underline"
         >
           &larr; All Salts &amp; Compositions
         </Link>
@@ -89,13 +89,13 @@ function SaltDetailContent() {
         ) : (
           <>
             <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs">
-              <h1 className="text-2xl font-extrabold text-[#0B1528] sm:text-3xl">
+              <h1 className="text-2xl font-extrabold text-[#14231A] sm:text-3xl">
                 {salt.name}
               </h1>
               <p className="mt-2 text-sm text-slate-600">
                 {salt.description || "Wholesale formulations containing this active salt."}
               </p>
-              <p className="mt-3 text-xs font-semibold text-[#0D9488]">
+              <p className="mt-3 text-xs font-semibold text-[#1B7A4E]">
                 {matchingProducts.length} matching formulation(s) in catalog
               </p>
             </div>
@@ -103,7 +103,7 @@ function SaltDetailContent() {
             {matchingProducts.length === 0 ? (
               <div className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
                 No products matched this salt yet.{" "}
-                <Link href="/products" className="font-semibold text-[#0D9488] underline">
+                <Link href="/products" className="font-semibold text-[#1B7A4E] underline">
                   Browse full catalog
                 </Link>
               </div>

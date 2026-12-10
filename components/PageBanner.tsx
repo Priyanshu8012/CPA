@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 
 interface PageBannerProps {
   eyebrow: string;
@@ -14,8 +14,8 @@ export default function PageBanner({
   breadcrumb,
 }: PageBannerProps) {
   return (
-    <div className="bg-[#0B1528] text-white border-b border-slate-800">
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="border-b border-slate-800 bg-[#0B0B0B] text-white">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
         <nav
           aria-label="Breadcrumb"
           className="flex items-center gap-1.5 text-xs text-slate-400"
@@ -24,16 +24,18 @@ export default function PageBanner({
             Home
           </Link>
           <span>/</span>
-          <span className="font-semibold text-teal-300">{breadcrumb}</span>
+          <span className="font-medium text-slate-200">{breadcrumb}</span>
         </nav>
 
-        <span className="mt-3 inline-block text-[11px] font-bold uppercase tracking-widest text-amber-400">
+        <p className="mt-4 text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">
           {eyebrow}
-        </span>
-        <h1 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">
+        </p>
+        <h1 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] sm:text-3xl">
           {title}
         </h1>
-        <p className="mt-2 max-w-2xl text-sm text-slate-300">{description}</p>
+        <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-slate-300">
+          {description}
+        </p>
       </div>
     </div>
   );

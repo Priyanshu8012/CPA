@@ -53,7 +53,7 @@ export default function PwaRegisterPage() {
   return (
     <div className="min-h-[80vh] bg-slate-50 px-4 py-8">
       <div className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h1 className="text-xl font-extrabold text-[#0B1528]">
+        <h1 className="text-xl font-extrabold text-[#14231A]">
           PWA Counter Registration
         </h1>
         <p className="mt-1 text-xs text-slate-500">
@@ -122,7 +122,7 @@ export default function PwaRegisterPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-xl bg-[#0D9488] py-2.5 text-sm font-bold text-white hover:bg-[#0F766E]"
+            className="w-full rounded-xl bg-[#1B7A4E] py-2.5 text-sm font-bold text-white hover:bg-[#145C3B]"
           >
             {loading ? "Registering..." : "Create Counter Account"}
           </button>
@@ -130,7 +130,7 @@ export default function PwaRegisterPage() {
 
         <p className="mt-4 text-center text-xs text-slate-500">
           Already registered?{" "}
-          <Link href="/pwa/login" className="font-bold text-[#0D9488] hover:underline">
+          <Link href="/pwa/login" className="font-bold text-[#1B7A4E] hover:underline">
             Sign in
           </Link>
         </p>

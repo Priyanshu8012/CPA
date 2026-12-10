@@ -42,7 +42,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
           >
             &minus;
           </button>
-          <span className="min-w-10 text-center text-sm font-bold text-[#0B1528]">
+          <span className="min-w-10 text-center text-sm font-bold text-[var(--brand-navy)]">
             {qty}
           </span>
           <button
@@ -60,22 +60,19 @@ export default function ProductDetailClient({ product }: { product: Product }) {
           type="button"
           disabled={!product.inStock}
           onClick={handleAdd}
-          className={`w-full sm:w-auto sm:flex-1 rounded-xl px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all ${!product.inStock
-            ? "cursor-not-allowed bg-slate-300 text-slate-500 shadow-none"
-            : added
-              ? "bg-emerald-600"
-              : "bg-gradient-to-r from-[#0D9488] to-[#0F766E] hover:from-[#0F766E] hover:to-[#115E59]"
-            }`}
+          className={
+            !product.inStock
+              ? "w-full cursor-not-allowed rounded-[var(--radius)] bg-slate-300 px-6 py-3.5 text-sm font-semibold text-slate-500 sm:w-auto sm:flex-1"
+              : added
+                ? "w-full rounded-[var(--radius)] bg-emerald-700 px-6 py-3.5 text-sm font-semibold text-white sm:w-auto sm:flex-1"
+                : "btn-primary w-full !px-6 !py-3.5 sm:w-auto sm:flex-1"
+          }
         >
           {!product.inStock
             ? "Currently Out of Stock"
-            : !isAuthenticated
-              ? `Add to Cart \u2014 \u20B9${(product.ptr * qty).toFixed(2)}`
-              : !isAuthenticated
-                ? `Add to Cart \u2014 \u20B9${(product.ptr * qty).toFixed(2)}`
-                : added
-                  ? `Added ${qty} to Order Cart`
-                  : `Add to Cart \u2014 \u20B9${(product.ptr * qty).toFixed(2)}`}
+            : added
+              ? `Added ${qty} to Order Cart`
+              : `Add to Cart \u2014 \u20B9${(product.ptr * qty).toFixed(2)}`}
         </button>
       </div>
 

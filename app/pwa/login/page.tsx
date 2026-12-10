@@ -52,10 +52,10 @@ export default function PwaLoginPage() {
     <div className="min-h-[80vh] bg-slate-50 px-4 py-10">
       <div className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <div className="text-center">
-          <span className="inline-block rounded-full bg-teal-50 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#0D9488]">
+          <span className="inline-block rounded-full bg-emerald-50 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#1B7A4E]">
             CPA Mobile Counter
           </span>
-          <h1 className="mt-2 text-2xl font-extrabold text-[#0B1528]">
+          <h1 className="mt-2 text-2xl font-extrabold text-[#14231A]">
             PWA Sign In
           </h1>
           <p className="mt-1 text-xs text-slate-500">
@@ -79,7 +79,7 @@ export default function PwaLoginPage() {
               value={identifier}
               onChange={(e) => setIdentifier(e.target.value)}
               placeholder="e.g. 8303436435 or email"
-              className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-[#0D9488] focus:outline-none"
+              className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-[#1B7A4E] focus:outline-none"
             />
           </div>
           <div>
@@ -92,13 +92,13 @@ export default function PwaLoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-[#0D9488] focus:outline-none"
+              className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-[#1B7A4E] focus:outline-none"
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-xl bg-[#0D9488] py-3 text-sm font-bold text-white hover:bg-[#0F766E] disabled:opacity-60"
+            className="w-full rounded-xl bg-[#1B7A4E] py-3 text-sm font-bold text-white hover:bg-[#145C3B] disabled:opacity-60"
           >
             {loading ? "Signing In..." : "Sign In"}
           </button>
@@ -106,7 +106,7 @@ export default function PwaLoginPage() {
 
         <p className="mt-5 text-center text-xs text-slate-500">
           New chemist counter?{" "}
-          <Link href="/pwa/register" className="font-bold text-[#0D9488] hover:underline">
+          <Link href="/pwa/register" className="font-bold text-[#1B7A4E] hover:underline">
             Register here
           </Link>
         </p>

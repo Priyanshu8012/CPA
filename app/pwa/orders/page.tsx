@@ -29,12 +29,12 @@ export default function PwaOrdersPage() {
       <div className="mx-auto max-w-3xl space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-xl font-extrabold text-[#0B1528]">PWA Orders</h1>
+            <h1 className="text-xl font-extrabold text-[#14231A]">PWA Orders</h1>
             <p className="text-xs text-slate-500">Recent counter orders &amp; status</p>
           </div>
           <Link
             href="/pwa/catalog"
-            className="rounded-xl bg-[#0D9488] px-4 py-2 text-xs font-bold text-white"
+            className="rounded-xl bg-[#1B7A4E] px-4 py-2 text-xs font-bold text-white"
           >
             + New Order
           </Link>
@@ -51,7 +51,7 @@ export default function PwaOrdersPage() {
               className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs"
             >
               <div>
-                <p className="text-sm font-bold text-[#0B1528]">
+                <p className="text-sm font-bold text-[#14231A]">
                   {o.order_ref} &bull; {o.shop_name}
                 </p>
                 <p className="text-xs text-slate-500">
@@ -59,7 +59,7 @@ export default function PwaOrdersPage() {
                 </p>
               </div>
               <div className="text-right">
-                <p className="text-sm font-extrabold text-[#0D9488]">
+                <p className="text-sm font-extrabold text-[#1B7A4E]">
                   &#8377;{Number(o.grand_total).toFixed(2)}
                 </p>
                 <span className="inline-block rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-bold text-slate-700">

@@ -105,28 +105,28 @@ export default function OrderCartPage() {
               <polyline points="20 6 9 17 4 12" />
             </svg>
           </div>
-          <h1 className="mt-4 text-2xl font-bold text-[#0B1528]">
+          <h1 className="mt-4 text-2xl font-bold text-[var(--brand-navy)]">
             Order Request Submitted!
           </h1>
           <p className="mt-2 text-sm text-slate-600">
             Reference ID:{" "}
-            <strong className="text-[#0D9488]">{placedOrderId}</strong>
+            <strong className="text-[var(--brand-accent)]">{placedOrderId}</strong>
           </p>
           <p className="mt-2 text-sm text-slate-600">
             Our dispatch team at Chitranshu Pharmaceuticals will confirm batch
             availability and share your GST invoice shortly on{" "}
-            <span className="font-medium text-[#0B1528]">{form.phone}</span>.
+            <span className="font-medium text-[var(--brand-navy)]">{form.phone}</span>.
           </p>
           <div className="mt-6 flex justify-center gap-3">
             <Link
               href="/products"
-              className="rounded-lg bg-[#0D9488] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0F766E]"
+              className="btn-primary !px-5 !py-2.5"
             >
               Continue Ordering
             </Link>
             <Link
               href="/"
-              className="rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-semibold text-[#0B1528] hover:bg-slate-50"
+              className="rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-semibold text-[var(--brand-navy)] hover:bg-slate-50"
             >
               Back to Home
             </Link>
@@ -147,7 +147,7 @@ export default function OrderCartPage() {
         />
         <section className="mx-auto max-w-2xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-xs">
-            <h2 className="text-xl font-bold text-[#0B1528]">
+            <h2 className="text-xl font-bold text-[var(--brand-navy)]">
               Login Required to Access Cart
             </h2>
             <p className="mt-2 text-sm text-slate-600">
@@ -157,13 +157,13 @@ export default function OrderCartPage() {
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link
                 href="/login?reason=cart&redirect=/cart"
-                className="rounded-xl bg-[#0D9488] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#0F766E]"
+                className="btn-primary !px-6 !py-2.5"
               >
                 Login to Continue
               </Link>
               <Link
                 href="/register"
-                className="rounded-xl border border-slate-300 px-6 py-2.5 text-sm font-semibold text-[#0B1528] hover:bg-slate-50"
+                className="rounded-xl border border-slate-300 px-6 py-2.5 text-sm font-semibold text-[var(--brand-navy)] hover:bg-slate-50"
               >
                 Register as Retailer
               </Link>
@@ -186,7 +186,7 @@ export default function OrderCartPage() {
 
       {items.length === 0 ? (
         <div className="mt-10 rounded-xl border border-dashed border-slate-300 bg-white p-12 text-center">
-          <h2 className="text-lg font-bold text-[#0B1528]">
+          <h2 className="text-lg font-bold text-[var(--brand-navy)]">
             Your order cart is empty
           </h2>
           <p className="mt-1 text-sm text-slate-600">
@@ -195,7 +195,7 @@ export default function OrderCartPage() {
           </p>
           <Link
             href="/products"
-            className="mt-5 inline-block rounded-lg bg-[#0D9488] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0F766E]"
+            className="btn-primary mt-5 !px-5 !py-2.5"
           >
             Browse Products Catalog
           </Link>
@@ -212,10 +212,10 @@ export default function OrderCartPage() {
                   className="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:flex-row sm:items-center"
                 >
                   <div>
-                    <span className="text-[11px] font-semibold text-[#0D9488]">
+                    <span className="text-[11px] font-semibold text-[var(--brand-accent)]">
                       {product.category} &bull; {product.manufacturer}
                     </span>
-                    <h2 className="mt-0.5 text-base font-bold text-[#0B1528]">
+                    <h2 className="mt-0.5 text-base font-bold text-[var(--brand-navy)]">
                       {product.name}
                     </h2>
                     <p className="text-xs text-slate-500">
@@ -237,7 +237,7 @@ export default function OrderCartPage() {
                       >
                         -
                       </button>
-                      <span className="min-w-8 text-center text-sm font-semibold text-[#0B1528]">
+                      <span className="min-w-8 text-center text-sm font-semibold text-[var(--brand-navy)]">
                         {quantity}
                       </span>
                       <button
@@ -251,7 +251,7 @@ export default function OrderCartPage() {
                     </div>
 
                     <div className="text-right">
-                      <div className="text-sm font-bold text-[#0B1528]">
+                      <div className="text-sm font-bold text-[var(--brand-navy)]">
                         &#8377;{lineTotal.toFixed(2)}
                       </div>
                       <button
@@ -271,25 +271,25 @@ export default function OrderCartPage() {
           {/* Summary & Delivery Form */}
           <div className="space-y-6 lg:col-span-5">
             <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
-              <h2 className="text-lg font-bold text-[#0B1528]">
+              <h2 className="text-lg font-bold text-[var(--brand-navy)]">
                 Price Summary (PTR + GST)
               </h2>
               <dl className="mt-4 space-y-2.5 text-sm">
                 <div className="flex justify-between text-slate-600">
                   <dt>Subtotal (PTR)</dt>
-                  <dd className="font-medium text-[#0B1528]">
+                  <dd className="font-medium text-[var(--brand-navy)]">
                     &#8377;{subtotal.toFixed(2)}
                   </dd>
                 </div>
                 <div className="flex justify-between text-slate-600">
                   <dt>Estimated GST</dt>
-                  <dd className="font-medium text-[#0B1528]">
+                  <dd className="font-medium text-[var(--brand-navy)]">
                     &#8377;{totalGst.toFixed(2)}
                   </dd>
                 </div>
-                <div className="flex justify-between border-t border-slate-200 pt-3 text-base font-bold text-[#0B1528]">
+                <div className="flex justify-between border-t border-slate-200 pt-3 text-base font-bold text-[var(--brand-navy)]">
                   <dt>Grand Total</dt>
-                  <dd className="text-[#0D9488]">
+                  <dd className="text-[var(--brand-accent)]">
                     &#8377;{grandTotal.toFixed(2)}
                   </dd>
                 </div>
@@ -300,7 +300,7 @@ export default function OrderCartPage() {
               onSubmit={handleSubmit}
               className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs space-y-4"
             >
-              <h2 className="text-lg font-bold text-[#0B1528]">
+              <h2 className="text-lg font-bold text-[var(--brand-navy)]">
                 Delivery Details
               </h2>
 
@@ -325,7 +325,7 @@ export default function OrderCartPage() {
                     setForm((prev) => ({ ...prev, shopName: e.target.value }))
                   }
                   placeholder="e.g. Verma Medical Store"
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[var(--brand-accent)] focus:outline-none"
                 />
               </div>
 
@@ -344,7 +344,7 @@ export default function OrderCartPage() {
                     setForm((prev) => ({ ...prev, phone: e.target.value }))
                   }
                   placeholder="10-digit mobile number"
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[var(--brand-accent)] focus:outline-none"
                 />
               </div>
 
@@ -363,7 +363,7 @@ export default function OrderCartPage() {
                     setForm((prev) => ({ ...prev, address: e.target.value }))
                   }
                   placeholder="Shop/Clinic address with city & PIN code"
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[var(--brand-accent)] focus:outline-none"
                 />
               </div>
 
@@ -382,14 +382,14 @@ export default function OrderCartPage() {
                     setForm((prev) => ({ ...prev, notes: e.target.value }))
                   }
                   placeholder="Urgent dispatch, cold-chain box, etc."
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[var(--brand-accent)] focus:outline-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full rounded-lg bg-[#0D9488] py-2.5 text-sm font-semibold text-white hover:bg-[#0F766E] disabled:opacity-60 transition-colors"
+                className="btn-primary w-full !py-2.5"
               >
                 {submitting
                   ? "Placing Order..."

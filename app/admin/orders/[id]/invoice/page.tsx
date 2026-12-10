@@ -53,13 +53,13 @@ function OrderInvoiceContent() {
   return (
     <div className="mx-auto max-w-3xl bg-white p-8 text-slate-900">
       <div className="mb-6 flex items-center justify-between border-b border-slate-300 pb-4 print:hidden">
-        <a href="/admin" className="text-xs font-bold text-[#0D9488] hover:underline">
+        <a href="/admin" className="text-xs font-bold text-[#1B7A4E] hover:underline">
           &larr; Back to Admin
         </a>
         <button
           type="button"
           onClick={() => window.print()}
-          className="rounded-xl bg-[#0B1528] px-4 py-2 text-xs font-bold text-white"
+          className="rounded-xl bg-[#14231A] px-4 py-2 text-xs font-bold text-white"
         >
           Print Invoice
         </button>
@@ -67,7 +67,7 @@ function OrderInvoiceContent() {
 
       <div className="flex justify-between border-b border-slate-200 pb-5">
         <div>
-          <h1 className="text-xl font-extrabold text-[#0B1528]">
+          <h1 className="text-xl font-extrabold text-[#14231A]">
             CHITRANSHU PHARMACEUTICALS AGENCY
           </h1>
           <p className="text-xs text-slate-600">
@@ -77,7 +77,7 @@ function OrderInvoiceContent() {
         </div>
         <div className="text-right">
           <p className="text-sm font-extrabold uppercase">Wholesale Invoice</p>
-          <p className="text-xs font-bold text-[#0D9488]">{order.order_ref}</p>
+          <p className="text-xs font-bold text-[#1B7A4E]">{order.order_ref}</p>
           <p className="text-xs text-slate-500">
             Date: {new Date(order.created_at).toLocaleDateString("en-IN")}
           </p>

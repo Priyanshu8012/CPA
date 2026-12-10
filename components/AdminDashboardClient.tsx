@@ -775,18 +775,18 @@ export default function AdminDashboardClient() {
               "radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px)",
             backgroundSize: "20px 20px",
           }}
-          className="absolute inset-0 hidden bg-[#0B1528] lg:block"
+          className="absolute inset-0 hidden bg-[#14231A] lg:block"
         />
 
         {/* Mobile/Tablet Top Navy Header */}
         <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-12 sm:px-8 lg:grid-cols-12">
           {/* Left Editorial Brand Column */}
-          <div className="rounded-3xl bg-[#0B1528] p-8 text-white lg:col-span-6 lg:bg-transparent lg:p-0">
+          <div className="rounded-3xl bg-[#14231A] p-8 text-white lg:col-span-6 lg:bg-transparent lg:p-0">
             <div className="inline-flex items-center gap-2.5">
               <BrandLogo variant="dark" />
             </div>
 
-            <div className="mt-10 text-[11px] font-bold uppercase tracking-[0.22em] text-teal-400">
+            <div className="mt-10 text-[11px] font-bold uppercase tracking-[0.22em] text-emerald-400">
               Admin Access
             </div>
 
@@ -804,7 +804,7 @@ export default function AdminDashboardClient() {
           {/* Right Floating Login Card */}
           <div className="flex justify-center lg:col-span-6 lg:justify-end">
             <div className="w-full max-w-sm rounded-2xl border border-slate-100 bg-white p-8 shadow-[0_20px_50px_rgba(11,21,40,0.12)]">
-              <div className="text-xl font-bold tracking-tight text-[#0B1528]">
+              <div className="text-xl font-bold tracking-tight text-[#14231A]">
                 CPA Admin.
               </div>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
@@ -831,7 +831,7 @@ export default function AdminDashboardClient() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="admin@chitranshupharma.com"
-                    className="mt-1.5 w-full rounded-xl border border-slate-200/80 bg-slate-100/80 px-3.5 py-2.5 text-sm text-[#0B1528] placeholder:text-slate-400 focus:border-[#0D9488] focus:bg-white focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-slate-200/80 bg-slate-100/80 px-3.5 py-2.5 text-sm text-[#14231A] placeholder:text-slate-400 focus:border-[#1B7A4E] focus:bg-white focus:outline-none"
                   />
                 </div>
 
@@ -848,14 +848,14 @@ export default function AdminDashboardClient() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="mt-1.5 w-full rounded-xl border border-slate-200/80 bg-slate-100/80 px-3.5 py-2.5 text-sm text-[#0B1528] placeholder:text-slate-400 focus:border-[#0D9488] focus:bg-white focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-slate-200/80 bg-slate-100/80 px-3.5 py-2.5 text-sm text-[#14231A] placeholder:text-slate-400 focus:border-[#1B7A4E] focus:bg-white focus:outline-none"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={authLoading}
-                  className="mt-2 w-full rounded-xl bg-[#0B1528] py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#0D9488] disabled:opacity-60 transition-colors"
+                  className="mt-2 w-full rounded-xl bg-[#14231A] py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#1B7A4E] disabled:opacity-60 transition-colors"
                 >
                   {authLoading ? "Verifying..." : "Sign In"}
                 </button>
@@ -1039,7 +1039,7 @@ export default function AdminDashboardClient() {
                       onNavigate?.();
                     }}
                     className={`flex w-full items-center justify-between gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-semibold transition-all ${isActive
-                      ? "bg-[#0D9488] text-white shadow-sm shadow-teal-950/40"
+                      ? "bg-[#1B7A4E] text-white shadow-sm shadow-emerald-950/40"
                       : "text-slate-300 hover:bg-white/8 hover:text-white"
                       }`}
                   >
@@ -1093,7 +1093,7 @@ export default function AdminDashboardClient() {
   return (
     <div className="flex min-h-screen w-full bg-slate-50">
       {/* Desktop Sticky Sidebar */}
-      <aside className="hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-64 lg:shrink-0 lg:flex-col bg-[#0B1528] text-white border-r border-slate-800">
+      <aside className="hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-64 lg:shrink-0 lg:flex-col bg-[#14231A] text-white border-r border-slate-800">
         {renderSidebarBody()}
       </aside>
 
@@ -1104,7 +1104,7 @@ export default function AdminDashboardClient() {
             className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"
             onClick={() => setMobileSidebarOpen(false)}
           />
-          <aside className="relative z-10 flex h-full w-72 max-w-[85vw] flex-col bg-[#0B1528] text-white shadow-2xl">
+          <aside className="relative z-10 flex h-full w-72 max-w-[85vw] flex-col bg-[#14231A] text-white shadow-2xl">
             <button
               type="button"
               onClick={() => setMobileSidebarOpen(false)}
@@ -1138,11 +1138,11 @@ export default function AdminDashboardClient() {
               <div className="flex items-center gap-2 text-xs text-slate-400">
                 <span className="hidden sm:inline">CPA Workspace</span>
                 <span className="hidden sm:inline">/</span>
-                <span className="font-semibold text-[#0D9488] truncate">
+                <span className="font-semibold text-[#1B7A4E] truncate">
                   {activeTabLabel}
                 </span>
               </div>
-              <h1 className="truncate text-base font-bold text-[#0B1528] sm:text-lg">
+              <h1 className="truncate text-base font-bold text-[#14231A] sm:text-lg">
                 {activeTabLabel}
               </h1>
             </div>
@@ -1160,7 +1160,7 @@ export default function AdminDashboardClient() {
                 setActiveTab("products");
                 setShowAddProduct(true);
               }}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#0D9488] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#0F766E]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#1B7A4E] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#145C3B]"
             >
               <span>+ Add Product</span>
             </button>
@@ -1171,7 +1171,7 @@ export default function AdminDashboardClient() {
                 void loadAllData();
               }}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-[#0B1528] transition-colors hover:bg-slate-50 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-[#14231A] transition-colors hover:bg-slate-50 disabled:opacity-50"
             >
               <svg
                 className={`h-3.5 w-3.5 text-slate-500 ${loading ? "animate-spin" : ""}`}
@@ -1187,10 +1187,10 @@ export default function AdminDashboardClient() {
               </span>
             </button>
             <div className="hidden md:flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1">
-              <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0B1528] text-[10px] font-bold text-white">
+              <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#14231A] text-[10px] font-bold text-white">
                 SA
               </div>
-              <span className="text-xs font-medium text-[#0B1528]">
+              <span className="text-xs font-medium text-[#14231A]">
                 Admin
               </span>
             </div>
@@ -1216,7 +1216,7 @@ export default function AdminDashboardClient() {
                   <div className="text-xs font-medium text-slate-500">
                     Total Revenue
                   </div>
-                  <div className="mt-2 text-2xl font-bold text-[#0B1528] tabular-nums">
+                  <div className="mt-2 text-2xl font-bold text-[#14231A] tabular-nums">
                     &#8377;{stats.totalRevenue.toFixed(2)}
                   </div>
                   <div className="mt-1 text-xs text-slate-500">
@@ -1228,7 +1228,7 @@ export default function AdminDashboardClient() {
                   <div className="text-xs font-medium text-slate-500">
                     Pending Orders
                   </div>
-                  <div className="mt-2 text-2xl font-bold text-[#D97706] tabular-nums">
+                  <div className="mt-2 text-2xl font-bold text-[#C4A35A] tabular-nums">
                     {stats.pendingOrders}
                   </div>
                   <div className="mt-1 text-xs text-slate-500">
@@ -1240,7 +1240,7 @@ export default function AdminDashboardClient() {
                   <div className="text-xs font-medium text-slate-500">
                     Products in Stock
                   </div>
-                  <div className="mt-2 text-2xl font-bold text-[#0B1528] tabular-nums">
+                  <div className="mt-2 text-2xl font-bold text-[#14231A] tabular-nums">
                     {stats.inStockProducts}
                     <span className="ml-1 text-sm font-normal text-slate-400">
                       / {stats.totalProducts}
@@ -1255,7 +1255,7 @@ export default function AdminDashboardClient() {
                   <div className="text-xs font-medium text-slate-500">
                     Partners &amp; Chemists
                   </div>
-                  <div className="mt-2 text-2xl font-bold text-[#0D9488] tabular-nums">
+                  <div className="mt-2 text-2xl font-bold text-[#1B7A4E] tabular-nums">
                     {partners.length}
                     <span className="ml-1.5 text-sm font-normal text-slate-400">
                       / {retailers.length} KYC
@@ -1281,13 +1281,13 @@ export default function AdminDashboardClient() {
               <div className="grid gap-5 lg:grid-cols-3">
                 <div className="rounded-xl border border-slate-200 bg-white p-5 lg:col-span-2">
                   <div className="flex items-center justify-between">
-                    <h2 className="text-sm font-bold text-[#0B1528]">
+                    <h2 className="text-sm font-bold text-[#14231A]">
                       Recent Orders
                     </h2>
                     <button
                       type="button"
                       onClick={() => setActiveTab("orders")}
-                      className="text-xs font-semibold text-[#0D9488] hover:underline"
+                      className="text-xs font-semibold text-[#1B7A4E] hover:underline"
                     >
                       View all &rarr;
                     </button>
@@ -1316,7 +1316,7 @@ export default function AdminDashboardClient() {
                         <tbody className="divide-y divide-slate-100">
                           {recentOrders.map((o) => (
                             <tr key={o.id} className="hover:bg-slate-50/80">
-                              <td className="py-2.5 pr-4 font-bold text-[#0B1528]">
+                              <td className="py-2.5 pr-4 font-bold text-[#14231A]">
                                 {o.order_ref}
                               </td>
                               <td className="py-2.5 pr-4">{o.shop_name}</td>
@@ -1325,7 +1325,7 @@ export default function AdminDashboardClient() {
                                 &#8377;{Number(o.grand_total).toFixed(2)}
                               </td>
                               <td className="py-2.5">
-                                <span className="rounded-full bg-teal-50 px-2.5 py-0.5 text-[11px] font-semibold text-[#0D9488]">
+                                <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-[#1B7A4E]">
                                   {o.status}
                                 </span>
                               </td>
@@ -1339,7 +1339,7 @@ export default function AdminDashboardClient() {
 
                 {/* Pending Queue */}
                 <div className="rounded-xl border border-slate-200 bg-white p-5">
-                  <h2 className="text-sm font-bold text-[#0B1528]">
+                  <h2 className="text-sm font-bold text-[#14231A]">
                     Pending Queue
                   </h2>
                   <p className="mt-0.5 text-xs text-slate-500">
@@ -1350,13 +1350,13 @@ export default function AdminDashboardClient() {
                     <div>
                       <div className="flex items-center justify-between text-xs font-semibold">
                         <span className="text-slate-600">In-Stock Availability</span>
-                        <span className="text-[#0B1528]">
+                        <span className="text-[#14231A]">
                           {stats.inStockProducts} / {stats.totalProducts} SKUs
                         </span>
                       </div>
                       <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-100">
                         <div
-                          className="h-full rounded-full bg-[#0D9488]"
+                          className="h-full rounded-full bg-[#1B7A4E]"
                           style={{
                             width: `${stats.totalProducts > 0
                               ? Math.round((stats.inStockProducts / stats.totalProducts) * 100)
@@ -1374,7 +1374,7 @@ export default function AdminDashboardClient() {
                         className="flex w-full items-center justify-between px-3.5 py-3 text-left text-xs hover:bg-slate-100/80"
                       >
                         <span className="font-medium text-slate-700">Pending KYC Retailers</span>
-                        <span className="rounded-full bg-amber-100 px-2.5 py-0.5 font-bold text-amber-800">
+                        <span className="rounded-full bg-yellow-100 px-2.5 py-0.5 font-bold text-yellow-800">
                           {stats.pendingRetailers}
                         </span>
                       </button>
@@ -1384,7 +1384,7 @@ export default function AdminDashboardClient() {
                         className="flex w-full items-center justify-between px-3.5 py-3 text-left text-xs hover:bg-slate-100/80"
                       >
                         <span className="font-medium text-slate-700">Open Trade Inquiries</span>
-                        <span className="rounded-full bg-teal-100 px-2.5 py-0.5 font-bold text-teal-800">
+                        <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 font-bold text-emerald-800">
                           {stats.openInquiries}
                         </span>
                       </button>
@@ -1414,7 +1414,7 @@ export default function AdminDashboardClient() {
                   value={productSearch}
                   onChange={(e) => setProductSearch(e.target.value)}
                   placeholder="Search products in MySQL..."
-                  className="w-full sm:w-72 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs focus:border-[#0D9488] focus:outline-none"
+                  className="w-full sm:w-72 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs focus:border-[#1B7A4E] focus:outline-none"
                 />
                 <div className="flex flex-wrap items-center gap-2">
                   <a
@@ -1448,7 +1448,7 @@ export default function AdminDashboardClient() {
                   <button
                     type="button"
                     onClick={() => setShowAddProduct((p) => !p)}
-                    className="rounded-xl bg-[#0D9488] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F766E]"
+                    className="rounded-xl bg-[#1B7A4E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#145C3B]"
                   >
                     {showAddProduct ? "Cancel" : "+ Add Product"}
                   </button>
@@ -1551,7 +1551,7 @@ export default function AdminDashboardClient() {
                     <button
                       type="submit"
                       disabled={savingProduct}
-                      className="rounded-xl bg-[#0D9488] px-5 py-2 text-xs font-semibold text-white hover:bg-[#0F766E]"
+                      className="rounded-xl bg-[#1B7A4E] px-5 py-2 text-xs font-semibold text-white hover:bg-[#145C3B]"
                     >
                       {savingProduct ? "Saving..." : "Save to MySQL"}
                     </button>
@@ -1562,10 +1562,10 @@ export default function AdminDashboardClient() {
               {editingProduct && (
                 <form
                   onSubmit={handleSaveEditProduct}
-                  className="grid gap-3 rounded-2xl border-2 border-[#0D9488] bg-teal-50/40 p-5 shadow-sm sm:grid-cols-3"
+                  className="grid gap-3 rounded-2xl border-2 border-[#1B7A4E] bg-emerald-50/40 p-5 shadow-sm sm:grid-cols-3"
                 >
                   <div className="sm:col-span-3 flex items-center justify-between">
-                    <h3 className="text-sm font-bold text-[#0B1528]">
+                    <h3 className="text-sm font-bold text-[#14231A]">
                       Editing: {editingProduct.name}
                     </h3>
                     <button
@@ -1662,7 +1662,7 @@ export default function AdminDashboardClient() {
                   <div className="sm:col-span-3 flex justify-end gap-2">
                     <button
                       type="submit"
-                      className="rounded-xl bg-[#0D9488] px-5 py-2 text-xs font-semibold text-white hover:bg-[#0F766E]"
+                      className="rounded-xl bg-[#1B7A4E] px-5 py-2 text-xs font-semibold text-white hover:bg-[#145C3B]"
                     >
                       Save Product Changes
                     </button>
@@ -1696,7 +1696,7 @@ export default function AdminDashboardClient() {
                                 })
                               }
                               title="Click to preview image"
-                              className="shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-slate-50 cursor-zoom-in transition-transform hover:scale-105 hover:ring-2 hover:ring-[#0D9488]"
+                              className="shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-slate-50 cursor-zoom-in transition-transform hover:scale-105 hover:ring-2 hover:ring-[#1B7A4E]"
                             >
                               {/* eslint-disable-next-line @next/next/no-img-element */}
                               <img
@@ -1706,7 +1706,7 @@ export default function AdminDashboardClient() {
                               />
                             </button>
                             <div>
-                              <div className="font-bold text-[#0B1528]">
+                              <div className="font-bold text-[#14231A]">
                                 {p.name}
                               </div>
                               <div className="text-[11px] text-slate-500">
@@ -1718,7 +1718,7 @@ export default function AdminDashboardClient() {
                         <td className="p-3.5">{p.manufacturer}</td>
                         <td className="p-3.5">{p.pack_size}</td>
                         <td className="p-3.5">
-                          <span className="font-bold text-[#0B1528]">
+                          <span className="font-bold text-[#14231A]">
                             &#8377;{Number(p.ptr).toFixed(2)}
                           </span>{" "}
                           <span className="text-slate-400 line-through">
@@ -1740,7 +1740,7 @@ export default function AdminDashboardClient() {
                         <td className="p-3.5 text-right space-x-3">
                           <Link
                             href={`/admin/products/${p.id}`}
-                            className="text-xs font-semibold text-[#0D9488] hover:underline"
+                            className="text-xs font-semibold text-[#1B7A4E] hover:underline"
                           >
                             Edit
                           </Link>
@@ -1767,7 +1767,7 @@ export default function AdminDashboardClient() {
                 <button
                   type="button"
                   onClick={() => setShowAddBanner((p) => !p)}
-                  className="rounded-xl bg-[#0D9488] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F766E]"
+                  className="rounded-xl bg-[#1B7A4E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#145C3B]"
                 >
                   {showAddBanner ? "Cancel" : "+ Add Hero Banner"}
                 </button>
@@ -1840,7 +1840,7 @@ export default function AdminDashboardClient() {
                   <div className="sm:col-span-2 flex justify-end">
                     <button
                       type="submit"
-                      className="rounded-xl bg-[#0D9488] px-5 py-2 text-xs font-semibold text-white"
+                      className="rounded-xl bg-[#1B7A4E] px-5 py-2 text-xs font-semibold text-white"
                     >
                       Save Banner
                     </button>
@@ -1851,10 +1851,10 @@ export default function AdminDashboardClient() {
               {editingBanner && (
                 <form
                   onSubmit={handleSaveEditBanner}
-                  className="grid gap-3 rounded-2xl border-2 border-[#0D9488] bg-teal-50/40 p-5 shadow-sm sm:grid-cols-2"
+                  className="grid gap-3 rounded-2xl border-2 border-[#1B7A4E] bg-emerald-50/40 p-5 shadow-sm sm:grid-cols-2"
                 >
                   <div className="sm:col-span-2 flex items-center justify-between">
-                    <h3 className="text-sm font-bold text-[#0B1528]">
+                    <h3 className="text-sm font-bold text-[#14231A]">
                       Editing Banner: {editingBanner.short_label}
                     </h3>
                     <button
@@ -1930,7 +1930,7 @@ export default function AdminDashboardClient() {
                   <div className="sm:col-span-2 flex justify-end">
                     <button
                       type="submit"
-                      className="rounded-xl bg-[#0D9488] px-5 py-2 text-xs font-semibold text-white"
+                      className="rounded-xl bg-[#1B7A4E] px-5 py-2 text-xs font-semibold text-white"
                     >
                       Save Banner Changes
                     </button>
@@ -1960,7 +1960,7 @@ export default function AdminDashboardClient() {
                         alt={b.short_label}
                         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                       />
-                      <div className="absolute inset-0 bg-linear-to-t from-[#0B1528]/70 via-transparent to-transparent" />
+                      <div className="absolute inset-0 bg-linear-to-t from-[#14231A]/70 via-transparent to-transparent" />
                       <div
                         className="absolute top-3 right-3"
                         onClick={(e) => e.stopPropagation()}
@@ -1977,7 +1977,7 @@ export default function AdminDashboardClient() {
                           {b.is_active === 1 ? "Active" : "Hidden"}
                         </button>
                       </div>
-                      <span className="absolute bottom-2.5 left-3 rounded-md bg-white/90 px-2 py-0.5 text-[11px] font-bold text-[#0B1528]">
+                      <span className="absolute bottom-2.5 left-3 rounded-md bg-white/90 px-2 py-0.5 text-[11px] font-bold text-[#14231A]">
                         {b.short_label}
                       </span>
                       <span className="absolute right-3 bottom-2.5 rounded-md bg-slate-900/75 px-2 py-0.5 text-[10px] font-semibold text-white opacity-0 transition-opacity group-hover:opacity-100">
@@ -1985,7 +1985,7 @@ export default function AdminDashboardClient() {
                       </span>
                     </div>
                     <div className="space-y-2 p-4">
-                      <div className="text-xs font-bold text-[#0D9488]">
+                      <div className="text-xs font-bold text-[#1B7A4E]">
                         {b.title_prefix}
                         {b.title_highlight}
                         {b.title_suffix}
@@ -1996,7 +1996,7 @@ export default function AdminDashboardClient() {
                       <div className="flex justify-end gap-3 border-t border-slate-100 pt-2.5 text-xs">
                         <Link
                           href={`/admin/banners/${b.id}`}
-                          className="font-semibold text-[#0D9488] hover:underline"
+                          className="font-semibold text-[#1B7A4E] hover:underline"
                         >
                           Edit Banner &amp; Image
                         </Link>
@@ -2065,7 +2065,7 @@ export default function AdminDashboardClient() {
                 <div className="sm:col-span-2">
                   <button
                     type="submit"
-                    className="w-full rounded-lg bg-[#0D9488] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F766E]"
+                    className="w-full rounded-lg bg-[#1B7A4E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#145C3B]"
                   >
                     + Add Partner
                   </button>
@@ -2075,7 +2075,7 @@ export default function AdminDashboardClient() {
               {editingPartner && (
                 <form
                   onSubmit={handleSaveEditPartner}
-                  className="flex flex-wrap items-center gap-3 rounded-2xl border-2 border-[#0D9488] bg-teal-50/40 p-4"
+                  className="flex flex-wrap items-center gap-3 rounded-2xl border-2 border-[#1B7A4E] bg-emerald-50/40 p-4"
                 >
                   <input
                     required
@@ -2116,7 +2116,7 @@ export default function AdminDashboardClient() {
                   </div>
                   <button
                     type="submit"
-                    className="rounded-xl bg-[#0D9488] px-4 py-2 text-xs font-semibold text-white"
+                    className="rounded-xl bg-[#1B7A4E] px-4 py-2 text-xs font-semibold text-white"
                   >
                     Save
                   </button>
@@ -2151,7 +2151,7 @@ export default function AdminDashboardClient() {
                   <tbody className="divide-y divide-slate-100">
                     {filteredPartners.map((p) => (
                       <tr key={p.id} className="hover:bg-slate-50/70">
-                        <td className="p-3.5 font-bold text-[#0B1528]">
+                        <td className="p-3.5 font-bold text-[#14231A]">
                           {p.name}
                         </td>
                         <td className="p-3.5">
@@ -2168,7 +2168,7 @@ export default function AdminDashboardClient() {
                                   }
                                   title="Click to preview logo"
                                   style={{ backgroundColor: p.bg_color || "#ffffff" }}
-                                  className="shrink-0 overflow-hidden rounded-lg border border-slate-200 p-1 cursor-zoom-in transition-transform hover:scale-105 hover:ring-2 hover:ring-[#0D9488]"
+                                  className="shrink-0 overflow-hidden rounded-lg border border-slate-200 p-1 cursor-zoom-in transition-transform hover:scale-105 hover:ring-2 hover:ring-[#1B7A4E]"
                                 >
                                   {/* eslint-disable-next-line @next/next/no-img-element */}
                                   <img
@@ -2186,7 +2186,7 @@ export default function AdminDashboardClient() {
                                 Text Badge
                               </span>
                             )}
-                            <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-teal-200 bg-teal-50 px-2.5 py-1 text-[11px] font-semibold text-[#0D9488] hover:bg-teal-100">
+                            <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-[#1B7A4E] hover:bg-emerald-100">
                               <span>
                                 {uploadingPartnerId === p.id
                                   ? "Uploading..."
@@ -2225,7 +2225,7 @@ export default function AdminDashboardClient() {
                         <td className="p-3.5 text-right space-x-3">
                           <Link
                             href={`/admin/partners/${p.id}`}
-                            className="font-semibold text-[#0D9488] hover:underline"
+                            className="font-semibold text-[#1B7A4E] hover:underline"
                           >
                             Edit
                           </Link>
@@ -2316,7 +2316,7 @@ export default function AdminDashboardClient() {
                     onClick={() => setOrderStatusFilter("All")}
                     className={`rounded-full border px-3 py-1.5 text-xs font-bold transition ${
                       orderStatusFilter === "All"
-                        ? "border-[#0B1528] bg-[#0B1528] text-white"
+                        ? "border-[#14231A] bg-[#14231A] text-white"
                         : "border-slate-200 bg-white text-slate-600 hover:border-slate-400"
                     }`}
                   >
@@ -2331,7 +2331,7 @@ export default function AdminDashboardClient() {
                         onClick={() => setOrderStatusFilter(st)}
                         className={`rounded-full border px-3 py-1.5 text-xs font-bold transition ${
                           orderStatusFilter === st
-                            ? "border-[#0B1528] bg-[#0B1528] text-white"
+                            ? "border-[#14231A] bg-[#14231A] text-white"
                             : "border-slate-200 bg-white text-slate-600 hover:border-slate-400"
                         }`}
                       >
@@ -2379,7 +2379,7 @@ export default function AdminDashboardClient() {
                 </div>
 
                 {selectedOrderIds.length > 0 && (
-                  <div className="flex flex-wrap items-center gap-3 rounded-xl bg-[#0B1528] px-4 py-2.5 text-xs text-white shadow-md">
+                  <div className="flex flex-wrap items-center gap-3 rounded-xl bg-[#14231A] px-4 py-2.5 text-xs text-white shadow-md">
                     <span className="font-bold">{selectedOrderIds.length} selected</span>
                     <select
                       value={bulkOrderStatus}
@@ -2402,7 +2402,7 @@ export default function AdminDashboardClient() {
                         showToast("Bulk status updated");
                         await loadAllData();
                       }}
-                      className="rounded-lg bg-amber-500 px-3 py-1 font-bold text-slate-950 hover:bg-amber-400"
+                      className="rounded-lg bg-yellow-500 px-3 py-1 font-bold text-slate-950 hover:bg-yellow-400"
                     >
                       Apply Status
                     </button>
@@ -2464,25 +2464,25 @@ export default function AdminDashboardClient() {
                                 }
                               />
                             </td>
-                            <td className="p-3.5 font-bold text-[#0B1528]">
+                            <td className="p-3.5 font-bold text-[#14231A]">
                               <button
                                 type="button"
                                 onClick={() => setSelectedOrder(o)}
-                                className="hover:text-[#0D9488] hover:underline"
+                                className="hover:text-[#1B7A4E] hover:underline"
                               >
                                 {o.order_ref}
                               </button>
                               {o.notes && (
                                 <span
                                   title={o.notes}
-                                  className="mt-1 block w-fit rounded border border-amber-200 bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800"
+                                  className="mt-1 block w-fit rounded border border-yellow-200 bg-yellow-100 px-1.5 py-0.5 text-[10px] font-bold text-yellow-800"
                                 >
                                   Note
                                 </span>
                               )}
                             </td>
                             <td className="p-3.5">
-                              <div className="font-semibold text-[#0B1528]">{o.shop_name}</div>
+                              <div className="font-semibold text-[#14231A]">{o.shop_name}</div>
                               <div className="text-[11px] text-slate-500">{o.phone}</div>
                             </td>
                             <td className="p-3.5">
@@ -2499,7 +2499,7 @@ export default function AdminDashboardClient() {
                                 }}
                                 className={`rounded-lg border px-2.5 py-1 text-[11px] font-semibold ${
                                   o.salesman_name
-                                    ? "border-amber-200 bg-amber-50 text-amber-900"
+                                    ? "border-yellow-200 bg-yellow-50 text-yellow-900"
                                     : "border-slate-200 bg-slate-50 text-slate-500"
                                 }`}
                               >
@@ -2511,7 +2511,7 @@ export default function AdminDashboardClient() {
                                 ))}
                               </select>
                             </td>
-                            <td className="p-3.5 font-bold text-[#0D9488]">
+                            <td className="p-3.5 font-bold text-[#1B7A4E]">
                               &#8377;{Number(o.grand_total).toFixed(2)}
                             </td>
                             <td className="p-3.5">
@@ -2540,7 +2540,7 @@ export default function AdminDashboardClient() {
                               <button
                                 type="button"
                                 onClick={() => setSelectedOrder(o)}
-                                className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-[#0B1528] hover:bg-[#0B1528] hover:text-white"
+                                className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-[#14231A] hover:bg-[#14231A] hover:text-white"
                               >
                                 View
                               </button>
@@ -2584,7 +2584,7 @@ export default function AdminDashboardClient() {
                     {retailers.map((r) => (
                       <tr key={r.id}>
                         <td className="p-3.5">
-                          <div className="font-bold text-[#0B1528]">
+                          <div className="font-bold text-[#14231A]">
                             {r.pharmacy_name}
                           </div>
                           <div className="text-slate-500">{r.address}</div>
@@ -2600,7 +2600,7 @@ export default function AdminDashboardClient() {
                           )}
                         </td>
                         <td className="p-3.5">
-                          <span className="rounded-full bg-teal-50 px-2.5 py-0.5 text-[11px] font-semibold text-[#0D9488]">
+                          <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-[#1B7A4E]">
                             {r.status}
                           </span>
                         </td>
@@ -2653,14 +2653,14 @@ export default function AdminDashboardClient() {
                     {inquiries.map((inq) => (
                       <tr key={inq.id}>
                         <td className="p-3.5">
-                          <div className="font-bold text-[#0B1528]">
+                          <div className="font-bold text-[#14231A]">
                             {inq.name}
                           </div>
                           <div className="text-slate-500">{inq.phone}</div>
                         </td>
                         <td className="p-3.5 max-w-md">{inq.message}</td>
                         <td className="p-3.5">
-                          <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-[#B45309]">
+                          <span className="rounded-full bg-yellow-50 px-2.5 py-0.5 text-[11px] font-semibold text-[#A68B3D]">
                             {inq.status}
                           </span>
                         </td>
@@ -2670,7 +2670,7 @@ export default function AdminDashboardClient() {
                             onClick={() =>
                               void handleInquiryStatus(inq.id, "Contacted")
                             }
-                            className="font-semibold text-[#0D9488] hover:underline"
+                            className="font-semibold text-[#1B7A4E] hover:underline"
                           >
                             Contacted
                           </button>
@@ -2760,7 +2760,7 @@ export default function AdminDashboardClient() {
                 />
                 <button
                   type="submit"
-                  className="rounded-lg bg-[#0D9488] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F766E]"
+                  className="rounded-lg bg-[#1B7A4E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#145C3B]"
                 >
                   + Add User
                 </button>
@@ -2781,7 +2781,7 @@ export default function AdminDashboardClient() {
                 <tbody className="divide-y divide-slate-100">
                   {users.map((u) => (
                     <tr key={u.id} className="hover:bg-slate-50/70">
-                      <td className="p-3.5 font-bold text-[#0B1528]">{u.name}</td>
+                      <td className="p-3.5 font-bold text-[#14231A]">{u.name}</td>
                       <td className="p-3.5">
                         <div className="font-medium text-slate-700">{u.email}</div>
                         <div className="text-[11px] text-slate-400">{u.phone || "—"}</div>
@@ -2841,7 +2841,7 @@ export default function AdminDashboardClient() {
           {activeTab === "images" && (
             <div className="space-y-4">
               <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
-                <h2 className="text-sm font-bold text-[#0B1528]">
+                <h2 className="text-sm font-bold text-[#14231A]">
                   Product Image Fetcher / Missing Storage Images ({missingImageProducts.length})
                 </h2>
                 <p className="mt-1 text-xs text-slate-500">
@@ -2861,13 +2861,13 @@ export default function AdminDashboardClient() {
                   <tbody className="divide-y divide-slate-100">
                     {missingImageProducts.slice(0, 50).map((p) => (
                       <tr key={p.id} className="hover:bg-slate-50/70">
-                        <td className="p-3.5 font-bold text-[#0B1528]">{p.name}</td>
+                        <td className="p-3.5 font-bold text-[#14231A]">{p.name}</td>
                         <td className="p-3.5 text-slate-600">{p.manufacturer}</td>
                         <td className="p-3.5 text-[11px] text-slate-400">{p.image}</td>
                         <td className="p-3.5 text-right">
                           <Link
                             href={`/admin/products/${p.id}`}
-                            className="rounded-lg bg-[#0D9488] px-3 py-1 text-[11px] font-semibold text-white hover:bg-[#0F766E]"
+                            className="rounded-lg bg-[#1B7A4E] px-3 py-1 text-[11px] font-semibold text-white hover:bg-[#145C3B]"
                           >
                             Upload Image
                           </Link>
@@ -2942,7 +2942,7 @@ export default function AdminDashboardClient() {
                 <div className="sm:col-span-2">
                   <button
                     type="submit"
-                    className="w-full rounded-lg bg-[#0D9488] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F766E]"
+                    className="w-full rounded-lg bg-[#1B7A4E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#145C3B]"
                   >
                     + Add Division
                   </button>
@@ -2962,7 +2962,7 @@ export default function AdminDashboardClient() {
                   <tbody className="divide-y divide-slate-100">
                     {divisions.map((d) => (
                       <tr key={d.id} className="hover:bg-slate-50/70">
-                        <td className="p-3.5 font-bold text-[#0B1528]">{d.name}</td>
+                        <td className="p-3.5 font-bold text-[#14231A]">{d.name}</td>
                         <td className="p-3.5 text-slate-700">{d.company_name || "—"}</td>
                         <td className="p-3.5 text-slate-500">{d.description || "—"}</td>
                         <td className="p-3.5 text-right">
@@ -3035,7 +3035,7 @@ export default function AdminDashboardClient() {
                 <div className="sm:col-span-2">
                   <button
                     type="submit"
-                    className="w-full rounded-lg bg-[#0D9488] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F766E]"
+                    className="w-full rounded-lg bg-[#1B7A4E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#145C3B]"
                   >
                     + Add Salt
                   </button>
@@ -3054,7 +3054,7 @@ export default function AdminDashboardClient() {
                   <tbody className="divide-y divide-slate-100">
                     {salts.map((s) => (
                       <tr key={s.id} className="hover:bg-slate-50/70">
-                        <td className="p-3.5 font-bold text-[#0B1528]">{s.name}</td>
+                        <td className="p-3.5 font-bold text-[#14231A]">{s.name}</td>
                         <td className="p-3.5 text-slate-500">{s.description || "—"}</td>
                         <td className="p-3.5 text-right">
                           <button
@@ -3235,7 +3235,7 @@ export default function AdminDashboardClient() {
                 <button
                   type="submit"
                   disabled={savingSettings}
-                  className="rounded-xl bg-[#0D9488] px-6 py-2.5 text-xs font-semibold text-white hover:bg-[#0F766E] disabled:opacity-60"
+                  className="rounded-xl bg-[#1B7A4E] px-6 py-2.5 text-xs font-semibold text-white hover:bg-[#145C3B] disabled:opacity-60"
                 >
                   {savingSettings
                     ? "Saving..."
@@ -3273,7 +3273,7 @@ export default function AdminDashboardClient() {
             >
               <div className="flex items-start justify-between border-b border-slate-200 pb-4">
                 <div>
-                  <h2 className="text-lg font-extrabold text-[#0B1528]">
+                  <h2 className="text-lg font-extrabold text-[#14231A]">
                     Order {selectedOrder.order_ref}
                   </h2>
                   <p className="text-xs text-slate-500">
@@ -3304,10 +3304,10 @@ export default function AdminDashboardClient() {
                   <tbody className="divide-y divide-slate-100">
                     {items.map((item, idx) => (
                       <tr key={idx}>
-                        <td className="p-3 font-semibold text-[#0B1528]">
+                        <td className="p-3 font-semibold text-[#14231A]">
                           {item.name || "Product"}
                           {item.company && (
-                            <span className="block text-[10px] text-amber-700">{item.company}</span>
+                            <span className="block text-[10px] text-yellow-700">{item.company}</span>
                           )}
                         </td>
                         <td className="p-3 text-slate-500">{item.packing || "—"}</td>
@@ -3325,14 +3325,14 @@ export default function AdminDashboardClient() {
               </div>
 
               {selectedOrder.notes && (
-                <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs whitespace-pre-line text-slate-800">
-                  <strong className="block text-amber-900 mb-1">Order Notes / Verification:</strong>
+                <div className="mt-4 rounded-xl border border-yellow-200 bg-yellow-50 p-3.5 text-xs whitespace-pre-line text-slate-800">
+                  <strong className="block text-yellow-900 mb-1">Order Notes / Verification:</strong>
                   {selectedOrder.notes}
                 </div>
               )}
 
               <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4">
-                <div className="text-sm font-extrabold text-[#0B1528]">
+                <div className="text-sm font-extrabold text-[#14231A]">
                   Grand Total: &#8377;{Number(selectedOrder.grand_total).toFixed(2)}
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -3349,7 +3349,7 @@ export default function AdminDashboardClient() {
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-[#0B1528] hover:bg-slate-50"
+                    className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-[#14231A] hover:bg-slate-50"
                   >
                     Print Invoice
                   </button>
@@ -3371,7 +3371,7 @@ export default function AdminDashboardClient() {
           >
             <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
               <div className="min-w-0">
-                <p className="truncate text-xs font-bold text-[#0B1528]">
+                <p className="truncate text-xs font-bold text-[#14231A]">
                   {previewImage.title}
                 </p>
                 <p className="truncate text-[11px] text-slate-500">

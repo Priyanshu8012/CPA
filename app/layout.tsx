@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Manrope } from "next/font/google";
 import { Suspense } from "react";
 import CartDrawer from "@/components/CartDrawer";
 import Footer from "@/components/Footer";
@@ -10,29 +10,22 @@ import { CartProvider } from "@/context/CartContext";
 import { SiteSettingsProvider } from "@/context/SiteSettingsContext";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   title: "Chitranshu Pharmaceuticals | B2B Pharmacy Distribution & Wholesale",
   description:
-    "Trusted B2B pharmaceutical distributor & wholesale agency for chemists, hospitals, and clinics. GSTIN: 09ABWPY2330C3ZA.",
+    "B2B pharmaceutical distributor for chemists, hospitals, and clinics. Genuine stock, GST billing, Varanasi & Purvanchal. GSTIN: 09ABWPY2330C3ZA.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900 overflow-x-hidden">
+    <html lang="en" className={`${manrope.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col bg-[var(--background)] text-[var(--foreground)] overflow-x-hidden font-sans">
         <SiteSettingsProvider>
           <AuthProvider>
             <CartProvider>
@@ -43,8 +36,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Suspense fallback={null}>
                 <Footer />
               </Suspense>
-              <CartDrawer />
-              <WhatsAppWidget />
+              <Suspense fallback={null}>
+                <CartDrawer />
+              </Suspense>
+              <Suspense fallback={null}>
+                <WhatsAppWidget />
+              </Suspense>
             </CartProvider>
           </AuthProvider>
         </SiteSettingsProvider>

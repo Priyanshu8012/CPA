@@ -7,7 +7,11 @@ export default function WhatsAppWidget() {
   const pathname = usePathname();
   const settings = useSiteSettings();
 
-  if (pathname.startsWith("/admin")) {
+  if (
+    pathname.startsWith("/admin") ||
+    pathname === "/login" ||
+    pathname === "/register"
+  ) {
     return null;
   }
 

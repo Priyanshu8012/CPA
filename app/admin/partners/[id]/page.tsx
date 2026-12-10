@@ -185,12 +185,12 @@ function EditPartnerContent() {
               </div>
             </div>
 
-            <label className="flex items-center gap-2 pt-1 text-xs font-semibold text-[#0B1528] cursor-pointer">
+            <label className="flex items-center gap-2 pt-1 text-xs font-semibold text-[#14231A] cursor-pointer">
               <input
                 type="checkbox"
                 checked={isActive}
                 onChange={(e) => setIsActive(e.target.checked)}
-                className="h-4 w-4 accent-[#0D9488]"
+                className="h-4 w-4 accent-[#1B7A4E]"
               />
               Active on Storefront
             </label>
@@ -212,7 +212,7 @@ function EditPartnerContent() {
               <button
                 type="submit"
                 disabled={saving}
-                className="rounded-lg bg-[#0D9488] px-6 py-2 text-xs font-semibold text-white hover:bg-[#0F766E] disabled:opacity-60"
+                className="rounded-lg bg-[#1B7A4E] px-6 py-2 text-xs font-semibold text-white hover:bg-[#145C3B] disabled:opacity-60"
               >
                 {saving ? "Saving..." : "Save Partner"}
               </button>

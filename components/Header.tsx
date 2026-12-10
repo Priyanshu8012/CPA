@@ -3,7 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import BrandLogo from "@/components/BrandLogo";
 import GlobalSearch from "@/components/GlobalSearch";
 import { useAuth } from "@/context/AuthContext";
@@ -13,15 +19,13 @@ import { useSiteSettings } from "@/context/SiteSettingsContext";
 interface NavItem {
   label: string;
   href: string;
-  isAppLink?: boolean;
 }
 
 const NAV_LINKS: NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "Products Catalog", href: "/products" },
-  { label: "About & Contact", href: "/about" },
-  { label: "Download App", href: "/download-app", isAppLink: true },
-
+  { label: "Catalog", href: "/products" },
+  { label: "About", href: "/about" },
+  { label: "App", href: "/download-app" },
 ];
 
 interface HeaderProps {
@@ -35,114 +39,144 @@ export default function Header({ cartCount }: HeaderProps) {
   const { totalItems, openCart } = useCart();
   const settings = useSiteSettings();
   const displayCount = cartCount ?? totalItems;
+  const navRef = useRef<HTMLElement | null>(null);
+  const linkRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const [indicator, setIndicator] = useState({ left: 0, width: 0, ready: false });
 
-  if (pathname.startsWith("/admin")) {
+  const isActive = useCallback(
+    (href: string) =>
+      href === "/" ? pathname === "/" : pathname.startsWith(href),
+    [pathname]
+  );
+
+  const updateIndicator = useCallback(() => {
+    const activeIndex = NAV_LINKS.findIndex((item) => isActive(item.href));
+    const el = activeIndex >= 0 ? linkRefs.current[activeIndex] : null;
+    const nav = navRef.current;
+    if (!el || !nav) {
+      setIndicator((prev) => ({ ...prev, width: 0, ready: false }));
+      return;
+    }
+    const navBox = nav.getBoundingClientRect();
+    const linkBox = el.getBoundingClientRect();
+    setIndicator({
+      left: linkBox.left - navBox.left,
+      width: linkBox.width,
+      ready: true,
+    });
+  }, [isActive]);
+
+  useLayoutEffect(() => {
+    updateIndicator();
+  }, [updateIndicator, pathname]);
+
+  useEffect(() => {
+    window.addEventListener("resize", updateIndicator);
+    return () => window.removeEventListener("resize", updateIndicator);
+  }, [updateIndicator]);
+
+  if (
+    pathname.startsWith("/admin") ||
+    pathname === "/login" ||
+    pathname === "/register"
+  ) {
     return null;
   }
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
-
   return (
-    <header className="sticky top-0 z-50 w-full bg-white shadow-sm">
-      {/* Top Utility Bar */}
-      <div className="bg-[#0B1528] text-white text-[11px] sm:text-xs">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-4 py-2 sm:px-6 lg:px-8">
-          <div className="flex w-full sm:w-auto flex-wrap items-center justify-between sm:justify-start gap-2 sm:gap-6">
+    <header className="sticky top-0 z-50 w-full bg-white border-b border-slate-200/90">
+      <div className="border-b border-white/10 bg-[#0B0B0B]">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:px-8">
+          <div className="flex min-w-0 items-center gap-x-5 gap-y-1 text-[11px] tracking-wide">
             <a
               href={`tel:${settings.phone}`}
-              className="flex items-center gap-1.5 text-slate-200 hover:text-white transition-colors"
+              className="inline-flex items-center gap-2 text-white/70 transition-colors hover:text-[#D2B23E]"
             >
-              <svg
-                className="h-3.5 w-3.5 text-pink-500 shrink-0"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z" />
-              </svg>
-              <span>{settings.phone}</span>
+              <span className="hidden text-[10px] font-semibold uppercase tracking-[0.14em] text-white/40 sm:inline">
+                Order desk
+              </span>
+              <span className="font-medium text-white">{settings.phone}</span>
             </a>
-
+            <span className="hidden h-3 w-px bg-white/15 sm:block" aria-hidden />
             <a
               href={`mailto:${settings.email}`}
-              className="flex items-center gap-1.5 text-slate-200 hover:text-white transition-colors"
+              className="hidden items-center gap-2 text-white/70 transition-colors hover:text-[#D2B23E] md:inline-flex"
             >
-              <svg
-                className="h-3.5 w-3.5 text-slate-300 shrink-0"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
-              </svg>
-              <span>{settings.email}</span>
+              <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/40">
+                Email
+              </span>
+              <span className="truncate font-medium text-white">
+                {settings.email}
+              </span>
             </a>
           </div>
 
-          <div className="hidden sm:flex items-center gap-1.5 text-xs font-medium">
-            <span className="text-slate-200">GSTIN:</span>
-            <span className="text-[#F59E0B] font-semibold tracking-wide">
-              {settings.gstin}
-            </span>
+          <div className="flex shrink-0 items-center gap-4 text-[11px]">
+            <p className="hidden text-white/45 sm:block">
+              Form 20B / 21B · Licensed wholesale
+            </p>
+            <p className="inline-flex items-center gap-2">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/40">
+                GSTIN
+              </span>
+              <span className="font-semibold tracking-[0.06em] text-[#D2B23E]">
+                {settings.gstin}
+              </span>
+            </p>
           </div>
         </div>
       </div>
 
-      {/* Main Navigation Bar */}
-      <div className="border-b border-slate-200/80 bg-white">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="bg-white">
+        <div className="mx-auto flex h-[4.25rem] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <BrandLogo />
 
-          {/* Desktop Navigation Links */}
           <nav
+            ref={navRef}
             aria-label="Main navigation"
-            className="hidden lg:flex items-center gap-5 whitespace-nowrap"
+            className="relative hidden lg:flex items-center gap-8"
           >
-            {NAV_LINKS.map((item) => {
+            {NAV_LINKS.map((item, index) => {
               const active = isActive(item.href);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`flex items-center gap-1.5 text-sm font-medium transition-colors ${active
-                    ? "text-[#0D9488] font-semibold"
-                    : "text-slate-600 hover:text-[#0B1528]"
-                    }`}
+                  ref={(node) => {
+                    linkRefs.current[index] = node;
+                  }}
+                  className={`relative z-[1] text-[13px] font-semibold tracking-wide transition-colors duration-300 ease-out ${
+                    active
+                      ? "text-[#0B0B0B]"
+                      : "text-slate-500 hover:text-[#0B0B0B]"
+                  }`}
                 >
-                  {item.isAppLink && (
-                    <svg
-                      className="h-4 w-4 shrink-0"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <rect x="6" y="2" width="12" height="20" rx="2" />
-                      <line x1="12" y1="18" x2="12.01" y2="18" />
-                    </svg>
-                  )}
-                  <span>{item.label}</span>
+                  {item.label}
                 </Link>
               );
             })}
+            <span
+              aria-hidden
+              className="pointer-events-none absolute -bottom-[1.05rem] h-[3px] rounded-full bg-[#D2B23E] transition-[left,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              style={{
+                left: indicator.left,
+                width: indicator.width,
+                opacity: indicator.ready ? 1 : 0,
+              }}
+            />
           </nav>
 
-          {/* Desktop Right Actions */}
-          <div className="hidden lg:flex items-center gap-4">
+          <div className="hidden lg:flex items-center gap-3">
             <GlobalSearch />
             {isAuthenticated && user ? (
               <>
-                <span className="text-xs font-semibold text-slate-600">
-                  Hi, <strong className="text-[#0B1528]">{user.name}</strong>
+                <span className="text-xs text-slate-500">
+                  {user.name}
                 </span>
                 <button
                   type="button"
                   onClick={logout}
-                  className="rounded-lg border border-slate-300 px-4 py-2 text-xs font-semibold text-[#0B1528] hover:bg-slate-100 transition-colors"
+                  className="rounded-[10px] border border-slate-200 px-3.5 py-2 text-xs font-semibold text-[#0B0B0B] hover:bg-slate-50 transition-colors"
                 >
                   Logout
                 </button>
@@ -151,17 +185,13 @@ export default function Header({ cartCount }: HeaderProps) {
               <>
                 <Link
                   href="/login"
-                  className={`text-sm font-semibold transition-colors ${isActive("/login")
-                    ? "text-[#0D9488]"
-                    : "text-[#0B1528] hover:text-[#0D9488]"
-                    }`}
+                  className="px-2 text-[13px] font-semibold text-slate-600 hover:text-[#0B0B0B] transition-colors"
                 >
                   Login
                 </Link>
-
                 <Link
                   href="/register"
-                  className="rounded-lg bg-[#0D9488] px-5 py-2 text-sm font-semibold text-white shadow-xs hover:bg-[#0F766E] transition-colors"
+                  className="rounded-[10px] bg-[#D2B23E] px-4 py-2 text-[13px] font-semibold text-[#0B0B0B] hover:bg-[#0B0B0B] hover:text-white transition-colors"
                 >
                   Register
                 </Link>
@@ -171,41 +201,40 @@ export default function Header({ cartCount }: HeaderProps) {
             <button
               type="button"
               onClick={openCart}
-              aria-label={`Order Cart (${displayCount} items)`}
-              className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-slate-300 bg-white p-1 text-[#0B1528] shadow-xs hover:border-[#0D9488] hover:bg-teal-50 transition-all"
+              aria-label={`Order cart (${displayCount} items)`}
+              className="relative flex h-10 w-10 items-center justify-center rounded-[10px] border border-[#D2B23E]/35 bg-white p-1 hover:border-[#D2B23E] transition-colors"
             >
               <Image
                 src="/cart-icon.png"
-                alt="Order Cart"
-                width={38}
-                height={38}
-                className="h-9 w-9 object-contain scale-110"
+                alt=""
+                width={28}
+                height={28}
+                className="h-7 w-7 object-contain"
               />
               {displayCount > 0 && (
-                <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#0D9488] px-1 text-[11px] font-bold text-white shadow-xs">
+                <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#D2B23E] px-1 text-[10px] font-bold text-[#0B0B0B]">
                   {displayCount}
                 </span>
               )}
             </button>
           </div>
 
-          {/* Mobile Actions (Cart + Hamburger) */}
-          <div className="flex items-center gap-3 lg:hidden">
+          <div className="flex items-center gap-2.5 lg:hidden">
             <button
               type="button"
               onClick={openCart}
-              aria-label={`Order Cart (${displayCount} items)`}
-              className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-slate-300 bg-white p-1 text-[#0B1528] shadow-xs"
+              aria-label={`Order cart (${displayCount} items)`}
+              className="relative flex h-10 w-10 items-center justify-center rounded-[10px] border border-[#D2B23E]/35 bg-white p-1"
             >
               <Image
                 src="/cart-icon.png"
-                alt="Order Cart"
-                width={34}
-                height={34}
-                className="h-8 w-8 object-contain scale-110"
+                alt=""
+                width={28}
+                height={28}
+                className="h-7 w-7 object-contain"
               />
               {displayCount > 0 && (
-                <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#0D9488] px-1 text-[11px] font-bold text-white shadow-xs">
+                <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#D2B23E] px-1 text-[10px] font-bold text-[#0B0B0B]">
                   {displayCount}
                 </span>
               )}
@@ -216,31 +245,15 @@ export default function Header({ cartCount }: HeaderProps) {
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle navigation menu"
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100"
+              className="flex h-10 w-10 items-center justify-center rounded-[10px] border border-slate-200 text-slate-700"
             >
               {mobileMenuOpen ? (
-                <svg
-                  className="h-5 w-5"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
+                <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <line x1="18" y1="6" x2="6" y2="18" />
                   <line x1="6" y1="6" x2="18" y2="18" />
                 </svg>
               ) : (
-                <svg
-                  className="h-5 w-5"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
+                <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <line x1="3" y1="6" x2="21" y2="6" />
                   <line x1="3" y1="12" x2="21" y2="12" />
                   <line x1="3" y1="18" x2="21" y2="18" />
@@ -250,88 +263,70 @@ export default function Header({ cartCount }: HeaderProps) {
           </div>
         </div>
 
-        {/* Mobile Left-to-Right Slide-Over Drawer */}
         <div
           aria-hidden={!mobileMenuOpen}
           className={`fixed inset-0 z-[90] lg:hidden ${
             mobileMenuOpen ? "visible pointer-events-auto" : "invisible pointer-events-none"
           }`}
         >
-          {/* Backdrop */}
           <div
             onClick={() => setMobileMenuOpen(false)}
-            className={`fixed inset-0 bg-[#0B1528]/60 backdrop-blur-xs transition-opacity duration-300 ${
+            className={`fixed inset-0 bg-[#0B0B0B]/50 transition-opacity duration-300 ${
               mobileMenuOpen ? "opacity-100" : "opacity-0"
             }`}
           />
 
-          {/* Left-to-Right Drawer Panel */}
           <aside
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation"
-            className={`fixed inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col bg-white shadow-2xl transition-transform duration-300 ease-out ${
+            className={`fixed inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col bg-white transition-transform duration-300 ease-out ${
               mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
             }`}
           >
-            <div className="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3.5">
+            <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3.5">
               <div onClick={() => setMobileMenuOpen(false)}>
-                <BrandLogo />
+                <BrandLogo compact />
               </div>
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="Close navigation menu"
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-[#0B1528] hover:border-[#0D9488] hover:bg-teal-50 hover:text-[#0D9488] transition-colors"
+                className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-slate-200 text-[#0B0B0B]"
               >
-                <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="11 17 6 12 11 7" />
-                  <polyline points="18 17 13 12 18 7" />
+                <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
                 </svg>
               </button>
             </div>
 
-            <nav aria-label="Mobile navigation" className="flex flex-1 flex-col gap-1.5 overflow-y-auto bg-slate-50/60 p-4">
-              <p className="px-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                Menu
-              </p>
-              {NAV_LINKS.map((item) => {
+            <nav aria-label="Mobile navigation" className="flex flex-1 flex-col gap-1 p-4">
+              {[...NAV_LINKS, { label: "Track orders", href: "/orders" }].map((item) => {
                 const active = isActive(item.href);
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`flex items-center justify-between rounded-xl px-3.5 py-3 text-sm transition-all ${active
-                      ? "bg-white text-[#0D9488] font-bold shadow-xs ring-1 ring-[#0D9488]/25"
-                      : "text-slate-700 font-medium hover:bg-white hover:shadow-2xs"
-                      }`}
+                    className={`rounded-[10px] border-l-2 px-3.5 py-3 text-sm font-semibold transition-all duration-300 ease-out ${
+                      active
+                        ? "border-[#D2B23E] bg-[#D2B23E]/15 text-[#0B0B0B]"
+                        : "border-transparent text-slate-600 hover:bg-slate-50 hover:text-[#0B0B0B]"
+                    }`}
                   >
-                    <span>{item.label}</span>
+                    {item.label}
                   </Link>
                 );
               })}
 
-              <Link
-                href="/orders"
-                onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center justify-between rounded-xl px-3.5 py-3 text-sm transition-all ${isActive("/orders")
-                  ? "bg-white text-[#0D9488] font-bold shadow-xs ring-1 ring-[#0D9488]/25"
-                  : "text-slate-700 font-medium hover:bg-white hover:shadow-2xs"
-                  }`}
-              >
-                <span>Track Orders</span>
-              </Link>
-
-              <div className="mt-4 rounded-2xl border border-teal-100 bg-gradient-to-br from-teal-50 to-white p-3.5 text-xs">
-                <p className="font-bold text-[#0B1528]">Need Wholesale Help?</p>
-                <p className="mt-0.5 text-slate-600">{settings.phone}</p>
-                <p className="mt-1 inline-block rounded-md bg-amber-100/80 px-2 py-0.5 text-[10px] font-semibold text-amber-800">
-                  GSTIN: {settings.gstin}
-                </p>
+              <div className="mt-6 border-t border-slate-200 pt-4 text-xs text-slate-500">
+                <p className="font-semibold text-[#0B0B0B]">Order desk</p>
+                <p className="mt-1">{settings.phone}</p>
+                <p className="mt-1">GSTIN {settings.gstin}</p>
               </div>
 
-              <div className="mt-auto flex items-center gap-3 border-t border-slate-200 pt-4">
+              <div className="mt-auto flex items-center gap-2 border-t border-slate-200 pt-4">
                 {isAuthenticated && user ? (
                   <button
                     type="button"
@@ -339,23 +334,23 @@ export default function Header({ cartCount }: HeaderProps) {
                       logout();
                       setMobileMenuOpen(false);
                     }}
-                    className="flex-1 rounded-lg border border-slate-300 py-2.5 text-center text-sm font-semibold text-[#0B1528] hover:bg-slate-50"
+                    className="flex-1 rounded-[10px] border border-slate-200 py-2.5 text-center text-sm font-semibold text-[#0B0B0B]"
                   >
-                    Logout ({user.name})
+                    Logout
                   </button>
                 ) : (
                   <>
                     <Link
                       href="/login"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex-1 rounded-lg border border-slate-200 py-2.5 text-center text-sm font-semibold text-[#0B1528] hover:bg-slate-50"
+                      className="flex-1 rounded-[10px] border border-slate-200 py-2.5 text-center text-sm font-semibold text-[#0B0B0B]"
                     >
                       Login
                     </Link>
                     <Link
                       href="/register"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex-1 rounded-lg bg-[#0D9488] py-2.5 text-center text-sm font-semibold text-white hover:bg-[#0F766E]"
+                      className="flex-1 rounded-[10px] bg-[#D2B23E] py-2.5 text-center text-sm font-semibold text-[#0B0B0B]"
                     >
                       Register
                     </Link>

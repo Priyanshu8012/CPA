@@ -196,7 +196,7 @@ export default function AdminShell({
                     onClick={() => navigateToSection(item.id)}
                     className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-semibold transition-all ${
                       isActive
-                        ? "bg-[#0D9488] text-white shadow-sm shadow-teal-950/40"
+                        ? "bg-[#1B7A4E] text-white shadow-sm shadow-emerald-950/40"
                         : "text-slate-300 hover:bg-white/8 hover:text-white"
                     }`}
                   >
@@ -230,7 +230,7 @@ export default function AdminShell({
 
   return (
     <div className="flex min-h-screen w-full bg-slate-50">
-      <aside className="hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-64 lg:shrink-0 lg:flex-col bg-[#0B1528] text-white border-r border-slate-800">
+      <aside className="hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-64 lg:shrink-0 lg:flex-col bg-[#14231A] text-white border-r border-slate-800">
         {sidebarBody}
       </aside>
 
@@ -240,7 +240,7 @@ export default function AdminShell({
             className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative z-10 flex h-full w-72 max-w-[85vw] flex-col bg-[#0B1528] text-white shadow-2xl">
+          <aside className="relative z-10 flex h-full w-72 max-w-[85vw] flex-col bg-[#14231A] text-white shadow-2xl">
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
@@ -273,11 +273,11 @@ export default function AdminShell({
               <div className="flex items-center gap-2 text-xs text-slate-400">
                 <span className="hidden sm:inline">CPA Workspace</span>
                 <span className="hidden sm:inline">/</span>
-                <span className="truncate font-semibold text-[#0D9488]">
+                <span className="truncate font-semibold text-[#1B7A4E]">
                   {breadcrumb}
                 </span>
               </div>
-              <h1 className="truncate text-base font-bold text-[#0B1528] sm:text-lg">
+              <h1 className="truncate text-base font-bold text-[#14231A] sm:text-lg">
                 {title}
               </h1>
             </div>
@@ -293,7 +293,7 @@ export default function AdminShell({
               }
               router.push(backHref);
             }}
-            className="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0B1528] hover:bg-slate-50"
+            className="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#14231A] hover:bg-slate-50"
           >
             &larr; {backLabel}
           </button>
